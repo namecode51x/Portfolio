@@ -79,8 +79,7 @@ p{text-wrap:pretty}
 .rail-right:hover span{color:var(--sky)}
 @media(min-width:1100px){.rail{display:flex}}
 
-/* ===== Performance ===== */
-#sobre-mi,#escena,#skills,#galeria,#juegos,#github,#contacto{content-visibility:auto;contain-intrinsic-size:auto 900px}
+/* ===== Escena nocturna ===== */
 .panel-scene .me-scene{margin-top:8px}
 
 /* ===== Nav ===== */
@@ -813,10 +812,15 @@ bot.addEventListener('click', e => {
 
 /* Parallax suave del robot según el mouse */
 if(FINE_POINTER){
+  let botRaf = 0, botX = 0, botY = 0;
   addEventListener('mousemove', e => {
-    const dx = (e.clientX/innerWidth - .5), dy = (e.clientY/innerHeight - .5);
-    bot.style.translate = `${dx*20}px ${dy*12}px`;
-  });
+    botX = (e.clientX/innerWidth - .5); botY = (e.clientY/innerHeight - .5);
+    if(botRaf) return;
+    botRaf = requestAnimationFrame(() => {
+      botRaf = 0;
+      bot.style.translate = `${(botX*20).toFixed(1)}px ${(botY*12).toFixed(1)}px`;
+    });
+  }, {passive:true});
 }
 
 /* ===== Robot arrastrable con física ===== */
@@ -867,14 +871,20 @@ function sayMe(text, ms = 2400){
   meBubbleTimer = setTimeout(() => meBubbleEl.classList.remove('show'), ms);
 }
 if(FINE_POINTER){
+  let meRaf = 0, meEv = null;
   meScene.addEventListener('pointermove', e => {
-    const r = meTilt.getBoundingClientRect();
-    if(e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) return;
-    const dx = (e.clientX - r.left) / r.width - .5, dy = (e.clientY - r.top) / r.height - .5;
-    meTilt.style.transform = `rotateX(${(-dy*6).toFixed(2)}deg) rotateY(${(dx*8).toFixed(2)}deg)`;
-    meLight.style.setProperty('--gx', ((e.clientX - r.left) / r.width * 100).toFixed(1) + '%');
-    meLight.style.setProperty('--gy', ((e.clientY - r.top) / r.height * 100).toFixed(1) + '%');
-  });
+    meEv = e;
+    if(meRaf) return;
+    meRaf = requestAnimationFrame(() => {
+      meRaf = 0;
+      const r = meTilt.getBoundingClientRect(), ev = meEv;
+      if(ev.clientX < r.left || ev.clientX > r.right || ev.clientY < r.top || ev.clientY > r.bottom) return;
+      const dx = (ev.clientX - r.left) / r.width - .5, dy = (ev.clientY - r.top) / r.height - .5;
+      meTilt.style.transform = `rotateX(${(-dy*6).toFixed(2)}deg) rotateY(${(dx*8).toFixed(2)}deg)`;
+      meLight.style.setProperty('--gx', ((ev.clientX - r.left) / r.width * 100).toFixed(1) + '%');
+      meLight.style.setProperty('--gy', ((ev.clientY - r.top) / r.height * 100).toFixed(1) + '%');
+    });
+  }, {passive:true});
   meScene.addEventListener('pointerleave', () => { meTilt.style.transform = ''; });
 }
 const CAT_SAYS = ['¡Miau! 🐈','prffff… 😌','El QA aprueba este build ✅','Miau = hay un bug bajo el mapa 🐛','¿Y mi snack de las 3 AM? 🍗'];
@@ -935,12 +945,18 @@ if(FINE_POINTER) document.querySelectorAll('[data-magnet]').forEach(btn => {
 });
 
 /* ===== Brillo que sigue el cursor en tarjetas ===== */
+let shineRaf = 0, shineEv = null;
 document.addEventListener('mousemove', e => {
-  const card = e.target.closest('.shine');
-  if(!card) return;
-  const r = card.getBoundingClientRect();
-  card.style.setProperty('--mx', (e.clientX - r.left) + 'px');
-  card.style.setProperty('--my', (e.clientY - r.top) + 'px');
+  shineEv = e;
+  if(shineRaf) return;
+  shineRaf = requestAnimationFrame(() => {
+    shineRaf = 0;
+    const card = shineEv.target.closest('.shine');
+    if(!card) return;
+    const r = card.getBoundingClientRect();
+    card.style.setProperty('--mx', (shineEv.clientX - r.left) + 'px');
+    card.style.setProperty('--my', (shineEv.clientY - r.top) + 'px');
+  });
 }, {passive:true});
 
 /* ===== Títulos que se decodifican al pasar el mouse ===== */
@@ -1044,8 +1060,14 @@ const io = new IntersectionObserver(entries => {
       io.unobserve(e.target);
     }
   });
-}, {threshold: .15});
+}, {threshold: .12, rootMargin: '0px 0px -30px 0px'});
 document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+addEventListener('load', () => {
+  document.querySelectorAll('.reveal:not(.in)').forEach(el => {
+    const r = el.getBoundingClientRect();
+    if(r.top < innerHeight && r.bottom > 0) el.classList.add('in');
+  });
+});
 
 /* ===== Terminal que se "compila" al entrar en vista ===== */
 const termIO = new IntersectionObserver(entries => {
