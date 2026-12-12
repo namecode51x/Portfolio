@@ -150,6 +150,16 @@ p{text-wrap:pretty}
 .bot-hint{position:absolute;bottom:-6px;left:50%;transform:translateX(-50%);font-family:'JetBrains Mono',monospace;font-size:.68rem;color:var(--muted);opacity:.8;animation:hintBob 2.4s ease-in-out infinite;white-space:nowrap}
 @keyframes hintBob{50%{transform:translate(-50%,-6px)}}
 
+/* Skin en punto-matriz (halftone) */
+.bot-canvas{display:none;clip-path:inset(100% 0 0 0);transition:clip-path 1.2s cubic-bezier(.4,0,.2,1)}
+.bot-canvas.show{display:block;clip-path:inset(0 0 0 0)}
+.bot-dots{display:none;aspect-ratio:1;background-image:radial-gradient(circle,var(--sky) 1.3px,transparent 1.8px);background-size:6px 6px;-webkit-mask-size:contain;mask-size:contain;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-position:center;mask-position:center;animation:dotsDrift 1.8s linear infinite}
+.bot-dots.show{display:block}
+@keyframes dotsDrift{to{background-position:0 -6px}}
+.bot-scan{position:absolute;inset:0;border-radius:26px;pointer-events:none;overflow:hidden}
+.bot-scan::before{content:'';position:absolute;left:0;right:0;top:-22%;height:16%;background:linear-gradient(180deg,transparent,rgba(100,255,218,.28),transparent);animation:botScan 3.8s ease-in-out infinite}
+@keyframes botScan{0%{top:-22%}55%,100%{top:112%}}
+
 /* ===== Secciones ===== */
 section{padding:100px 0}
 .sec-tag{display:inline-block;font-family:'JetBrains Mono',monospace;font-size:.75rem;letter-spacing:.25em;text-transform:uppercase;color:var(--sky);margin-bottom:14px}
@@ -418,7 +428,10 @@ footer{border-top:1px solid rgba(100,255,218,.1);padding:34px 0;margin-top:40px}
     <div class="bot-zone">
       <div class="bot-glow"></div>
       <div class="bot-wrap" id="botWrap">
-        <img class="bot" id="bot" alt="Skin de Roblox de NameCode51" draggable="false" style="border-radius:26px" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b1428'/%3E%3Ctext x='32' y='40' font-family='Arial' font-size='20' font-weight='bold' fill='%2338bdf8' text-anchor='middle'%3E51%3C/text%3E%3C/svg%3E">
+        <canvas class="bot bot-canvas" id="botCanvas" width="420" height="420" role="img" aria-label="Skin de Roblox de NameCode51 en estilo punto-matriz"></canvas>
+        <div class="bot bot-dots" id="botDots" aria-hidden="true"></div>
+        <img class="bot" id="bot" alt="Skin de Roblox de NameCode51" draggable="false" style="border-radius:26px" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='420' viewBox='0 0 64 64'%3E%3Ctext x='32' y='40' font-family='Arial' font-size='20' font-weight='bold' fill='%2364ffda' text-anchor='middle'%3E51%3C/text%3E%3C/svg%3E">
+        <div class="bot-scan" aria-hidden="true"></div>
       </div>
       <div class="bot-bubble" id="botBubble">¡Bip bop! 🤖</div>
       <div class="bot-hint">← tu skin: arrástrala o haz clic →</div>
@@ -779,7 +792,9 @@ function burst(x, y, n = 46){
 })();
 
 /* ===== Mascota robot ===== */
-const bot = document.getElementById('bot'), bubble = document.getElementById('botBubble');
+const botImg = document.getElementById('bot'), botCanvas = document.getElementById('botCanvas'), botDotsEl = document.getElementById('botDots');
+let bot = botImg;
+const bubble = document.getElementById('botBubble');
 const PHRASES = [
   '¡Bip bop! ¿Vemos ese código? 👀','Vync Studio dice: ¡a construir! 🛠️',
   'Café cargado al 100% ☕','¿Un obby? ¿Un tycoon? ¡Hagámoslo! 🎮',
@@ -794,7 +809,7 @@ function say(text, ms = 2600){
   clearTimeout(bubbleTimer);
   bubbleTimer = setTimeout(() => bubble.classList.remove('show'), ms);
 }
-bot.addEventListener('click', e => {
+document.getElementById('botWrap').addEventListener('click', e => {
   if(botMoved){ botMoved = false; return; }
   clicks++;
   if(clicks === 5){
@@ -905,13 +920,67 @@ document.getElementById('meDesk').addEventListener('click', e => {
   sayMe(DESK_SAYS[Math.random()*DESK_SAYS.length|0]);
 });
 
-/* ===== Skin de Roblox en vivo ===== */
+/* ===== Skin de Roblox en vivo: halftone punto-matriz ===== */
+function renderPixels(url){
+  return new Promise((resolve, reject) => {
+    const img = new Image();
+    img.crossOrigin = 'anonymous';
+    img.onload = () => {
+      try{
+        const S = 420, off = document.createElement('canvas');
+        off.width = S; off.height = S;
+        const octx = off.getContext('2d');
+        octx.drawImage(img, 0, 0, S, S);
+        resolve(octx.getImageData(0, 0, S, S).data);
+      }catch(err){ reject(err); }
+    };
+    img.onerror = reject;
+    img.src = url;
+  });
+}
+function useCanvas(){
+  bot = botCanvas;
+  botImg.style.display = 'none';
+  botDotsEl.classList.remove('show');
+  botCanvas.classList.add('show');
+}
+function useDots(url){
+  bot = botDotsEl;
+  botImg.style.display = 'none';
+  botCanvas.classList.remove('show');
+  botDotsEl.style.webkitMaskImage = `url("${url}")`;
+  botDotsEl.style.maskImage = `url("${url}")`;
+  botDotsEl.classList.add('show');
+}
+function drawHalftone(data){
+  const S = 420, step = 5, bctx = botCanvas.getContext('2d');
+  bctx.clearRect(0, 0, S, S);
+  for(let y = 2; y < S; y += step){
+    for(let x = 2; x < S; x += step){
+      const i = (((y|0)*S) + (x|0)) * 4, a = data[i+3];
+      if(a < 36) continue;
+      const lum = data[i]*.3 + data[i+1]*.59 + data[i+2]*.11;
+      const rad = step * .48 * (a/255) * (.42 + .58*(1 - lum/255));
+      if(rad < .35) continue;
+      bctx.beginPath();
+      bctx.arc(x, y, rad, 0, 7);
+      bctx.fillStyle = lum > 205 ? '#baf7e4' : '#64ffda';
+      bctx.fill();
+    }
+  }
+  useCanvas();
+}
 (async () => {
+  try{ drawHalftone(await renderPixels(botImg.src)); }
+  catch(e){ /* se queda la imagen normal de reserva */ }
   try{
     const t = await fetch('https://thumbnails.roproxy.com/v1/users/avatar?userIds=9808241609&size=420x420&format=Png&isCircular=false').then(r => r.json());
     const d = (t.data || [])[0];
-    if(d && d.state === 'Completed' && d.imageUrl) bot.src = d.imageUrl;
-  }catch(e){ /* se queda el monograma de reserva */ }
+    if(d && d.state === 'Completed' && d.imageUrl){
+      try{ drawHalftone(await renderPixels(d.imageUrl)); }
+      catch(err){ useDots(d.imageUrl); }
+    }
+  }catch(e){ /* se queda el punto-matriz del monograma */ }
 })();
 
 /* ===== Toast ===== */
