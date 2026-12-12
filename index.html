@@ -136,8 +136,6 @@ p{text-wrap:pretty}
 
 /* Mascota robot */
 .bot-zone{position:relative;display:grid;place-items:center;min-height:420px}
-.bot-glow{position:absolute;width:340px;height:340px;border-radius:50%;background:radial-gradient(circle,rgba(100,255,218,.22),transparent 65%);animation:glowPulse 4s ease-in-out infinite}
-@keyframes glowPulse{50%{transform:scale(1.18);opacity:.75}}
 .bot{width:min(360px,72vw);position:relative;border-radius:26px;border:1px solid rgba(100,255,218,.22);background:#112240;will-change:transform;animation:botFloat 5s ease-in-out infinite;transition:filter .3s;user-select:none;-webkit-user-drag:none}
 @keyframes botFloat{0%,100%{transform:translateY(0) rotate(-1.5deg)}50%{transform:translateY(-22px) rotate(1.5deg)}}
 .bot:hover{filter:drop-shadow(0 0 34px rgba(100,255,218,.5))}
@@ -151,13 +149,13 @@ p{text-wrap:pretty}
 @keyframes hintBob{50%{transform:translate(-50%,-6px)}}
 
 /* Skin en punto-matriz (halftone) */
-.bot-canvas{display:none;clip-path:inset(100% 0 0 0);transition:clip-path 1.2s cubic-bezier(.4,0,.2,1)}
+.bot-canvas{display:none;background:transparent;border:0;box-shadow:none;clip-path:inset(100% 0 0 0);transition:clip-path 1.2s cubic-bezier(.4,0,.2,1)}
 .bot-canvas.show{display:block;clip-path:inset(0 0 0 0)}
-.bot-dots{display:none;aspect-ratio:1;background-image:radial-gradient(circle,var(--sky) 1.3px,transparent 1.8px);background-size:6px 6px;-webkit-mask-size:contain;mask-size:contain;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-position:center;mask-position:center;animation:dotsDrift 1.8s linear infinite}
+.bot-dots{display:none;aspect-ratio:1;background-color:transparent;border:0;box-shadow:none;background-image:radial-gradient(circle,var(--sky) 1.3px,transparent 1.8px);background-size:6px 6px;-webkit-mask-size:contain;mask-size:contain;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-position:center;mask-position:center;animation:dotsDrift 1.8s linear infinite}
 .bot-dots.show{display:block}
 @keyframes dotsDrift{to{background-position:0 -6px}}
 .bot-scan{position:absolute;inset:0;border-radius:26px;pointer-events:none;overflow:hidden}
-.bot-scan::before{content:'';position:absolute;left:0;right:0;top:-22%;height:16%;background:linear-gradient(180deg,transparent,rgba(100,255,218,.28),transparent);animation:botScan 3.8s ease-in-out infinite}
+.bot-scan::before{content:'';position:absolute;left:0;right:0;top:-22%;height:16%;background:linear-gradient(180deg,transparent,rgba(100,255,218,.2),transparent);animation:botScan 3.8s ease-in-out infinite}
 @keyframes botScan{0%{top:-22%}55%,100%{top:112%}}
 
 /* ===== Secciones ===== */
@@ -426,7 +424,6 @@ footer{border-top:1px solid rgba(100,255,218,.1);padding:34px 0;margin-top:40px}
       </div>
     </div>
     <div class="bot-zone">
-      <div class="bot-glow"></div>
       <div class="bot-wrap" id="botWrap">
         <canvas class="bot bot-canvas" id="botCanvas" width="420" height="420" role="img" aria-label="Skin de Roblox de NameCode51 en estilo punto-matriz"></canvas>
         <div class="bot bot-dots" id="botDots" aria-hidden="true"></div>
@@ -952,32 +949,93 @@ function useDots(url){
   botDotsEl.style.maskImage = `url("${url}")`;
   botDotsEl.classList.add('show');
 }
-function drawHalftone(data){
-  const S = 420, step = 5, bctx = botCanvas.getContext('2d');
-  bctx.clearRect(0, 0, S, S);
-  for(let y = 2; y < S; y += step){
-    for(let x = 2; x < S; x += step){
+
+/* ===== Campo de orbes interactivo (estilo retrato ASCII) ===== */
+const bctx = botCanvas.getContext('2d');
+const BSPRITES = ['#64ffda', '#9ff2de', '#eafff8'].map(col => {
+  const s = document.createElement('canvas'); s.width = s.height = 32;
+  const sc = s.getContext('2d');
+  const g = sc.createRadialGradient(16, 16, 0, 16, 16, 16);
+  g.addColorStop(0, col); g.addColorStop(.55, col); g.addColorStop(1, 'rgba(100,255,218,0)');
+  sc.fillStyle = g; sc.fillRect(0, 0, 32, 32);
+  return s;
+});
+let BP = null, bMx = -9999, bMy = -9999, bActive = false, bRaf = 0;
+function buildParticles(data){
+  const S = 420, step = 6;
+  const hx = [], hy = [], rr = [], lu = [];
+  for(let y = step; y < S; y += step){
+    for(let x = step; x < S; x += step){
       const i = (((y|0)*S) + (x|0)) * 4, a = data[i+3];
-      if(a < 36) continue;
+      if(a < 46) continue;
       const lum = data[i]*.3 + data[i+1]*.59 + data[i+2]*.11;
-      const rad = step * .48 * (a/255) * (.42 + .58*(1 - lum/255));
-      if(rad < .35) continue;
-      bctx.beginPath();
-      bctx.arc(x, y, rad, 0, 7);
-      bctx.fillStyle = lum > 205 ? '#baf7e4' : '#64ffda';
-      bctx.fill();
+      const rad = step * .5 * (a/255) * (.42 + .58*(1 - lum/255));
+      if(rad < .5) continue;
+      hx.push(x); hy.push(y); rr.push(rad); lu.push(lum/255);
     }
   }
-  useCanvas();
+  const n = hx.length;
+  BP = { n,
+    hx: Float32Array.from(hx), hy: Float32Array.from(hy),
+    x: Float32Array.from(hx), y: Float32Array.from(hy),
+    vx: new Float32Array(n), vy: new Float32Array(n),
+    r: Float32Array.from(rr), lum: Float32Array.from(lu) };
 }
+function botFrame(){
+  bRaf = 0;
+  if(!BP) return;
+  const S = 420, R = 115, R2 = R*R;
+  let moving = false;
+  bctx.clearRect(0, 0, S, S);
+  for(let i = 0; i < BP.n; i++){
+    const dx = BP.x[i] - bMx, dy = BP.y[i] - bMy, d2 = dx*dx + dy*dy;
+    let g = 0;
+    if(d2 < R2 && d2 > .01){
+      const d = Math.sqrt(d2), f = 1 - d/R;
+      g = f;
+      const push = f * f * 15;
+      BP.vx[i] += (dx/d) * push;
+      BP.vy[i] += (dy/d) * push;
+    }
+    BP.vx[i] += (BP.hx[i] - BP.x[i]) * .085;
+    BP.vy[i] += (BP.hy[i] - BP.y[i]) * .085;
+    BP.vx[i] *= .8; BP.vy[i] *= .8;
+    BP.x[i] += BP.vx[i]; BP.y[i] += BP.vy[i];
+    if(Math.abs(BP.x[i] - BP.hx[i]) > .15 || Math.abs(BP.y[i] - BP.hy[i]) > .15 || g > 0) moving = true;
+    const sz = BP.r[i] * 3 * (1 + g*1.6);
+    const sp = g > .55 ? BSPRITES[2] : (g > .18 || BP.lum[i] < .35 ? BSPRITES[1] : BSPRITES[0]);
+    bctx.drawImage(sp, BP.x[i] - sz/2, BP.y[i] - sz/2, sz, sz);
+  }
+  if(bActive || moving) bRaf = requestAnimationFrame(botFrame);
+}
+function botKick(){ if(!bRaf && BP) bRaf = requestAnimationFrame(botFrame); }
+document.getElementById('inicio').addEventListener('pointermove', e => {
+  if(!BP || !botCanvas.classList.contains('show')) return;
+  const r = botCanvas.getBoundingClientRect();
+  bMx = (e.clientX - r.left) * (420 / r.width);
+  bMy = (e.clientY - r.top) * (420 / r.height);
+  bActive = true;
+  botKick();
+}, {passive:true});
+document.getElementById('inicio').addEventListener('pointerleave', () => { bActive = false; botKick(); });
+document.getElementById('inicio').addEventListener('pointerup', () => { bActive = false; });
+document.getElementById('inicio').addEventListener('pointercancel', () => { bActive = false; });
 (async () => {
-  try{ drawHalftone(await renderPixels(botImg.src)); }
+  try{
+    buildParticles(await renderPixels(botImg.src));
+    useCanvas();
+    botKick();
+  }
   catch(e){ /* se queda la imagen normal de reserva */ }
   try{
     const t = await fetch('https://thumbnails.roproxy.com/v1/users/avatar?userIds=9808241609&size=420x420&format=Png&isCircular=false').then(r => r.json());
     const d = (t.data || [])[0];
     if(d && d.state === 'Completed' && d.imageUrl){
-      try{ drawHalftone(await renderPixels(d.imageUrl)); }
+      try{
+        buildParticles(await renderPixels(d.imageUrl));
+        useCanvas();
+        botKick();
+      }
       catch(err){ useDots(d.imageUrl); }
     }
   }catch(e){ /* se queda el punto-matriz del monograma */ }
