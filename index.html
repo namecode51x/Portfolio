@@ -310,6 +310,25 @@ footer{border-top:1px solid rgba(96,165,250,.1);padding:34px 0;margin-top:40px}
 .sound-btn{background:var(--card);border:1px solid var(--card-border);color:var(--muted);width:36px;height:36px;border-radius:10px;font-size:.95rem;display:grid;place-items:center;transition:.25s;cursor:pointer}
 .sound-btn:hover{color:var(--sky);border-color:rgba(56,189,248,.5)}
 
+/* ===== Escena nocturna interactiva (Sobre mí) ===== */
+.me-scene{margin-top:64px;perspective:1100px;text-align:center}
+.me-tilt{position:relative;display:inline-block;width:100%;max-width:760px;border-radius:24px;overflow:hidden;border:1px solid var(--card-border);background:#0b1428;box-shadow:0 30px 80px rgba(0,0,0,.55),0 0 70px rgba(29,78,216,.22);transition:box-shadow .35s;will-change:transform;animation:meFloat 7s ease-in-out infinite}
+@keyframes meFloat{50%{translate:0 -9px}}
+.me-tilt:hover{box-shadow:0 34px 90px rgba(0,0,0,.6),0 0 90px rgba(56,189,248,.28)}
+.me-tilt img{width:100%;display:block;user-select:none;-webkit-user-drag:none;pointer-events:none}
+.me-light{position:absolute;inset:0;pointer-events:none;mix-blend-mode:screen;background:radial-gradient(320px circle at var(--gx,72%) var(--gy,40%),rgba(125,211,252,.22),transparent 62%)}
+.me-light.flick{animation:meFlick .5s steps(2) 2}
+@keyframes meFlick{50%{opacity:.15}}
+.me-hot{position:absolute;background:transparent;border:0;padding:0;cursor:pointer;border-radius:16px}
+.me-hot:focus-visible{outline:2px dashed rgba(56,189,248,.7);outline-offset:-6px}
+.me-cat{right:1.5%;top:26%;width:21%;height:36%}
+.me-desk{left:16%;top:11%;width:56%;height:40%}
+.me-bubble{position:absolute;top:4%;left:3%;max-width:250px;background:rgba(10,18,38,.92);border:1px solid rgba(56,189,248,.45);color:var(--txt);font-size:.82rem;padding:11px 15px;border-radius:14px 14px 14px 3px;opacity:0;transform:translateY(8px) scale(.9);transition:.3s cubic-bezier(.34,1.5,.64,1);pointer-events:none;box-shadow:0 10px 30px rgba(0,0,0,.5);z-index:5;text-align:left}
+.me-bubble.show{opacity:1;transform:none}
+.me-caption{margin-top:16px;font-family:'JetBrains Mono',monospace;font-size:.8rem;color:var(--muted)}
+.me-caption b{color:#7dd3fc;font-weight:600}
+.terminal{cursor:pointer}
+
 /* ===== Responsive ===== */
 @media(max-width:960px){
   .hero-inner{grid-template-columns:1fr;text-align:center}
@@ -351,7 +370,7 @@ footer{border-top:1px solid rgba(96,165,250,.1);padding:34px 0;margin-top:40px}
 
 <header class="nav" id="nav">
   <div class="nav-inner">
-    <a href="#inicio" class="logo"><span class="logo-mark">51</span>Name<span>Code51</span></a>
+    <a href="#inicio" class="logo"><span>NameCode51</span></a>
     <ul class="nav-links" id="navLinks">
       <li><a href="#inicio">Inicio</a></li>
       <li><a href="#sobre-mi">Sobre mí</a></li>
@@ -438,6 +457,16 @@ footer{border-top:1px solid rgba(96,165,250,.1);padding:34px 0;margin-top:40px}
         :ship()  <span class="c-com">-- 🚀</span>
 <span class="c-key">end</span></pre>
       </div>
+    </div>
+    <div class="me-scene reveal" id="meScene">
+      <div class="me-tilt" id="meTilt">
+        <img src="assets/me-night.png" alt="Ilustración de NameCode51 programando de madrugada con su gato naranja" loading="lazy" draggable="false">
+        <div class="me-light" id="meLight"></div>
+        <button class="me-hot me-desk" id="meDesk" aria-label="Tocar el teclado"></button>
+        <button class="me-hot me-cat" id="meCat" aria-label="Acariciar al gato"></button>
+        <div class="me-bubble" id="meBubble"></div>
+      </div>
+      <p class="me-caption"><b>~/sobre-mi</b> — yo cerrando bugs a las 3 AM con mi gato de QA 🐈 · toca el gato o el teclado</p>
     </div>
   </div>
 </section>
@@ -708,7 +737,7 @@ let lastSY = scrollY, skew = 0;
 })();
 
 /* ===== Toast de bienvenida ===== */
-setTimeout(() => showToast('👋 Bienvenido: arrastra al robot, hazle clic… y prueba escribir "vync"'), 1600);
+setTimeout(() => showToast('👋 Bienvenido: arrastra al robot, acaricia al gato nocturno… y escribe "vync"'), 1600);
 
 /* ===== Partículas + confeti ===== */
 const canvas = document.getElementById('particles'), ctx = canvas.getContext('2d');
@@ -828,6 +857,45 @@ botWrap.addEventListener('pointercancel', () => {
   dragX = dragY = 0;
 });
 
+/* ===== Escena nocturna interactiva ===== */
+const meScene = document.getElementById('meScene'), meTilt = document.getElementById('meTilt'),
+      meLight = document.getElementById('meLight'), meBubbleEl = document.getElementById('meBubble');
+let meBubbleTimer;
+function sayMe(text, ms = 2400){
+  meBubbleEl.textContent = text;
+  meBubbleEl.classList.add('show');
+  clearTimeout(meBubbleTimer);
+  meBubbleTimer = setTimeout(() => meBubbleEl.classList.remove('show'), ms);
+}
+if(FINE_POINTER){
+  meScene.addEventListener('pointermove', e => {
+    const r = meTilt.getBoundingClientRect();
+    if(e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) return;
+    const dx = (e.clientX - r.left) / r.width - .5, dy = (e.clientY - r.top) / r.height - .5;
+    meTilt.style.transform = `rotateX(${(-dy*6).toFixed(2)}deg) rotateY(${(dx*8).toFixed(2)}deg)`;
+    meLight.style.setProperty('--gx', ((e.clientX - r.left) / r.width * 100).toFixed(1) + '%');
+    meLight.style.setProperty('--gy', ((e.clientY - r.top) / r.height * 100).toFixed(1) + '%');
+  });
+  meScene.addEventListener('pointerleave', () => { meTilt.style.transform = ''; });
+}
+const CAT_SAYS = ['¡Miau! 🐈','prffff… 😌','El QA aprueba este build ✅','Miau = hay un bug bajo el mapa 🐛','¿Y mi snack de las 3 AM? 🍗'];
+let catPets = 0;
+document.getElementById('meCat').addEventListener('click', e => {
+  e.stopPropagation();
+  catPets++;
+  burst(e.clientX, e.clientY, catPets % 5 === 0 ? 60 : 14);
+  blip(760 + Math.random()*160, .09, 'sine', .1);
+  sayMe(CAT_SAYS[Math.random()*CAT_SAYS.length|0]);
+  if(catPets % 5 === 0){ fanfare(); showToast('🐾 Logro: cariño felino nivel ' + catPets + ' — QA aprobado'); }
+});
+const DESK_SAYS = ['escribiendo luau… ⌨️','git commit -m "fix: todo" 🚀','compilando el obby… 🧱','debuggeando a las 3 AM ☕'];
+document.getElementById('meDesk').addEventListener('click', e => {
+  e.stopPropagation();
+  [0, 90, 180, 300].forEach(d => setTimeout(() => blip(200 + Math.random()*90, .035, 'square', .07), d));
+  meLight.classList.remove('flick'); void meLight.offsetWidth; meLight.classList.add('flick');
+  sayMe(DESK_SAYS[Math.random()*DESK_SAYS.length|0]);
+});
+
 /* ===== Skin de Roblox en vivo ===== */
 (async () => {
   try{
@@ -876,6 +944,71 @@ document.addEventListener('mousemove', e => {
   card.style.setProperty('--my', (e.clientY - r.top) + 'px');
 }, {passive:true});
 
+/* ===== Títulos que se decodifican al pasar el mouse ===== */
+const GLYPHS = '!<>-_\\/[]{}=+*^?#01';
+document.querySelectorAll('.sec-title').forEach(t => {
+  if(t.children.length) return;
+  const original = t.textContent;
+  let running = false;
+  t.addEventListener('mouseenter', () => {
+    if(running) return;
+    running = true;
+    let frame = 0;
+    (function step(){
+      frame++;
+      const reveal = Math.floor(frame * 1.4);
+      let out = '';
+      for(let i = 0; i < original.length; i++){
+        const ch = original[i];
+        out += (ch === ' ' || i < reveal) ? ch : GLYPHS[Math.random()*GLYPHS.length|0];
+      }
+      t.textContent = out;
+      if(reveal < original.length) requestAnimationFrame(step);
+      else { t.textContent = original; running = false; }
+    })();
+  });
+});
+
+/* ===== Skills: clic para re-animar la barra ===== */
+document.querySelectorAll('.skill').forEach(skill => {
+  skill.addEventListener('click', () => {
+    const bar = skill.querySelector('.bar i'), val = skill.querySelector('.bar-val');
+    if(!bar || !val) return;
+    bar.style.width = '0'; void bar.offsetWidth; bar.style.width = bar.dataset.w;
+    const target = parseInt(val.textContent) || 0, t0 = performance.now();
+    (function tick(t){
+      const p = Math.min((t - t0)/1300, 1);
+      val.textContent = Math.round(target * (1 - Math.pow(1 - p, 3))) + '%';
+      if(p < 1) requestAnimationFrame(tick);
+    })(t0);
+    const r = skill.getBoundingClientRect();
+    burst(r.left + r.width/2, r.top + 24, 10);
+    blip(600, .07, 'triangle', .08);
+  });
+});
+
+/* ===== Terminal: clic para re-compilar ===== */
+document.querySelectorAll('.terminal').forEach(term => {
+  term.addEventListener('click', () => {
+    term.classList.remove('typed'); void term.offsetWidth; term.classList.add('typed');
+    [0, 60, 130, 210, 300].forEach(d => setTimeout(() => blip(210 + Math.random()*80, .03, 'square', .05), d));
+  });
+});
+
+/* ===== Chips que explotan al hacer clic ===== */
+document.querySelectorAll('.chip').forEach(chip => {
+  chip.addEventListener('click', () => {
+    const r = chip.getBoundingClientRect();
+    burst(r.left + r.width/2, r.top + r.height/2, 12);
+    blip(880, .06, 'sine', .09);
+    chip.animate(
+      [{transform:'scale(1)'},{transform:'scale(1.25) rotate(-6deg)'},{transform:'scale(1)'}],
+      {duration:320, easing:'cubic-bezier(.34,1.6,.64,1)'}
+    );
+  });
+});
+
+
 
 /* ===== Efecto de escritura ===== */
 const roles = ['Scripter Luau','Diseñador de GUI','Builder & Modelador 3D','Python Dev','AI-assisted Developer'];
@@ -891,7 +1024,7 @@ let ri = 0, ci = 0, del = false;
 })();
 
 /* ===== Marquee ===== */
-const ITEMS = ['ROBLOX STUDIO','LUAU','PYTHON','BLENDER','GUI DESIGN','BUILDING','AI-ASSISTED','VYNC STUDIO','GAMED EV'];
+const ITEMS = ['ROBLOX STUDIO','LUAU','PYTHON','BLENDER','GUI DESIGN','BUILDING','AI-ASSISTED','VYNC STUDIO','GAME DEV'];
 document.getElementById('marquee').innerHTML =
   [...ITEMS, ...ITEMS].map(t => `<span>${t} <i>✦</i></span>`).join('');
 
