@@ -1,27 +1,35 @@
-# Portfolio — NameCode51 🎮
+# Portfolio — NameCode51 🎮 | Vync Studio
 
-Web portafolio personal para desarrollador de juegos de Roblox.
+Web portafolio personal: desarrollador de juegos de Roblox, fundador de Vync Studio.
 
-## Cómo verla
-Abre `index.html` en cualquier navegador (doble clic). No necesita servidor ni dependencias.
+## 🌐 Ver la web
+Activada con **GitHub Pages**: `https://namecode51x.github.io/Portfolio/`
 
 ## Qué incluye
-- Diseño oscuro con aurora animada, grid y textura de ruido (nada plano)
-- Glassmorphism (tarjetas de cristal con blur), degradados violeta→cian
-- Efecto de escritura en el héroe con tus roles
-- Barras de skills animadas al hacer scroll
-- Tilt 3D en las tarjetas de proyectos
-- Menú responsive para móvil
-- 100% un solo archivo: `index.html` (HTML + CSS + JS)
+- Tema azul con aurora animada, glassmorphism y degradados
+- **Galería automática** con 3 categorías: Modelos 3D, Construcciones y Sistemas
+- **Juegos automáticos**: se cargan solos desde la comunidad de Roblox de Vync Studio
+- **Proyectos de GitHub automáticos**: tus repos públicos aparecen solos
+- Enlaces a la comunidad [Vync Studio](https://www.roblox.com/es/communities/877730011/Vync-Studio#!/about)
+- Efecto de escritura, barras de skills animadas, tilt 3D, lightbox, responsive
 
-## Personalizar (todo está dentro de `index.html`)
-1. **Proyectos reales**: busca la sección `<!-- PROYECTOS -->` y edita nombre, descripción, tags y el fondo de cada tarjeta (`pt-1`, `pt-2`, `pt-3`).
-2. **Discord y Roblox**: en la sección `<!-- CONTACTO -->` reemplaza `TU_ID_AQUI` en los enlaces por tu ID real de Discord y de Roblox.
-3. **Porcentajes de skills**: cambia los valores `data-w="92%"` y el texto `<span class="bar-val">92%</span>`.
-4. **Roles del efecto de escritura**: edita la lista `roles` en el `<script>` del final.
-5. **Colores**: cambia las variables al inicio del CSS (`--violet`, `--cyan`, `--grad`).
+## 📸 Cómo añadir fotos y videos a la galería (sin tocar código)
+1. Entra al repo → **Add file → Upload files**
+2. Sube tus archivos a la carpeta que toque:
+   - `media/modelos/` → modelos 3D hechos en Blender
+   - `media/construcciones/` → maps y builds
+   - `media/sistemas/` → capturas/videos de tus scripts y GUIs
+3. Formatos: imágenes `png, jpg, webp, gif` y videos `mp4, webm`
+4. Al guardar, aparecen automáticamente en la web (recarga la página)
 
-## Publicar gratis
-1. Sube `index.html` a un repositorio de GitHub.
-2. En el repo: Settings → Pages → Branch: `main` → Save.
-3. Tu web queda en `https://tuusuario.github.io/nombre-del-repo/`.
+> Consejo para videos: graba la pantalla en Roblox Studio, exporta en **MP4** y mantén los archivos por debajo de ~50 MB para que carguen rápido.
+
+## Cómo funciona lo automático
+- **Juegos**: la web consulta la API pública de Roblox del grupo de Vync Studio (id `877730011`). Cada juego público nuevo aparece solo.
+- **GitHub**: consulta la API pública de tu usuario (`namecode51x`) y muestra hasta 6 repos públicos sin forks, ordenados por actividad.
+
+## Personalización rápida (en `index.html`)
+1. **Discord**: busca `TU_ID_AQUI` y pon tu ID real.
+2. **Porcentajes de skills**: cambia `data-w="92%"` y el texto `bar-val`.
+3. **Roles del efecto de escritura**: edita la lista `roles` en el `<script>`.
+4. **Colores**: variables CSS al inicio (`--sky`, `--blue`, `--grad`).
