@@ -136,9 +136,8 @@ p{text-wrap:pretty}
 
 /* Mascota robot */
 .bot-zone{position:relative;display:grid;place-items:center;min-height:420px}
-.bot{width:min(360px,72vw);position:relative;border-radius:26px;border:1px solid rgba(100,255,218,.22);background:#112240;will-change:transform;animation:botFloat 5s ease-in-out infinite;transition:filter .3s;user-select:none;-webkit-user-drag:none}
+.bot{width:min(360px,72vw);position:relative;border-radius:26px;border:1px solid rgba(100,255,218,.22);background:#112240;will-change:transform;animation:botFloat 5s ease-in-out infinite;user-select:none;-webkit-user-drag:none}
 @keyframes botFloat{0%,100%{transform:translateY(0) rotate(-1.5deg)}50%{transform:translateY(-22px) rotate(1.5deg)}}
-.bot:hover{filter:drop-shadow(0 0 34px rgba(100,255,218,.5))}
 .bot.wobble{animation:wobble .6s ease, botFloat 5s ease-in-out .6s infinite}
 @keyframes wobble{0%{transform:rotate(0) scale(1)}25%{transform:rotate(-7deg) scale(1.05)}50%{transform:rotate(6deg) scale(1.04)}75%{transform:rotate(-3deg) scale(1.02)}100%{transform:rotate(0) scale(1)}}
 .bot.spin{animation:spinJoy 1.1s cubic-bezier(.34,1.4,.64,1)}
@@ -952,25 +951,34 @@ function useDots(url){
 
 /* ===== Campo de orbes interactivo (estilo retrato ASCII) ===== */
 const bctx = botCanvas.getContext('2d');
-const BSPRITES = ['#64ffda', '#9ff2de', '#eafff8'].map(col => {
-  const s = document.createElement('canvas'); s.width = s.height = 32;
+const BDPR = Math.min(devicePixelRatio || 1, 2);
+const BSPRITES = ['#64ffda', '#9ff2de', '#f0fffa'].map(col => {
+  const s = document.createElement('canvas'); s.width = s.height = 64;
   const sc = s.getContext('2d');
-  const g = sc.createRadialGradient(16, 16, 0, 16, 16, 16);
-  g.addColorStop(0, col); g.addColorStop(.55, col); g.addColorStop(1, 'rgba(100,255,218,0)');
-  sc.fillStyle = g; sc.fillRect(0, 0, 32, 32);
+  const g = sc.createRadialGradient(32, 32, 0, 32, 32, 32);
+  g.addColorStop(0, col);
+  g.addColorStop(.42, col);
+  g.addColorStop(1, 'rgba(100,255,218,0)');
+  sc.fillStyle = g; sc.beginPath(); sc.arc(32, 32, 32, 0, 7); sc.fill();
   return s;
 });
-let BP = null, bMx = -9999, bMy = -9999, bActive = false, bRaf = 0;
+let BP = null, bCx = -9999, bCy = -9999, bActive = false, bRaf = 0, bRect = null;
+function sizeBotCanvas(){
+  botCanvas.width = 420 * BDPR;
+  botCanvas.height = 420 * BDPR;
+  bctx.imageSmoothingEnabled = true;
+  bctx.imageSmoothingQuality = 'high';
+}
 function buildParticles(data){
-  const S = 420, step = 6;
+  const S = 420, step = 8;
   const hx = [], hy = [], rr = [], lu = [];
   for(let y = step; y < S; y += step){
     for(let x = step; x < S; x += step){
       const i = (((y|0)*S) + (x|0)) * 4, a = data[i+3];
       if(a < 46) continue;
       const lum = data[i]*.3 + data[i+1]*.59 + data[i+2]*.11;
-      const rad = step * .5 * (a/255) * (.42 + .58*(1 - lum/255));
-      if(rad < .5) continue;
+      const rad = step * .58 * (a/255) * (.4 + .6*(1 - lum/255));
+      if(rad < .8) continue;
       hx.push(x); hy.push(y); rr.push(rad); lu.push(lum/255);
     }
   }
@@ -980,50 +988,54 @@ function buildParticles(data){
     x: Float32Array.from(hx), y: Float32Array.from(hy),
     vx: new Float32Array(n), vy: new Float32Array(n),
     r: Float32Array.from(rr), lum: Float32Array.from(lu) };
+  sizeBotCanvas();
 }
 function botFrame(){
   bRaf = 0;
-  if(!BP) return;
-  const S = 420, R = 115, R2 = R*R;
+  if(!BP || !bRect) return;
+  const S = 420, R = 130, R2 = R*R;
   let moving = false;
+  bctx.setTransform(BDPR, 0, 0, BDPR, 0, 0);
   bctx.clearRect(0, 0, S, S);
+  const mx = (bCx - bRect.left) * (S / bRect.width), my = (bCy - bRect.top) * (S / bRect.height);
   for(let i = 0; i < BP.n; i++){
-    const dx = BP.x[i] - bMx, dy = BP.y[i] - bMy, d2 = dx*dx + dy*dy;
+    const dx = BP.x[i] - mx, dy = BP.y[i] - my, d2 = dx*dx + dy*dy;
     let g = 0;
     if(d2 < R2 && d2 > .01){
       const d = Math.sqrt(d2), f = 1 - d/R;
       g = f;
-      const push = f * f * 15;
+      const push = f * f * 16;
       BP.vx[i] += (dx/d) * push;
       BP.vy[i] += (dy/d) * push;
     }
-    BP.vx[i] += (BP.hx[i] - BP.x[i]) * .085;
-    BP.vy[i] += (BP.hy[i] - BP.y[i]) * .085;
+    BP.vx[i] += (BP.hx[i] - BP.x[i]) * .09;
+    BP.vy[i] += (BP.hy[i] - BP.y[i]) * .09;
     BP.vx[i] *= .8; BP.vy[i] *= .8;
     BP.x[i] += BP.vx[i]; BP.y[i] += BP.vy[i];
-    if(Math.abs(BP.x[i] - BP.hx[i]) > .15 || Math.abs(BP.y[i] - BP.hy[i]) > .15 || g > 0) moving = true;
-    const sz = BP.r[i] * 3 * (1 + g*1.6);
-    const sp = g > .55 ? BSPRITES[2] : (g > .18 || BP.lum[i] < .35 ? BSPRITES[1] : BSPRITES[0]);
+    if(Math.abs(BP.x[i] - BP.hx[i]) > .2 || Math.abs(BP.y[i] - BP.hy[i]) > .2 || g > 0) moving = true;
+    const sz = BP.r[i] * 2.6 * (1 + g*1.7);
+    const sp = g > .5 ? BSPRITES[2] : (g > .15 || BP.lum[i] < .35 ? BSPRITES[1] : BSPRITES[0]);
     bctx.drawImage(sp, BP.x[i] - sz/2, BP.y[i] - sz/2, sz, sz);
   }
   if(bActive || moving) bRaf = requestAnimationFrame(botFrame);
 }
 function botKick(){ if(!bRaf && BP) bRaf = requestAnimationFrame(botFrame); }
-document.getElementById('inicio').addEventListener('pointermove', e => {
+const heroSec = document.getElementById('inicio');
+heroSec.addEventListener('pointermove', e => {
   if(!BP || !botCanvas.classList.contains('show')) return;
-  const r = botCanvas.getBoundingClientRect();
-  bMx = (e.clientX - r.left) * (420 / r.width);
-  bMy = (e.clientY - r.top) * (420 / r.height);
+  bCx = e.clientX; bCy = e.clientY;
+  bRect = botCanvas.getBoundingClientRect();
   bActive = true;
   botKick();
 }, {passive:true});
-document.getElementById('inicio').addEventListener('pointerleave', () => { bActive = false; botKick(); });
-document.getElementById('inicio').addEventListener('pointerup', () => { bActive = false; });
-document.getElementById('inicio').addEventListener('pointercancel', () => { bActive = false; });
+heroSec.addEventListener('pointerleave', () => { bActive = false; botKick(); });
+heroSec.addEventListener('pointerup', () => { bActive = false; });
+heroSec.addEventListener('pointercancel', () => { bActive = false; });
 (async () => {
   try{
     buildParticles(await renderPixels(botImg.src));
     useCanvas();
+    bRect = botCanvas.getBoundingClientRect();
     botKick();
   }
   catch(e){ /* se queda la imagen normal de reserva */ }
@@ -1034,6 +1046,7 @@ document.getElementById('inicio').addEventListener('pointercancel', () => { bAct
       try{
         buildParticles(await renderPixels(d.imageUrl));
         useCanvas();
+        bRect = botCanvas.getBoundingClientRect();
         botKick();
       }
       catch(err){ useDots(d.imageUrl); }
