@@ -116,6 +116,7 @@ p{text-wrap:pretty}
 .btn-primary{background:var(--grad);color:#060b18;box-shadow:0 8px 30px rgba(37,99,235,.45);border:0;cursor:pointer}
 .btn-primary:hover{box-shadow:0 14px 44px rgba(56,189,248,.55)}
 .btn-ghost{border:1px solid var(--card-border);color:var(--txt);background:var(--card)}
+.btn:hover{transform:translateY(-1px)}
 .btn:active{transform:scale(.97)}
 .btn-ghost:hover{border-color:rgba(56,189,248,.55);background:rgba(56,189,248,.1)}
 .chips{display:flex;gap:9px;flex-wrap:wrap;margin-top:34px}
@@ -212,11 +213,13 @@ section{padding:100px 0}
 .tab:hover{color:var(--txt);border-color:rgba(56,189,248,.4)}
 .tab.active{background:var(--grad);color:#060b18;border-color:transparent;box-shadow:0 8px 26px rgba(37,99,235,.4)}
 .gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-.media-card{position:relative;border-radius:16px;overflow:hidden;border:1px solid var(--card-border);background:var(--bg-soft);cursor:zoom-in;transition:border-color .2s var(--ease),box-shadow .2s var(--ease);aspect-ratio:16/11;will-change:transform}
-.media-card:hover{border-color:rgba(56,189,248,.55);box-shadow:0 20px 50px rgba(0,0,0,.5)}
+.media-card{position:relative;border-radius:16px;overflow:hidden;border:1px solid var(--card-border);background:var(--bg-soft);cursor:zoom-in;transition:border-color .2s var(--ease),box-shadow .2s var(--ease);transition:border-color .2s var(--ease),box-shadow .2s var(--ease),transform .2s var(--ease);aspect-ratio:16/11;will-change:transform}
+.media-card:hover{border-color:rgba(56,189,248,.55);box-shadow:0 14px 40px rgba(0,0,0,.45);transform:translateY(-2px)}
 .media-card img,.media-card video{width:100%;height:100%;object-fit:cover;display:block}
 .media-card .m-type{position:absolute;top:12px;right:12px;font-family:'JetBrains Mono',monospace;font-size:.62rem;padding:4px 10px;border-radius:99px;background:rgba(6,11,24,.7);backdrop-filter:blur(6px);border:1px solid rgba(96,165,250,.3);color:#7dd3fc;pointer-events:none}
 .media-card video{pointer-events:none}
+.media-card img,.media-card video{transition:transform .45s var(--ease)}
+.media-card:hover img,.media-card:hover video{transform:scale(1.03)}
 .empty,.loading{grid-column:1/-1;border:1.5px dashed rgba(96,165,250,.35);border-radius:16px;padding:38px 26px;text-align:center;color:var(--muted);font-size:.9rem}
 .empty b{color:var(--sky)}
 .empty code{font-family:'JetBrains Mono',monospace;background:rgba(56,189,248,.1);padding:2px 8px;border-radius:6px;color:#7dd3fc;font-size:.8rem}
@@ -232,11 +235,11 @@ section{padding:100px 0}
 
 /* ===== Juegos ===== */
 .games-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
-.game-card{display:block;text-decoration:none;color:var(--txt);border-radius:var(--radius);overflow:hidden;border:1px solid var(--card-border);background:var(--card);transition:border-color .3s,box-shadow .3s;will-change:transform}
-.game-card:hover{border-color:rgba(56,189,248,.55);box-shadow:0 22px 55px rgba(0,0,0,.5),0 0 45px rgba(37,99,235,.2)}
+.game-card{display:block;text-decoration:none;color:var(--txt);border-radius:var(--radius);overflow:hidden;border:1px solid var(--card-border);background:var(--card);transition:border-color .2s var(--ease),box-shadow .2s var(--ease),transform .2s var(--ease)}
+.game-card:hover{border-color:rgba(56,189,248,.55);box-shadow:0 16px 44px rgba(0,0,0,.45),0 0 36px rgba(37,99,235,.18);transform:translateY(-2px)}
 .game-thumb{aspect-ratio:16/9;background:linear-gradient(135deg,#12234d,#0a1a3a);display:grid;place-items:center;color:var(--muted);font-size:.8rem;overflow:hidden}
-.game-thumb img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s}
-.game-card:hover .game-thumb img{transform:scale(1.07)}
+.game-thumb img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .45s var(--ease)}
+.game-card:hover .game-thumb img{transform:scale(1.03)}
 .game-body{padding:18px 20px}
 .game-body h3{font-family:'Sora',sans-serif;font-size:1rem;margin-bottom:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .game-body span{font-family:'JetBrains Mono',monospace;font-size:.68rem;color:#7dd3fc}
@@ -248,8 +251,8 @@ section{padding:100px 0}
 
 /* ===== GitHub ===== */
 .gh-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-.gh-card{display:flex;flex-direction:column;gap:10px;padding:24px;border-radius:var(--radius);border:1px solid var(--card-border);background:var(--card);text-decoration:none;color:var(--txt);transition:.2s var(--ease);overflow:hidden}
-.gh-card:hover{border-color:rgba(56,189,248,.5);box-shadow:0 12px 36px rgba(0,0,0,.4)}
+.gh-card{display:flex;flex-direction:column;gap:10px;padding:24px;border-radius:var(--radius);border:1px solid var(--card-border);background:var(--card);text-decoration:none;color:var(--txt);transition:border-color .2s var(--ease),box-shadow .2s var(--ease),transform .2s var(--ease);overflow:hidden}
+.gh-card:hover{border-color:rgba(56,189,248,.5);box-shadow:0 14px 40px rgba(0,0,0,.42);transform:translateY(-2px)}
 .gh-card .gh-name{font-family:'Sora',sans-serif;font-size:1rem;color:#7dd3fc;display:flex;align-items:center;gap:8px}
 .gh-card .gh-name svg{width:17px;height:17px;fill:currentColor;flex-shrink:0}
 .gh-card .gh-desc{font-size:.84rem;color:var(--muted);flex:1}
@@ -873,16 +876,6 @@ document.addEventListener('mousemove', e => {
   card.style.setProperty('--my', (e.clientY - r.top) + 'px');
 }, {passive:true});
 
-/* ===== Tilt 3D en tarjetas de medios y juegos ===== */
-function attachTilt(el){
-  if(!FINE_POINTER) return;
-  el.addEventListener('mousemove', ev => {
-    const r = el.getBoundingClientRect();
-    const x = (ev.clientX - r.left)/r.width - .5, y = (ev.clientY - r.top)/r.height - .5;
-    el.style.transform = `perspective(800px) rotateY(${x*8}deg) rotateX(${-y*8}deg) translateY(-4px)`;
-  });
-  el.addEventListener('mouseleave', () => el.style.transform = '');
-}
 
 /* ===== Efecto de escritura ===== */
 const roles = ['Scripter Luau','Diseñador de GUI','Builder & Modelador 3D','Python Dev','AI-assisted Developer'];
@@ -986,7 +979,6 @@ async function loadGallery(folder){
         card.addEventListener('mouseenter', () => v.play().catch(()=>{}));
         card.addEventListener('mouseleave', () => { v.pause(); v.currentTime = 0; });
       }
-      attachTilt(card);
       staggerIn(card, idx);
       gallery.appendChild(card);
     });
@@ -1033,7 +1025,6 @@ const gamesGrid = document.getElementById('gamesGrid');
           ? `<img src="${iconMap[game.id]}" alt="${game.name}" loading="lazy">`
           : '🎮 sin miniatura'}</div>
         <div class="game-body"><h3>${game.name}</h3><span>Vync Studio · jugar ↗</span></div>`;
-      attachTilt(a);
       staggerIn(a, idx);
       gamesGrid.appendChild(a);
     });
