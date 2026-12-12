@@ -44,17 +44,6 @@ p{text-wrap:pretty}
 ::-webkit-scrollbar-track{background:var(--bg)}
 ::-webkit-scrollbar-thumb{background:linear-gradient(#38bdf8,#2563eb);border-radius:6px}
 
-/* ===== Cursor personalizado ===== */
-@media(hover:hover) and (pointer:fine){
-  body{cursor:none}
-  a,button,.media-card,.tab{cursor:none}
-  .cursor-dot,.cursor-ring{position:fixed;top:0;left:0;z-index:9999;pointer-events:none;border-radius:50%;transform:translate(-50%,-50%)}
-  .cursor-dot{width:7px;height:7px;background:var(--sky);box-shadow:0 0 12px rgba(56,189,248,.9)}
-  .cursor-ring{width:34px;height:34px;border:1.5px solid rgba(56,189,248,.5);transition:width .2s,height .2s,border-color .2s,background .2s}
-  .cursor-ring.hovering{width:52px;height:52px;border-color:rgba(56,189,248,.9);background:rgba(56,189,248,.08)}
-}
-@media(hover:none){.cursor-dot,.cursor-ring{display:none}}
-
 /* ===== Barra de progreso ===== */
 .progress{position:fixed;top:0;left:0;height:3px;width:0;background:var(--grad);z-index:200;box-shadow:0 0 12px rgba(56,189,248,.8)}
 
@@ -79,6 +68,9 @@ p{text-wrap:pretty}
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 .wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px}
+
+/* ===== Performance: no renderizar secciones fuera de pantalla ===== */
+#sobre-mi,#skills,#galeria,#juegos,#github,#contacto{content-visibility:auto;contain-intrinsic-size:auto 900px}
 
 /* ===== Nav ===== */
 .nav{position:fixed;top:0;left:0;right:0;z-index:100;transition:.35s;border-bottom:1px solid transparent}
@@ -290,7 +282,6 @@ footer{border-top:1px solid rgba(96,165,250,.1);padding:34px 0;margin-top:40px}
 .reveal-item.in{opacity:1;transform:none}
 .terminal pre{clip-path:inset(0 0 100% 0);transition:clip-path 2.4s cubic-bezier(.4,0,.2,1) .3s}
 .terminal.typed pre{clip-path:inset(0 0 0% 0)}
-#orb{position:fixed;top:0;left:0;width:560px;height:560px;border-radius:50%;pointer-events:none;z-index:-1;mix-blend-mode:screen;transform:translate(-50%,-50%);will-change:transform;background:radial-gradient(circle,rgba(56,189,248,.09),rgba(37,99,235,.05) 40%,transparent 65%)}
 
 /* ===== Toque único ===== */
 @property --ang{syntax:'<angle>';initial-value:0deg;inherits:false}
@@ -360,8 +351,6 @@ footer{border-top:1px solid rgba(96,165,250,.1);padding:34px 0;margin-top:40px}
 
 <div class="progress" id="progress"></div>
 <div id="spotlight"></div>
-<div class="cursor-dot" id="cDot"></div>
-<div class="cursor-ring" id="cRing"></div>
 <canvas id="particles"></canvas>
 
 <div class="aurora"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div></div>
@@ -620,37 +609,18 @@ const burger = document.getElementById('burger'), links = document.getElementByI
 burger.addEventListener('click', () => { burger.classList.toggle('open'); links.classList.toggle('open'); });
 links.querySelectorAll('a').forEach(a => a.addEventListener('click', () => { burger.classList.remove('open'); links.classList.remove('open'); }));
 
-/* ===== Cursor personalizado ===== */
-if(FINE_POINTER){
-  const dot = document.getElementById('cDot'), ring = document.getElementById('cRing');
-  let mx = innerWidth/2, my = innerHeight/2, rx = mx, ry = my;
-  addEventListener('mousemove', e => {
-    mx = e.clientX; my = e.clientY;
-    dot.style.transform = `translate(${mx}px,${my}px) translate(-50%,-50%)`;
+/* ===== Spotlight que sigue el cursor (1 update por frame) ===== */
+let spX = innerWidth/2, spY = innerHeight/3, spPending = false;
+addEventListener('mousemove', e => {
+  spX = e.clientX; spY = e.clientY;
+  if(spPending) return;
+  spPending = true;
+  requestAnimationFrame(() => {
+    document.documentElement.style.setProperty('--sx', spX + 'px');
+    document.documentElement.style.setProperty('--sy', spY + 'px');
+    spPending = false;
   });
-  (function ringLoop(){
-    rx += (mx - rx) * .16; ry += (my - ry) * .16;
-    ring.style.transform = `translate(${rx}px,${ry}px) translate(-50%,-50%)`;
-    requestAnimationFrame(ringLoop);
-  })();
-  document.addEventListener('mouseover', e => {
-    ring.classList.toggle('hovering', !!e.target.closest('a,button,.media-card,.tab,input'));
-  });
-}
-
-/* ===== Orbe de luz que persigue el cursor ===== */
-const orb = document.createElement('div');
-orb.id = 'orb';
-document.body.appendChild(orb);
-let ox = innerWidth/2, oy = innerHeight/2, tx = ox, ty = oy;
-addEventListener('mousemove', e => { tx = e.clientX; ty = e.clientY; });
-(function orbLoop(){
-  ox += (tx - ox) * .06; oy += (ty - oy) * .06;
-  orb.style.left = ox + 'px'; orb.style.top = oy + 'px';
-  document.documentElement.style.setProperty('--sx', ox + 'px');
-  document.documentElement.style.setProperty('--sy', oy + 'px');
-  requestAnimationFrame(orbLoop);
-})();
+}, {passive:true});
 
 /* ===== Ripple al hacer clic ===== */
 document.addEventListener('pointerdown', e => {
@@ -726,16 +696,6 @@ document.addEventListener('mouseover', e => {
 });
 function fanfare(){ [523, 659, 784, 1046].forEach((f, i) => setTimeout(() => blip(f, .16, 'square', .09), i*110)); }
 
-/* ===== Skew según velocidad de scroll ===== */
-let lastSY = scrollY, skew = 0;
-(function skewLoop(){
-  const target = Math.max(-1.4, Math.min(1.4, (scrollY - lastSY) * .06));
-  lastSY = scrollY;
-  skew += (target - skew) * .1;
-  document.querySelector('main').style.transform = `skewY(${skew.toFixed(3)}deg)`;
-  requestAnimationFrame(skewLoop);
-})();
-
 /* ===== Toast de bienvenida ===== */
 setTimeout(() => showToast('👋 Bienvenido: arrastra al robot, acaricia al gato nocturno… y escribe "vync"'), 1600);
 
@@ -745,7 +705,8 @@ let W, H, parts = [];
 const COLORS = ['#38bdf8','#60a5fa','#818cf8','#e0f2fe','#2563eb'];
 function resize(){ W = canvas.width = innerWidth; H = canvas.height = innerHeight; }
 resize(); addEventListener('resize', resize);
-for(let i = 0; i < 55; i++) parts.push({
+const P_COUNT = innerWidth < 700 ? 20 : 34;
+for(let i = 0; i < P_COUNT; i++) parts.push({
   x: Math.random()*innerWidth, y: Math.random()*innerHeight,
   r: Math.random()*2.2 + .6, vy: -(Math.random()*.35 + .12), vx: (Math.random()-.5)*.15,
   c: COLORS[Math.random()*COLORS.length|0], a: Math.random()*.5 + .15, depth: Math.random()*.8 + .2
@@ -760,6 +721,8 @@ function burst(x, y, n = 46){
   }
 }
 (function draw(){
+  requestAnimationFrame(draw);
+  if(document.hidden) return;
   ctx.clearRect(0, 0, W, H);
   for(let i = parts.length - 1; i >= 0; i--){
     const p = parts[i];
