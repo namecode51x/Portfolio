@@ -204,9 +204,10 @@ section{padding:100px 0}
 @keyframes rot{to{transform:rotate(360deg)}}
 
 /* Lightbox */
-.lightbox{position:fixed;inset:0;z-index:200;background:rgba(4,8,18,.92);backdrop-filter:blur(10px);display:none;place-items:center;padding:28px}
-.lightbox.open{display:grid}
-.lightbox img,.lightbox video{max-width:min(1000px,94vw);max-height:86vh;border-radius:16px;border:1px solid var(--card-border);box-shadow:0 30px 90px rgba(0,0,0,.7)}
+.lightbox{position:fixed;inset:0;z-index:200;background:rgba(4,8,18,.92);backdrop-filter:blur(10px);display:grid;place-items:center;padding:28px;opacity:0;visibility:hidden;transition:opacity .35s,visibility .35s}
+.lightbox.open{opacity:1;visibility:visible}
+.lightbox img,.lightbox video{max-width:min(1000px,94vw);max-height:86vh;border-radius:16px;border:1px solid var(--card-border);box-shadow:0 30px 90px rgba(0,0,0,.7);transform:scale(.88);transition:transform .45s cubic-bezier(.34,1.4,.64,1)}
+.lightbox.open img,.lightbox.open video{transform:scale(1)}
 .lightbox .close{position:absolute;top:20px;right:26px;background:none;border:0;color:var(--txt);font-size:2rem;cursor:pointer;line-height:1}
 
 /* ===== Juegos ===== */
@@ -255,6 +256,37 @@ footer{border-top:1px solid rgba(96,165,250,.1);padding:34px 0;margin-top:40px}
 .toast{position:fixed;bottom:26px;left:50%;transform:translate(-50%,80px);background:rgba(10,18,38,.95);border:1px solid rgba(56,189,248,.5);color:var(--txt);padding:12px 22px;border-radius:12px;font-size:.85rem;z-index:150;transition:.4s cubic-bezier(.34,1.4,.64,1);box-shadow:0 12px 40px rgba(0,0,0,.6)}
 .toast.show{transform:translate(-50%,0)}
 
+/* ===== Micro-interacciones premium ===== */
+.btn,.tab{position:relative;overflow:hidden}
+.ripple{position:absolute;border-radius:50%;background:rgba(255,255,255,.35);transform:scale(0);animation:rip .65s ease-out forwards;pointer-events:none}
+.tab .ripple,.btn-ghost .ripple{background:rgba(56,189,248,.3)}
+@keyframes rip{to{transform:scale(2.6);opacity:0}}
+.grad{background-size:200% auto;animation:gradShift 5s ease-in-out infinite}
+@keyframes gradShift{50%{background-position:100% center}}
+.reveal-item{opacity:0;transform:translateY(26px) scale(.97);transition:opacity .6s cubic-bezier(.22,1,.36,1),transform .6s cubic-bezier(.22,1,.36,1)}
+.reveal-item.in{opacity:1;transform:none}
+.terminal pre{clip-path:inset(0 0 100% 0);transition:clip-path 2.4s cubic-bezier(.4,0,.2,1) .3s}
+.terminal.typed pre{clip-path:inset(0 0 0% 0)}
+#orb{position:fixed;top:0;left:0;width:560px;height:560px;border-radius:50%;pointer-events:none;z-index:-1;mix-blend-mode:screen;transform:translate(-50%,-50%);will-change:transform;background:radial-gradient(circle,rgba(56,189,248,.09),rgba(37,99,235,.05) 40%,transparent 65%)}
+
+/* ===== Toque único ===== */
+@property --ang{syntax:'<angle>';initial-value:0deg;inherits:false}
+.shine::before{content:'';position:absolute;inset:0;border-radius:inherit;padding:1.5px;background:conic-gradient(from var(--ang),transparent 0 18%,#38bdf8 32%,#7dd3fc 42%,transparent 55% 100%);-webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);mask-composite:exclude;opacity:0;transition:opacity .4s;animation:spinAng 3.2s linear infinite;pointer-events:none;z-index:2}
+.shine:hover::before{opacity:1}
+@keyframes spinAng{to{--ang:360deg}}
+#spotlight{position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(560px circle at var(--sx,50%) var(--sy,30%),rgba(96,165,250,.09),transparent 62%)}
+.ltr{display:inline-block;background:var(--grad);background-size:200% auto;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;transition:transform .25s cubic-bezier(.34,1.6,.64,1),filter .25s;animation:ltrIn .7s cubic-bezier(.22,1.4,.36,1) backwards;animation-delay:calc(var(--i)*70ms + .3s)}
+.ltr:hover{transform:translateY(-12px) rotate(-8deg) scale(1.18);filter:drop-shadow(0 0 14px rgba(56,189,248,.9))}
+@keyframes ltrIn{from{opacity:0;transform:translateY(60px) rotate(12deg) scale(.6)}}
+.hero-name.wave .ltr{animation:ltrWave .55s ease;animation-delay:calc(var(--i)*55ms)}
+@keyframes ltrWave{35%{transform:translateY(-16px) rotate(-6deg) scale(1.12)}}
+.click-ring{position:fixed;border:2px solid rgba(56,189,248,.6);border-radius:50%;pointer-events:none;z-index:98;transform:translate(-50%,-50%);animation:ringGrow .7s ease-out forwards}
+@keyframes ringGrow{from{width:8px;height:8px;opacity:.9}to{width:110px;height:110px;opacity:0}}
+.bot-wrap{position:relative;display:inline-block;cursor:grab;touch-action:none}
+.bot-wrap:active{cursor:grabbing}
+.sound-btn{background:var(--card);border:1px solid var(--card-border);color:var(--muted);width:36px;height:36px;border-radius:10px;font-size:.95rem;display:grid;place-items:center;transition:.25s;cursor:pointer}
+.sound-btn:hover{color:var(--sky);border-color:rgba(56,189,248,.5)}
+
 /* ===== Responsive ===== */
 @media(max-width:960px){
   .hero-inner{grid-template-columns:1fr;text-align:center}
@@ -283,6 +315,7 @@ footer{border-top:1px solid rgba(96,165,250,.1);padding:34px 0;margin-top:40px}
 <body>
 
 <div class="progress" id="progress"></div>
+<div id="spotlight"></div>
 <div class="cursor-dot" id="cDot"></div>
 <div class="cursor-ring" id="cRing"></div>
 <canvas id="particles"></canvas>
@@ -303,7 +336,10 @@ footer{border-top:1px solid rgba(96,165,250,.1);padding:34px 0;margin-top:40px}
       <li><a href="#github">GitHub</a></li>
       <li><a href="#contacto" class="btn btn-ghost" style="padding:9px 20px">Contactar</a></li>
     </ul>
-    <button class="burger" id="burger" aria-label="Menú"><span></span><span></span><span></span></button>
+    <div style="display:flex;align-items:center;gap:10px">
+      <button class="sound-btn" id="soundBtn" title="Activar/desactivar sonidos">🔇</button>
+      <button class="burger" id="burger" aria-label="Menú"><span></span><span></span><span></span></button>
+    </div>
   </div>
 </header>
 
@@ -329,9 +365,11 @@ footer{border-top:1px solid rgba(96,165,250,.1);padding:34px 0;margin-top:40px}
     </div>
     <div class="bot-zone">
       <div class="bot-glow"></div>
-      <img class="bot" id="bot" src="assets/vync-bot.png" alt="Mascota de Vync Studio" draggable="false">
+      <div class="bot-wrap" id="botWrap">
+        <img class="bot" id="bot" src="assets/vync-bot.png" alt="Mascota de Vync Studio" draggable="false">
+      </div>
       <div class="bot-bubble" id="botBubble">¡Bip bop! 🤖</div>
-      <div class="bot-hint">← haz clic en el robot →</div>
+      <div class="bot-hint">← arrástrame o haz clic →</div>
     </div>
   </div>
 </section>
@@ -484,7 +522,8 @@ footer{border-top:1px solid rgba(96,165,250,.1);padding:34px 0;margin-top:40px}
       <p>Abierto a comisiones, colaboraciones y proyectos de juegos en Roblox a través de Vync Studio. Escríbeme por Discord o únete a la comunidad.</p>
       <div class="contact-links">
         <a href="https://www.roblox.com/es/communities/877730011/Vync-Studio#!/about" class="btn btn-primary" data-magnet target="_blank" rel="noopener">🎮 Vync Studio</a>
-        <a href="https://discord.com/users/TU_ID_AQUI" class="btn btn-ghost" target="_blank" rel="noopener">💬 Discord</a>
+        <button class="btn btn-ghost" id="discordBtn" data-magnet>💬 Discord: zok.1 <small style="opacity:.6;font-size:.72rem">(clic = copiar)</small></button>
+        <a href="https://www.roblox.com/es/users/9808241609/profile" class="btn btn-ghost" target="_blank" rel="noopener">🧱 Mi perfil de Roblox</a>
       </div>
     </div>
   </div>
@@ -495,7 +534,8 @@ footer{border-top:1px solid rgba(96,165,250,.1);padding:34px 0;margin-top:40px}
   <div class="wrap foot">
     <span class="mono">© 2025 NameCode51 · Vync Studio</span>
     <span>
-      <a href="https://www.roblox.com/es/communities/877730011/Vync-Studio#!/about" target="_blank" rel="noopener">Roblox Community</a> ·
+      <a href="https://www.roblox.com/es/communities/877730011/Vync-Studio#!/about" target="_blank" rel="noopener">Vync Studio</a> ·
+      <a href="https://www.roblox.com/es/users/9808241609/profile" target="_blank" rel="noopener">Perfil Roblox</a> ·
       <a href="https://github.com/namecode51x" target="_blank" rel="noopener">GitHub</a> ·
       <a href="#inicio">volver arriba ↑</a>
     </span>
@@ -548,6 +588,107 @@ if(FINE_POINTER){
     ring.classList.toggle('hovering', !!e.target.closest('a,button,.media-card,.tab,input'));
   });
 }
+
+/* ===== Orbe de luz que persigue el cursor ===== */
+const orb = document.createElement('div');
+orb.id = 'orb';
+document.body.appendChild(orb);
+let ox = innerWidth/2, oy = innerHeight/2, tx = ox, ty = oy;
+addEventListener('mousemove', e => { tx = e.clientX; ty = e.clientY; });
+(function orbLoop(){
+  ox += (tx - ox) * .06; oy += (ty - oy) * .06;
+  orb.style.left = ox + 'px'; orb.style.top = oy + 'px';
+  document.documentElement.style.setProperty('--sx', ox + 'px');
+  document.documentElement.style.setProperty('--sy', oy + 'px');
+  requestAnimationFrame(orbLoop);
+})();
+
+/* ===== Ripple al hacer clic ===== */
+document.addEventListener('pointerdown', e => {
+  const el = e.target.closest('.btn, .tab');
+  if(!el) return;
+  const r = el.getBoundingClientRect();
+  const s = document.createElement('span');
+  s.className = 'ripple';
+  const size = Math.max(r.width, r.height) * 1.2;
+  s.style.width = s.style.height = size + 'px';
+  s.style.left = (e.clientX - r.left - size/2) + 'px';
+  s.style.top = (e.clientY - r.top - size/2) + 'px';
+  el.appendChild(s);
+  setTimeout(() => s.remove(), 680);
+});
+
+/* ===== Mini burst + anillo expansivo en cada clic ===== */
+document.addEventListener('click', e => {
+  if(e.target.closest('.media-card')) return;
+  burst(e.clientX, e.clientY, 9);
+  const ring = document.createElement('div');
+  ring.className = 'click-ring';
+  ring.style.left = e.clientX + 'px';
+  ring.style.top = e.clientY + 'px';
+  document.body.appendChild(ring);
+  setTimeout(() => ring.remove(), 750);
+  blip(320, .09, 'triangle', .08);
+});
+
+/* ===== Entrada en cascada para tarjetas ===== */
+function staggerIn(el, idx){
+  el.classList.add('reveal-item');
+  el.style.transitionDelay = Math.min(idx * 70, 490) + 'ms';
+  io.observe(el);
+}
+
+/* ===== Discord: copiar usuario ===== */
+document.getElementById('discordBtn').addEventListener('click', e => {
+  navigator.clipboard.writeText('zok.1').then(() => {
+    burst(e.clientX, e.clientY, 26);
+    showToast('✅ Discord copiado: zok.1 — ¡escríbeme!');
+  }).catch(() => showToast('💬 Discord: zok.1'));
+});
+
+/* ===== Sonidos sintetizados (WebAudio, sin archivos) ===== */
+let audioCtx = null, soundOn = localStorage.getItem('nc51-sound') === '1';
+const soundBtn = document.getElementById('soundBtn');
+soundBtn.textContent = soundOn ? '🔊' : '🔇';
+soundBtn.addEventListener('click', () => {
+  soundOn = !soundOn;
+  localStorage.setItem('nc51-sound', soundOn ? '1' : '0');
+  soundBtn.textContent = soundOn ? '🔊' : '🔇';
+  showToast(soundOn ? '🔊 Sonidos activados' : '🔇 Sonidos silenciados');
+  if(soundOn) blip(720, .1);
+});
+function blip(freq = 520, dur = .08, type = 'sine', vol = .12){
+  if(!soundOn) return;
+  try{
+    audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+    const t = audioCtx.currentTime, o = audioCtx.createOscillator(), g = audioCtx.createGain();
+    o.type = type; o.frequency.setValueAtTime(freq, t);
+    g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(.001, t + dur);
+    o.connect(g); g.connect(audioCtx.destination); o.start(t); o.stop(t + dur);
+  }catch(e){}
+}
+let lastBlip = 0;
+document.addEventListener('mouseover', e => {
+  if(!e.target.closest('.btn,.tab,.media-card,.gh-card,.game-card')) return;
+  const now = Date.now();
+  if(now - lastBlip < 90) return;
+  lastBlip = now;
+  blip(480 + Math.random()*180, .05, 'sine', .05);
+});
+function fanfare(){ [523, 659, 784, 1046].forEach((f, i) => setTimeout(() => blip(f, .16, 'square', .09), i*110)); }
+
+/* ===== Skew según velocidad de scroll ===== */
+let lastSY = scrollY, skew = 0;
+(function skewLoop(){
+  const target = Math.max(-1.4, Math.min(1.4, (scrollY - lastSY) * .06));
+  lastSY = scrollY;
+  skew += (target - skew) * .1;
+  document.querySelector('main').style.transform = `skewY(${skew.toFixed(3)}deg)`;
+  requestAnimationFrame(skewLoop);
+})();
+
+/* ===== Toast de bienvenida ===== */
+setTimeout(() => showToast('👋 Bienvenido: arrastra al robot, hazle clic… y prueba escribir "vync"'), 1600);
 
 /* ===== Partículas + confeti ===== */
 const canvas = document.getElementById('particles'), ctx = canvas.getContext('2d');
@@ -607,11 +748,13 @@ function say(text, ms = 2600){
   bubbleTimer = setTimeout(() => bubble.classList.remove('show'), ms);
 }
 bot.addEventListener('click', e => {
+  if(botMoved){ botMoved = false; return; }
   clicks++;
   if(clicks === 5){
     bot.classList.remove('wobble'); bot.classList.add('spin');
     say('¡VYNC STUDIO! 🚀🚀🚀', 3200);
     burst(e.clientX, e.clientY, 90);
+    fanfare();
     showToast('🤖 ¡Logro desbloqueado: hiciste girar al robot!');
     setTimeout(() => { bot.classList.remove('spin'); clicks = 0; }, 1200);
     return;
@@ -628,6 +771,43 @@ if(FINE_POINTER){
   });
 }
 
+/* ===== Robot arrastrable con física ===== */
+const botWrap = document.getElementById('botWrap');
+let dragging = false, dragX = 0, dragY = 0, offX = 0, offY = 0, lastPX = 0, velX = 0, botMoved = false;
+botWrap.addEventListener('pointerdown', e => {
+  dragging = true; botMoved = false;
+  offX = e.clientX - dragX; offY = e.clientY - dragY; lastPX = e.clientX;
+  botWrap.setPointerCapture(e.pointerId);
+  bot.style.animationPlayState = 'paused';
+  bubble.classList.remove('show');
+});
+botWrap.addEventListener('pointermove', e => {
+  if(!dragging) return;
+  dragX = e.clientX - offX; dragY = e.clientY - offY;
+  velX = e.clientX - lastPX; lastPX = e.clientX;
+  if(Math.hypot(dragX, dragY) > 6) botMoved = true;
+  botWrap.style.transition = 'none';
+  botWrap.style.transform = `translate(${dragX}px,${dragY}px) rotate(${Math.max(-12, Math.min(12, velX*.6))}deg)`;
+});
+function releaseBot(e){
+  if(!dragging) return;
+  dragging = false;
+  bot.style.animationPlayState = 'running';
+  botWrap.style.transition = 'transform .9s cubic-bezier(.2,1.75,.4,1)';
+  botWrap.style.transform = '';
+  burst(e.clientX || innerWidth/2, e.clientY || 200, 14);
+  blip(660, .12, 'triangle');
+  if(Math.hypot(dragX, dragY) > 140) say('¡Wooo! Qué mareo… 🌀', 2400);
+  dragX = dragY = 0;
+}
+botWrap.addEventListener('pointerup', releaseBot);
+botWrap.addEventListener('pointercancel', () => {
+  dragging = false;
+  bot.style.animationPlayState = 'running';
+  botWrap.style.transform = '';
+  dragX = dragY = 0;
+});
+
 /* ===== Toast ===== */
 const toast = document.getElementById('toast');
 let toastTimer;
@@ -638,28 +818,16 @@ function showToast(msg){
   toastTimer = setTimeout(() => toast.classList.remove('show'), 3400);
 }
 
-/* ===== Efecto scramble en el nombre ===== */
-const CHARS = '!<>-_\\/[]{}—=+*^?#01';
-function scramble(el){
-  const target = el.dataset.text;
-  let frame = 0;
-  const queue = target.split('').map((ch, i) => ({ch, start: i*3 + 4, end: i*3 + 16}));
-  cancelAnimationFrame(el._raf);
-  (function update(){
-    let out = '', done = 0;
-    queue.forEach(q => {
-      if(frame >= q.end){ out += q.ch; done++; }
-      else if(frame >= q.start){ out += `<span style="color:#38bdf8;opacity:.6">${CHARS[Math.random()*CHARS.length|0]}</span>`; }
-      else out += '&nbsp;';
-    });
-    el.innerHTML = out;
-    if(done < queue.length){ frame++; el._raf = requestAnimationFrame(update); }
-    else el.innerHTML = target;
-  })();
-}
+/* ===== Nombre interactivo: letras que caen y saltan ===== */
 const nameEl = document.getElementById('scramble');
-setTimeout(() => scramble(nameEl), 350);
-nameEl.addEventListener('mouseenter', () => { if(!nameEl._cool){ nameEl._cool = true; scramble(nameEl); setTimeout(() => nameEl._cool = false, 1200); } });
+const nameText = nameEl.dataset.text;
+nameEl.innerHTML = nameText.split('').map((ch, i) =>
+  `<span class="ltr" style="--i:${i};background-position:${i*9}% center">${ch}</span>`).join('');
+nameEl.classList.add('hero-name');
+setInterval(() => {
+  nameEl.classList.add('wave');
+  setTimeout(() => nameEl.classList.remove('wave'), 1200);
+}, 9000);
 
 /* ===== Botones magnéticos ===== */
 if(FINE_POINTER) document.querySelectorAll('[data-magnet]').forEach(btn => {
@@ -714,11 +882,25 @@ const io = new IntersectionObserver(entries => {
     if(e.isIntersecting){
       e.target.classList.add('in');
       e.target.querySelectorAll('.bar i').forEach(b => b.style.width = b.dataset.w);
+      e.target.querySelectorAll('.bar-val').forEach(v => {
+        const target = parseInt(v.textContent) || 0, t0 = performance.now();
+        (function tick(t){
+          const p = Math.min((t - t0)/1300, 1);
+          v.textContent = Math.round(target * (1 - Math.pow(1 - p, 3))) + '%';
+          if(p < 1) requestAnimationFrame(tick);
+        })(t0);
+      });
       io.unobserve(e.target);
     }
   });
 }, {threshold: .15});
 document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+/* ===== Terminal que se "compila" al entrar en vista ===== */
+const termIO = new IntersectionObserver(entries => {
+  entries.forEach(e => { if(e.isIntersecting){ e.target.classList.add('typed'); termIO.unobserve(e.target); } });
+}, {threshold: .35});
+document.querySelectorAll('.terminal').forEach(t => termIO.observe(t));
 
 /* ===== Easter egg: escribe "vync" ===== */
 let buf = '';
@@ -729,6 +911,7 @@ addEventListener('keydown', e => {
     bot.classList.remove('spin'); void bot.offsetWidth; bot.classList.add('spin');
     say('¡VYNC STUDIO! 🚀 Tú también tienes secretos 👀', 3400);
     burst(innerWidth/2, innerHeight/2.4, 110);
+    fanfare();
     showToast('🤫 Código secreto "vync" activado');
     setTimeout(() => bot.classList.remove('spin'), 1200);
   }
@@ -758,7 +941,7 @@ async function loadGallery(folder){
       [...IMG_EXT, ...VID_EXT].includes(f.name.split('.').pop().toLowerCase()));
     if(!files.length){ gallery.innerHTML = emptyState(folder); return; }
     gallery.innerHTML = '';
-    files.forEach(f => {
+    files.forEach((f, idx) => {
       const ext = f.name.split('.').pop().toLowerCase();
       const isVideo = VID_EXT.includes(ext);
       const card = document.createElement('div');
@@ -778,6 +961,7 @@ async function loadGallery(folder){
         card.addEventListener('mouseleave', () => { v.pause(); v.currentTime = 0; });
       }
       attachTilt(card);
+      staggerIn(card, idx);
       gallery.appendChild(card);
     });
   }catch(err){
@@ -813,7 +997,7 @@ const gamesGrid = document.getElementById('gamesGrid');
     const iconMap = {};
     (thumbs.data || []).forEach(t => iconMap[t.targetId] = t.state === 'Completed' ? t.imageUrl : null);
     gamesGrid.innerHTML = '';
-    games.forEach(game => {
+    games.forEach((game, idx) => {
       const a = document.createElement('a');
       a.className = 'game-card shine';
       a.href = `https://www.roblox.com/games/${game.rootPlace.id}`;
@@ -824,8 +1008,11 @@ const gamesGrid = document.getElementById('gamesGrid');
           : '🎮 sin miniatura'}</div>
         <div class="game-body"><h3>${game.name}</h3><span>Vync Studio · jugar ↗</span></div>`;
       attachTilt(a);
+      staggerIn(a, idx);
       gamesGrid.appendChild(a);
     });
+    const gr = gamesGrid.getBoundingClientRect();
+    burst(gr.left + gr.width/2, Math.max(gr.top + 60, 120), 28);
   }catch(err){
     gamesGrid.innerHTML = `<div class="empty">No se pudieron cargar los juegos ahora mismo
       (Roblox limita las consultas externas). Puedes verlos siempre en
@@ -843,7 +1030,7 @@ const ghGrid = document.getElementById('ghGrid');
     const list = repos.filter(r => !r.fork && !r.archived).slice(0, 6);
     if(!list.length){ ghGrid.innerHTML = '<div class="empty">Aún no hay repositorios públicos que mostrar.</div>'; return; }
     ghGrid.innerHTML = '';
-    list.forEach(r => {
+    list.forEach((r, idx) => {
       const lang = r.language;
       const color = LANG_COLORS[lang] || '#60a5fa';
       const card = document.createElement('a');
@@ -857,6 +1044,7 @@ const ghGrid = document.getElementById('ghGrid');
           <span>★ ${r.stargazers_count}</span>
           <span>⎇ ${new Date(r.updated_at).toLocaleDateString('es-ES',{day:'numeric',month:'short'})}</span>
         </span>`;
+      staggerIn(card, idx);
       ghGrid.appendChild(card);
     });
   }catch(err){
