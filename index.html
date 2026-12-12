@@ -69,8 +69,33 @@ p{text-wrap:pretty}
 }
 .wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px}
 
-/* ===== Performance: no renderizar secciones fuera de pantalla ===== */
-#sobre-mi,#skills,#galeria,#juegos,#github,#contacto{content-visibility:auto;contain-intrinsic-size:auto 900px}
+/* ===== Scroll horizontal (desktop) + performance móvil ===== */
+@media(max-width:960px){
+  #sobre-mi,#escena,#skills,#galeria,#juegos,#github,#contacto{content-visibility:auto;contain-intrinsic-size:auto 900px}
+}
+.hspacer{height:0}
+.panel-scene .me-scene{margin-top:8px}
+.scroll-hint{display:none}
+@media(min-width:961px){
+  .hscroll{position:sticky;top:0;height:100vh;overflow:hidden}
+  .htrack{display:flex;height:100vh;will-change:transform}
+  .htrack > section,.htrack > .marquee{flex:0 0 100vw;height:100vh;overflow:hidden;padding:96px 4vw 30px;display:flex;flex-direction:column;justify-content:center}
+  .htrack > .hero{padding:110px 4vw 40px}
+  .htrack > .marquee{padding:0}
+  .panel-scene .sec-head{margin-bottom:26px}
+  .panel-scene .me-tilt{width:min(680px,62vh)}
+  #skills .skills-grid{grid-template-columns:repeat(3,1fr)}
+  #juegos .wrap{display:grid;grid-template-columns:.85fr 1.3fr;grid-template-areas:"head games" "banner games";gap:22px 48px;align-items:center}
+  #juegos .sec-head{grid-area:head;text-align:left;margin:0}
+  #juegos .sec-head p{margin:0}
+  #juegos .community-banner{grid-area:banner;margin-top:0;padding:26px 24px}
+  #juegos .community-banner img{width:84px;margin-bottom:0}
+  #juegos .games-grid{grid-area:games;grid-template-columns:repeat(2,1fr);gap:16px}
+  .scroll-hint{display:flex;align-items:center;gap:10px;margin-top:38px;font-family:'JetBrains Mono',monospace;font-size:.75rem;color:var(--muted);animation:hintSlide 2.2s ease-in-out infinite}
+  @keyframes hintSlide{50%{transform:translateX(14px)}}
+  .nav-links a:not(.btn).active{color:var(--txt)}
+  .nav-links a:not(.btn).active::after{width:100%}
+}
 
 /* ===== Nav ===== */
 .nav{position:fixed;top:0;left:0;right:0;z-index:100;transition:.35s;border-bottom:1px solid transparent}
@@ -377,6 +402,8 @@ footer{border-top:1px solid rgba(96,165,250,.1);padding:34px 0;margin-top:40px}
 </header>
 
 <main>
+<div class="hscroll" id="hscroll">
+<div class="htrack" id="htrack">
 <!-- HERO -->
 <section class="hero" id="inicio">
   <div class="wrap hero-inner">
@@ -395,6 +422,7 @@ footer{border-top:1px solid rgba(96,165,250,.1);padding:34px 0;margin-top:40px}
         <span class="chip">Roblox Studio</span><span class="chip">Luau</span><span class="chip">Python</span>
         <span class="chip">Blender</span><span class="chip">GUI / UI Design</span><span class="chip">Building</span><span class="chip">AI-assisted Dev</span>
       </div>
+      <div class="scroll-hint">scrollea: la web viaja de lado <span>→</span></div>
     </div>
     <div class="bot-zone">
       <div class="bot-glow"></div>
@@ -446,6 +474,16 @@ footer{border-top:1px solid rgba(96,165,250,.1);padding:34px 0;margin-top:40px}
         :ship()  <span class="c-com">-- 🚀</span>
 <span class="c-key">end</span></pre>
       </div>
+    </div>
+  </div>
+</section>
+
+<!-- ESCENA NOCTURNA -->
+<section id="escena" class="panel-scene">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-tag">03:00 AM</span>
+      <h2 class="sec-title">Donde ocurre la magia</h2>
     </div>
     <div class="me-scene reveal" id="meScene">
       <div class="me-tilt" id="meTilt">
@@ -566,6 +604,9 @@ footer{border-top:1px solid rgba(96,165,250,.1);padding:34px 0;margin-top:40px}
     </div>
   </div>
 </section>
+</div>
+</div>
+<div class="hspacer" id="hspacer"></div>
 </main>
 
 <footer>
@@ -697,7 +738,7 @@ document.addEventListener('mouseover', e => {
 function fanfare(){ [523, 659, 784, 1046].forEach((f, i) => setTimeout(() => blip(f, .16, 'square', .09), i*110)); }
 
 /* ===== Toast de bienvenida ===== */
-setTimeout(() => showToast('👋 Bienvenido: arrastra al robot, acaricia al gato nocturno… y escribe "vync"'), 1600);
+setTimeout(() => showToast('👋 Bienvenido: scrollea y la web viaja de lado → arrastra al robot, acaricia al gato… y escribe "vync"'), 1600);
 
 /* ===== Partículas + confeti ===== */
 const canvas = document.getElementById('particles'), ctx = canvas.getContext('2d');
@@ -990,6 +1031,64 @@ let ri = 0, ci = 0, del = false;
 const ITEMS = ['ROBLOX STUDIO','LUAU','PYTHON','BLENDER','GUI DESIGN','BUILDING','AI-ASSISTED','VYNC STUDIO','GAME DEV'];
 document.getElementById('marquee').innerHTML =
   [...ITEMS, ...ITEMS].map(t => `<span>${t} <i>✦</i></span>`).join('');
+
+/* ===== Scroll horizontal (desktop): track sticky + glide con inercia ===== */
+const hscroll = document.getElementById('hscroll'), htrack = document.getElementById('htrack'), hspacer = document.getElementById('hspacer');
+const HMQ = matchMedia('(min-width:961px)');
+const hPanels = Array.from(htrack.children);
+const navAs = [...document.querySelectorAll('.nav-links a')];
+let hx = 0, hxLast = -1, hIdxLast = -1;
+function hSetup(){
+  hspacer.style.height = HMQ.matches ? (htrack.scrollWidth - innerWidth) + 'px' : '0px';
+  if(!HMQ.matches){
+    htrack.style.transform = '';
+    hPanels.forEach(p => { p.style.transform = ''; p.style.opacity = ''; });
+  }
+}
+hSetup();
+addEventListener('resize', hSetup);
+(function hLoop(){
+  if(HMQ.matches){
+    const target = Math.min(scrollY, parseFloat(hspacer.style.height) || 0);
+    hx += (target - hx) * .11;
+    if(Math.abs(target - hx) < .05) hx = target;
+    if(Math.abs(hx - hxLast) > .01){
+      hxLast = hx;
+      htrack.style.transform = `translate3d(${-hx.toFixed(1)}px,0,0)`;
+      const vcx = innerWidth / 2;
+      for(const p of hPanels){
+        const d = Math.max(-1, Math.min(1, (p.offsetLeft + p.offsetWidth/2 - hx - vcx) / innerWidth));
+        p.style.transform = `perspective(1400px) rotateY(${(-d*8).toFixed(2)}deg) scale(${(1 - Math.abs(d)*.05).toFixed(3)})`;
+        p.style.opacity = (1 - Math.abs(d)*.5).toFixed(3);
+      }
+      const idx = Math.round(hx / innerWidth);
+      if(idx !== hIdxLast){
+        hIdxLast = idx;
+        const id = (htrack.children[idx] || {}).id;
+        navAs.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + id));
+      }
+    }
+  }
+  requestAnimationFrame(hLoop);
+})();
+addEventListener('wheel', e => {
+  if(!HMQ.matches || Math.abs(e.deltaX) <= Math.abs(e.deltaY) + 2) return;
+  e.preventDefault();
+  scrollTo({top: scrollY + e.deltaX, behavior:'instant'});
+}, {passive:false});
+addEventListener('keydown', e => {
+  if(!HMQ.matches || e.altKey || e.ctrlKey || e.metaKey) return;
+  if(e.key === 'ArrowRight') scrollTo({top: scrollY + innerWidth*.9, behavior:'smooth'});
+  else if(e.key === 'ArrowLeft') scrollTo({top: Math.max(0, scrollY - innerWidth*.9), behavior:'smooth'});
+});
+document.addEventListener('click', e => {
+  const a = e.target.closest('a[href^="#"]');
+  if(!a || !HMQ.matches) return;
+  const el = document.querySelector(a.getAttribute('href'));
+  if(!el || !htrack.contains(el)) return;
+  e.preventDefault();
+  scrollTo({top: el.offsetLeft, behavior:'smooth'});
+});
 
 /* ===== Reveal on scroll ===== */
 const io = new IntersectionObserver(entries => {
