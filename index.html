@@ -949,19 +949,21 @@ function useDots(url){
   botDotsEl.classList.add('show');
 }
 
-/* ===== Campo de orbes interactivo (estilo retrato ASCII) ===== */
+/* ===== Campo de orbes interactivo (retrato pointillism) ===== */
 const bctx = botCanvas.getContext('2d');
 const BDPR = Math.min(devicePixelRatio || 1, 2);
-const BSPRITES = ['#64ffda', '#9ff2de', '#f0fffa'].map(col => {
+let BSPRITES = [];
+function makeSprite(cr, cg, cb){
   const s = document.createElement('canvas'); s.width = s.height = 64;
   const sc = s.getContext('2d');
   const g = sc.createRadialGradient(32, 32, 0, 32, 32, 32);
+  const col = `rgb(${cr},${cg},${cb})`;
   g.addColorStop(0, col);
-  g.addColorStop(.42, col);
-  g.addColorStop(1, 'rgba(100,255,218,0)');
+  g.addColorStop(.45, col);
+  g.addColorStop(1, 'rgba(0,0,0,0)');
   sc.fillStyle = g; sc.beginPath(); sc.arc(32, 32, 32, 0, 7); sc.fill();
   return s;
-});
+}
 let BP = null, bCx = -9999, bCy = -9999, bActive = false, bRaf = 0, bRect = null;
 function sizeBotCanvas(){
   botCanvas.width = 420 * BDPR;
@@ -970,24 +972,49 @@ function sizeBotCanvas(){
   bctx.imageSmoothingQuality = 'high';
 }
 function buildParticles(data){
-  const S = 420, step = 8;
-  const hx = [], hy = [], rr = [], lu = [];
+  const S = 420, step = 7;
+  const pts = [];
   for(let y = step; y < S; y += step){
     for(let x = step; x < S; x += step){
       const i = (((y|0)*S) + (x|0)) * 4, a = data[i+3];
-      if(a < 46) continue;
-      const lum = data[i]*.3 + data[i+1]*.59 + data[i+2]*.11;
-      const rad = step * .58 * (a/255) * (.4 + .6*(1 - lum/255));
-      if(rad < .8) continue;
-      hx.push(x); hy.push(y); rr.push(rad); lu.push(lum/255);
+      if(a < 70) continue;
+      const r = data[i], g = data[i+1], b = data[i+2];
+      const lum = (r*.3 + g*.59 + b*.11) / 255;
+      if(Math.random() > .3 + .7*(1 - lum)) continue;
+      pts.push([
+        x + (Math.random()-.5)*step*.7,
+        y + (Math.random()-.5)*step*.7,
+        step * (.24 + Math.random()*.16) * (.55 + .45*(1 - lum)),
+        r, g, b, lum
+      ]);
     }
   }
-  const n = hx.length;
-  BP = { n,
-    hx: Float32Array.from(hx), hy: Float32Array.from(hy),
-    x: Float32Array.from(hx), y: Float32Array.from(hy),
+  while(pts.length > 2200) pts.splice((Math.random()*pts.length)|0, 1);
+  const sums = Array.from({length: 6}, () => [0, 0, 0, 0]);
+  for(const p of pts){
+    const band = Math.min(5, (p[6]*6)|0);
+    sums[band][0] += p[3]; sums[band][1] += p[4]; sums[band][2] += p[5]; sums[band][3]++;
+  }
+  BSPRITES = sums.map(s => {
+    const t = s[3] ? 1/s[3] : 0;
+    return makeSprite(
+      Math.round(s[0]*t*.5 + 100*.5),
+      Math.round(s[1]*t*.5 + 255*.5),
+      Math.round(s[2]*t*.5 + 218*.5)
+    );
+  });
+  BSPRITES.push(makeSprite(240, 255, 250));
+  const n = pts.length;
+  BP = {
+    n,
+    hx: Float32Array.from(pts.map(p => p[0])),
+    hy: Float32Array.from(pts.map(p => p[1])),
+    x: Float32Array.from(pts.map(p => p[0])),
+    y: Float32Array.from(pts.map(p => p[1])),
     vx: new Float32Array(n), vy: new Float32Array(n),
-    r: Float32Array.from(rr), lum: Float32Array.from(lu) };
+    r: Float32Array.from(pts.map(p => p[2])),
+    si: Uint8Array.from(pts.map(p => Math.min(5, (p[6]*6)|0)))
+  };
   sizeBotCanvas();
 }
 function botFrame(){
@@ -1013,8 +1040,8 @@ function botFrame(){
     BP.vx[i] *= .8; BP.vy[i] *= .8;
     BP.x[i] += BP.vx[i]; BP.y[i] += BP.vy[i];
     if(Math.abs(BP.x[i] - BP.hx[i]) > .2 || Math.abs(BP.y[i] - BP.hy[i]) > .2 || g > 0) moving = true;
-    const sz = BP.r[i] * 2.6 * (1 + g*1.7);
-    const sp = g > .5 ? BSPRITES[2] : (g > .15 || BP.lum[i] < .35 ? BSPRITES[1] : BSPRITES[0]);
+    const sz = BP.r[i] * 3 * (1 + g*1.7);
+    const sp = g > .5 ? BSPRITES[6] : BSPRITES[BP.si[i]];
     bctx.drawImage(sp, BP.x[i] - sz/2, BP.y[i] - sz/2, sz, sz);
   }
   if(bActive || moving) bRaf = requestAnimationFrame(botFrame);
