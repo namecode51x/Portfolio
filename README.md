@@ -6,11 +6,13 @@ Web portafolio personal: desarrollador de juegos de Roblox, fundador de Vync Stu
 Activada con **GitHub Pages**: `https://namecode51x.github.io/Portfolio/`
 
 ## Qué incluye
-- Tema azul con aurora animada, glassmorphism y degradados
+- Tema azul con aurora animada y degradados, pulido con reglas de diseño profesional (easing exponencial, foco visible, jerarquía tipográfica)
 - **Galería automática** con 3 categorías: Modelos 3D, Construcciones y Sistemas
 - **Juegos automáticos**: se cargan solos desde la comunidad de Roblox de Vync Studio
 - **Proyectos de GitHub automáticos**: tus repos públicos aparecen solos
-- Enlaces a la comunidad [Vync Studio](https://www.roblox.com/es/communities/877730011/Vync-Studio#!/about)
+- **Skin de Roblox en vivo** en el héroe: se carga desde la API de Roblox (si cambias de skin, la web se actualiza) y es arrastrable
+- Logo personal (monograma 51); el robot de Vync Studio aparece solo en los espacios de la comunidad
+- Enlaces a la comunidad [Vync Studio](https://www.roblox.com/es/communities/877730011/Vync-Studio#!/about) y al perfil de Roblox
 - Efecto de escritura, barras de skills animadas, tilt 3D, lightbox, responsive
 
 ## 📸 Cómo añadir fotos y videos a la galería (sin tocar código)
