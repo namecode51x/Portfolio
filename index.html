@@ -387,9 +387,9 @@ body.paused .blob,body.paused .marquee-track,body.paused .bot,body.paused .bot-d
     <a href="#inicio" class="logo"><span>NameCode51</span></a>
     <ul class="nav-links" id="navLinks">
       <li><a href="#inicio">/ inicio</a></li>
-      <li><a href="#sobre-mi">/ sobre mí</a></li>
+      <li><a href="#sobre-mí">/ sobre mí</a></li>
       <li><a href="#skills">/ skills</a></li>
-      <li><a href="#galeria">/ galería</a></li>
+      <li><a href="#galería">/ galería</a></li>
       <li><a href="#juegos">/ juegos</a></li>
       <li><a href="#github">/ github</a></li>
       <li><a href="#contacto" class="btn btn-ghost" style="padding:9px 20px">Contactar</a></li>
@@ -413,7 +413,7 @@ body.paused .blob,body.paused .marquee-track,body.paused .bot,body.paused .bot-d
       <div class="type-line">Roblox Game Developer · <span id="typed"></span><span class="cursor"></span></div>
       <p class="lead">Creo experiencias jugables en Roblox: sistemas en Luau, mapas modelados en Blender, interfaces que se sienten vivas y builds optimizadas. Todo bajo <strong>Vync Studio</strong>, mi comunidad de desarrollo.</p>
       <div class="hero-cta">
-        <a href="#galeria" class="btn btn-primary" data-magnet>Ver mi trabajo →</a>
+        <a href="#galería" class="btn btn-primary" data-magnet>Ver mi trabajo →</a>
         <a href="https://www.roblox.com/es/communities/877730011/Vync-Studio#!/about" class="btn btn-ghost" target="_blank" rel="noopener">🎮 Vync Studio</a>
       </div>
       <div class="chips">
@@ -440,7 +440,7 @@ body.paused .blob,body.paused .marquee-track,body.paused .bot,body.paused .bot-d
 </div>
 
 <!-- SOBRE MÍ -->
-<section id="sobre-mi">
+<section id="sobre-mí">
   <div class="wrap">
     <div class="about-grid">
       <div class="about-text reveal">
@@ -548,7 +548,7 @@ body.paused .blob,body.paused .marquee-track,body.paused .bot,body.paused .bot-d
 </section>
 
 <!-- GALERÍA -->
-<section id="galeria">
+<section id="galería">
   <div class="wrap">
     <div class="sec-head">
       <span class="sec-tag">/ galería</span>
@@ -636,6 +636,37 @@ const GH_USER = 'namecode51x';
 const GROUP_ID = 877730011;
 const VYNC_URL = 'https://www.roblox.com/es/communities/877730011/Vync-Studio#!/about';
 const FINE_POINTER = matchMedia('(hover:hover) and (pointer:fine)').matches;
+
+/* ===== Reveal on scroll (registrado PRIMERO: la visibilidad del contenido no depende del resto del script) ===== */
+const io = ('IntersectionObserver' in window) ? new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if(e.isIntersecting){
+      e.target.classList.add('in');
+      e.target.querySelectorAll('.bar i').forEach(b => b.style.width = b.dataset.w);
+      e.target.querySelectorAll('.bar-val').forEach(v => {
+        const target = parseInt(v.textContent) || 0, t0 = performance.now();
+        (function tick(t){
+          const p = Math.min((t - t0)/1300, 1);
+          v.textContent = Math.round(target * (1 - Math.pow(1 - p, 3))) + '%';
+          if(p < 1) requestAnimationFrame(tick);
+        })(t0);
+      });
+      io.unobserve(e.target);
+    }
+  });
+}, {threshold: .12, rootMargin: '0px 0px -30px 0px'}) : null;
+if(io){
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+}else{
+  /* Navegadores antiguos sin IntersectionObserver: mostrar todo directamente */
+  document.querySelectorAll('.reveal').forEach(el => el.classList.add('in'));
+}
+addEventListener('load', () => {
+  document.querySelectorAll('.reveal:not(.in)').forEach(el => {
+    const r = el.getBoundingClientRect();
+    if(r.top < innerHeight && r.bottom > 0) el.classList.add('in');
+  });
+});
 
 /* ===== Toast (declarado arriba: se usa en toda la web) ===== */
 const toast = document.getElementById('toast');
@@ -770,7 +801,7 @@ document.addEventListener('visibilitychange', () => {
 });
 setTimeout(() => showToast('👋 Bienvenido: arrastra al robot, acaricia al gato… y escribe "vync"'), 1600);
 
-/* ===== Partículas + confeti ===== */
+/* ===== Partículas + confeti (un solo rAF por frame: duplicar el scheduling crece 2^n y congela la página) ===== */
 const canvas = document.getElementById('particles'), ctx = canvas.getContext ? canvas.getContext('2d') : null;
 let W, H, parts = [];
 const COLORS = ['#64ffda','#60a5fa','#818cf8','#e0f2fe','#0ea5e9'];
@@ -795,24 +826,25 @@ function burst(x, y, n = 46){
 (function draw(){
   requestAnimationFrame(draw);
   if(!ctx || document.hidden) return;
-  ctx.clearRect(0, 0, W, H);
-  for(let i = parts.length - 1; i >= 0; i--){
-    const p = parts[i];
-    if(p.burst){
-      p.vy += .09; p.x += p.vx; p.y += p.vy; p.life -= .012;
-      if(p.life <= 0){ parts.splice(i, 1); continue; }
-      ctx.globalAlpha = Math.max(p.life, 0);
-    } else {
-      p.y += p.vy; p.x += p.vx + pmx * p.depth * .6;
-      if(p.y < -12){ p.y = H + 12; p.x = Math.random()*W; }
-      if(p.x < -12) p.x = W + 12; else if(p.x > W + 12) p.x = -12;
-      ctx.globalAlpha = p.a;
+  try{
+    ctx.clearRect(0, 0, W, H);
+    for(let i = parts.length - 1; i >= 0; i--){
+      const p = parts[i];
+      if(p.burst){
+        p.vy += .09; p.x += p.vx; p.y += p.vy; p.life -= .012;
+        if(p.life <= 0){ parts.splice(i, 1); continue; }
+        ctx.globalAlpha = Math.max(p.life, 0);
+      } else {
+        p.y += p.vy; p.x += p.vx + pmx * p.depth * .6;
+        if(p.y < -12){ p.y = H + 12; p.x = Math.random()*W; }
+        if(p.x < -12) p.x = W + 12; else if(p.x > W + 12) p.x = -12;
+        ctx.globalAlpha = p.a;
+      }
+      ctx.fillStyle = p.c;
+      ctx.beginPath(); ctx.arc(p.x - pmx * p.depth * 30, p.y - pmy * p.depth * 16, p.r, 0, 7); ctx.fill();
     }
-    ctx.fillStyle = p.c;
-    ctx.beginPath(); ctx.arc(p.x - pmx * p.depth * 30, p.y - pmy * p.depth * 16, p.r, 0, 7); ctx.fill();
-  }
-  ctx.globalAlpha = 1;
-  requestAnimationFrame(draw);
+    ctx.globalAlpha = 1;
+  }catch(e){ /* un frame fallido no mata el bucle */ }
 })();
 
 /* ===== Mascota robot ===== */
@@ -1114,14 +1146,16 @@ heroSec.addEventListener('pointercancel', () => { bActive = false; });
 
 /* ===== Nombre interactivo: letras que caen y saltan ===== */
 const nameEl = document.getElementById('scramble');
-const nameText = nameEl.dataset.text;
-nameEl.innerHTML = nameText.split('').map((ch, i) =>
-  `<span class="ltr" style="--i:${i};background-position:${i*9}% center">${ch}</span>`).join('');
-nameEl.classList.add('hero-name');
-setInterval(() => {
-  nameEl.classList.add('wave');
-  setTimeout(() => nameEl.classList.remove('wave'), 1200);
-}, 9000);
+if(nameEl && nameEl.dataset.text){
+  const nameText = nameEl.dataset.text;
+  nameEl.innerHTML = nameText.split('').map((ch, i) =>
+    `<span class="ltr" style="--i:${i};background-position:${i*9}% center">${ch}</span>`).join('');
+  nameEl.classList.add('hero-name');
+  setInterval(() => {
+    nameEl.classList.add('wave');
+    setTimeout(() => nameEl.classList.remove('wave'), 1200);
+  }, 9000);
+}
 
 /* ===== Botones magnéticos ===== */
 if(FINE_POINTER) document.querySelectorAll('[data-magnet]').forEach(btn => {
@@ -1218,6 +1252,7 @@ const roles = ['Scripter Luau','Diseñador de GUI','Builder & Modelador 3D','Pyt
 const typed = document.getElementById('typed');
 let ri = 0, ci = 0, del = false;
 (function type(){
+  if(!typed) return;
   const word = roles[ri];
   typed.textContent = word.slice(0, ci);
   if(!del && ci < word.length){ ci++; setTimeout(type, 65); }
@@ -1228,34 +1263,9 @@ let ri = 0, ci = 0, del = false;
 
 /* ===== Marquee ===== */
 const ITEMS = ['ROBLOX STUDIO','LUAU','PYTHON','BLENDER','GUI DESIGN','BUILDING','AI-ASSISTED','VYNC STUDIO','GAME DEV'];
-document.getElementById('marquee').innerHTML =
+const marqueeEl = document.getElementById('marquee');
+if(marqueeEl) marqueeEl.innerHTML =
   [...ITEMS, ...ITEMS].map(t => `<span>${t} <i>✦</i></span>`).join('');
-
-/* ===== Reveal on scroll ===== */
-const io = new IntersectionObserver(entries => {
-  entries.forEach(e => {
-    if(e.isIntersecting){
-      e.target.classList.add('in');
-      e.target.querySelectorAll('.bar i').forEach(b => b.style.width = b.dataset.w);
-      e.target.querySelectorAll('.bar-val').forEach(v => {
-        const target = parseInt(v.textContent) || 0, t0 = performance.now();
-        (function tick(t){
-          const p = Math.min((t - t0)/1300, 1);
-          v.textContent = Math.round(target * (1 - Math.pow(1 - p, 3))) + '%';
-          if(p < 1) requestAnimationFrame(tick);
-        })(t0);
-      });
-      io.unobserve(e.target);
-    }
-  });
-}, {threshold: .12, rootMargin: '0px 0px -30px 0px'});
-document.querySelectorAll('.reveal').forEach(el => io.observe(el));
-addEventListener('load', () => {
-  document.querySelectorAll('.reveal:not(.in)').forEach(el => {
-    const r = el.getBoundingClientRect();
-    if(r.top < innerHeight && r.bottom > 0) el.classList.add('in');
-  });
-});
 
 /* ===== Terminal que se "compila" al entrar en vista ===== */
 const termIO = new IntersectionObserver(entries => {
