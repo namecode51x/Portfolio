@@ -637,6 +637,17 @@ const GROUP_ID = 877730011;
 const VYNC_URL = 'https://www.roblox.com/es/communities/877730011/Vync-Studio#!/about';
 const FINE_POINTER = matchMedia('(hover:hover) and (pointer:fine)').matches;
 
+/* ===== Toast (declarado arriba: se usa en toda la web) ===== */
+const toast = document.getElementById('toast');
+let toastTimer;
+function showToast(msg){
+  if(!toast) return;
+  toast.textContent = msg;
+  toast.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => toast.classList.remove('show'), 3400);
+}
+
 /* ===== Red: timeout + caché local + reintento ===== */
 function fetchJSON(url, ms = 8000){
   return new Promise((resolve, reject) => {
@@ -714,10 +725,12 @@ function staggerIn(el, idx){
 
 /* ===== Discord: copiar usuario ===== */
 document.getElementById('discordBtn').addEventListener('click', e => {
-  navigator.clipboard.writeText('zok.1').then(() => {
-    burst(e.clientX, e.clientY, 26);
-    showToast('✅ Discord copiado: zok.1 — ¡escríbeme!');
-  }).catch(() => showToast('💬 Discord: zok.1'));
+  try{
+    navigator.clipboard.writeText('zok.1').then(() => {
+      burst(e.clientX, e.clientY, 26);
+      showToast('✅ Discord copiado: zok.1 — ¡escríbeme!');
+    }).catch(() => showToast('💬 Discord: zok.1'));
+  }catch(err){ showToast('💬 Discord: zok.1'); }
 });
 
 /* ===== Sonidos sintetizados (WebAudio, sin archivos) ===== */
@@ -758,11 +771,11 @@ document.addEventListener('visibilitychange', () => {
 setTimeout(() => showToast('👋 Bienvenido: arrastra al robot, acaricia al gato… y escribe "vync"'), 1600);
 
 /* ===== Partículas + confeti ===== */
-const canvas = document.getElementById('particles'), ctx = canvas.getContext('2d');
+const canvas = document.getElementById('particles'), ctx = canvas.getContext ? canvas.getContext('2d') : null;
 let W, H, parts = [];
 const COLORS = ['#64ffda','#60a5fa','#818cf8','#e0f2fe','#0ea5e9'];
 function resize(){ W = canvas.width = innerWidth; H = canvas.height = innerHeight; }
-resize(); addEventListener('resize', resize);
+if(ctx){ resize(); addEventListener('resize', resize); }
 const P_COUNT = innerWidth < 700 ? 20 : 34;
 for(let i = 0; i < P_COUNT; i++) parts.push({
   x: Math.random()*innerWidth, y: Math.random()*innerHeight,
@@ -772,6 +785,7 @@ for(let i = 0; i < P_COUNT; i++) parts.push({
 let pmx = 0, pmy = 0;
 addEventListener('mousemove', e => { pmx = (e.clientX/innerWidth - .5); pmy = (e.clientY/innerHeight - .5); });
 function burst(x, y, n = 46){
+  if(!ctx) return;
   for(let i = 0; i < n; i++){
     const ang = Math.random()*Math.PI*2, sp = Math.random()*6 + 2;
     parts.push({x, y, r: Math.random()*3.4 + 1.4, vy: Math.sin(ang)*sp, vx: Math.cos(ang)*sp,
@@ -780,7 +794,7 @@ function burst(x, y, n = 46){
 }
 (function draw(){
   requestAnimationFrame(draw);
-  if(document.hidden) return;
+  if(!ctx || document.hidden) return;
   ctx.clearRect(0, 0, W, H);
   for(let i = parts.length - 1; i >= 0; i--){
     const p = parts[i];
@@ -964,7 +978,7 @@ function useDots(url){
 }
 
 /* ===== Campo de orbes interactivo (retrato pointillism) ===== */
-const bctx = botCanvas.getContext('2d');
+const bctx = botCanvas.getContext ? botCanvas.getContext('2d') : null;
 const BDPR = Math.min(devicePixelRatio || 1, 2);
 let BSPRITES = [];
 function makeSprite(cr, cg, cb){
@@ -980,6 +994,7 @@ function makeSprite(cr, cg, cb){
 }
 let BP = null, bCx = -9999, bCy = -9999, bActive = false, bRaf = 0, bRect = null;
 function sizeBotCanvas(){
+  if(!bctx) return;
   botCanvas.width = 420 * BDPR;
   botCanvas.height = 420 * BDPR;
   bctx.imageSmoothingEnabled = true;
@@ -1033,7 +1048,7 @@ function buildParticles(data){
 }
 function botFrame(){
   bRaf = 0;
-  if(!BP || !bRect) return;
+  if(!BP || !bRect || !bctx) return;
   const S = 420, R = 130, R2 = R*R;
   let moving = false;
   bctx.setTransform(BDPR, 0, 0, BDPR, 0, 0);
@@ -1073,37 +1088,29 @@ heroSec.addEventListener('pointerleave', () => { bActive = false; botKick(); });
 heroSec.addEventListener('pointerup', () => { bActive = false; });
 heroSec.addEventListener('pointercancel', () => { bActive = false; });
 (async () => {
-  try{
-    buildParticles(await renderPixels(botImg.src));
-    useCanvas();
-    bRect = botCanvas.getBoundingClientRect();
-    botKick();
-  }
-  catch(e){ /* se queda la imagen normal de reserva */ }
-  try{
-    const t = await cachedJSON('avatar', 'https://thumbnails.roproxy.com/v1/users/avatar?userIds=9808241609&size=420x420&format=Png&isCircular=false');
-    const d = (t.data || [])[0];
-    if(d && d.state === 'Completed' && d.imageUrl){
-      try{
-        buildParticles(await renderPixels(d.imageUrl));
-        useCanvas();
-        bRect = botCanvas.getBoundingClientRect();
-        botKick();
-      }
-      catch(err){ useDots(d.imageUrl); }
+  if(bctx){
+    try{
+      buildParticles(await renderPixels(botImg.src));
+      useCanvas();
+      bRect = botCanvas.getBoundingClientRect();
+      botKick();
     }
-  }catch(e){ /* se queda el punto-matriz del monograma */ }
+    catch(e){ /* se queda la imagen normal de reserva */ }
+    try{
+      const t = await cachedJSON('avatar', 'https://thumbnails.roproxy.com/v1/users/avatar?userIds=9808241609&size=420x420&format=Png&isCircular=false');
+      const d = (t.data || [])[0];
+      if(d && d.state === 'Completed' && d.imageUrl){
+        try{
+          buildParticles(await renderPixels(d.imageUrl));
+          useCanvas();
+          bRect = botCanvas.getBoundingClientRect();
+          botKick();
+        }
+        catch(err){ useDots(d.imageUrl); }
+      }
+    }catch(e){ /* se queda el punto-matriz del monograma */ }
+  }
 })();
-
-/* ===== Toast ===== */
-const toast = document.getElementById('toast');
-let toastTimer;
-function showToast(msg){
-  toast.textContent = msg;
-  toast.classList.add('show');
-  clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => toast.classList.remove('show'), 3400);
-}
 
 /* ===== Nombre interactivo: letras que caen y saltan ===== */
 const nameEl = document.getElementById('scramble');
