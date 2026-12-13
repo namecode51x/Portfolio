@@ -282,9 +282,6 @@ footer{border-top:1px solid rgba(100,255,218,.1);padding:34px 0;margin-top:40px}
 .foot a{color:var(--muted);text-decoration:none;transition:.25s}
 .foot a:hover{color:var(--sky)}
 .foot .mono{font-family:'JetBrains Mono',monospace}
-.to-top{position:fixed;bottom:26px;right:26px;width:48px;height:48px;border-radius:14px;border:1px solid var(--card-border);background:rgba(17,34,64,.92);color:var(--sky);font-size:1.2rem;display:grid;place-items:center;cursor:pointer;opacity:0;transform:translateY(16px);transition:.35s;z-index:90;pointer-events:none}
-.to-top.show{opacity:1;transform:none;pointer-events:auto}
-.to-top:hover{border-color:rgba(100,255,218,.6);box-shadow:0 0 24px rgba(100,255,218,.35)}
 .toast{position:fixed;bottom:26px;left:50%;transform:translate(-50%,80px);background:rgba(17,34,64,.95);border:1px solid rgba(100,255,218,.5);color:var(--txt);padding:12px 22px;border-radius:12px;font-size:.85rem;z-index:150;transition:.4s cubic-bezier(.34,1.4,.64,1);box-shadow:0 12px 40px rgba(0,0,0,.6)}
 .toast.show{transform:translate(-50%,0)}
 
@@ -314,8 +311,6 @@ footer{border-top:1px solid rgba(100,255,218,.1);padding:34px 0;margin-top:40px}
 @keyframes ringGrow{from{width:8px;height:8px;opacity:.9}to{width:110px;height:110px;opacity:0}}
 .bot-wrap{position:relative;display:inline-block;cursor:grab;touch-action:none}
 .bot-wrap:active{cursor:grabbing}
-.sound-btn{background:var(--card);border:1px solid var(--card-border);color:var(--muted);width:36px;height:36px;border-radius:10px;font-size:.95rem;display:grid;place-items:center;transition:.25s;cursor:pointer}
-.sound-btn:hover{color:var(--sky);border-color:rgba(100,255,218,.5)}
 
 /* ===== Escena nocturna interactiva (Sobre mí) ===== */
 .me-scene{margin-top:64px;perspective:1100px;text-align:center}
@@ -395,7 +390,6 @@ body.paused .blob,body.paused .marquee-track,body.paused .bot,body.paused .bot-d
       <li><a href="#contacto" class="btn btn-ghost" style="padding:9px 20px">Contactar</a></li>
     </ul>
     <div style="display:flex;align-items:center;gap:10px">
-      <button class="sound-btn" id="soundBtn" title="Activar/desactivar sonidos">🔇</button>
       <button class="burger" id="burger" aria-label="Menú"><span></span><span></span><span></span></button>
     </div>
   </div>
@@ -623,7 +617,6 @@ body.paused .blob,body.paused .marquee-track,body.paused .bot,body.paused .bot-d
   </div>
 </footer>
 
-<button class="to-top" id="toTop" aria-label="Volver arriba">🚀</button>
 <div class="toast" id="toast"></div>
 
 <!-- Lightbox -->
@@ -704,15 +697,13 @@ function cachedJSON(key, url, ms = 8000){
   });
 }
 
-/* ===== Barra de progreso + nav + to-top ===== */
-const nav = document.getElementById('nav'), progress = document.getElementById('progress'), toTop = document.getElementById('toTop');
+/* ===== Barra de progreso + nav ===== */
+const nav = document.getElementById('nav'), progress = document.getElementById('progress');
 addEventListener('scroll', () => {
   const y = scrollY;
   nav.classList.toggle('scrolled', y > 30);
   progress.style.width = (y / (document.documentElement.scrollHeight - innerHeight) * 100) + '%';
-  toTop.classList.toggle('show', y > 600);
 }, {passive:true});
-toTop.addEventListener('click', () => scrollTo({top:0, behavior:'smooth'}));
 
 /* ===== Menú móvil ===== */
 const burger = document.getElementById('burger'), links = document.getElementById('navLinks');
@@ -744,7 +735,6 @@ document.addEventListener('click', e => {
   ring.style.top = e.clientY + 'px';
   document.body.appendChild(ring);
   setTimeout(() => ring.remove(), 750);
-  blip(320, .09, 'triangle', .08);
 });
 
 /* ===== Entrada en cascada para tarjetas ===== */
@@ -763,37 +753,6 @@ document.getElementById('discordBtn').addEventListener('click', e => {
     }).catch(() => showToast('💬 Discord: zok.1'));
   }catch(err){ showToast('💬 Discord: zok.1'); }
 });
-
-/* ===== Sonidos sintetizados (WebAudio, sin archivos) ===== */
-let audioCtx = null, soundOn = localStorage.getItem('nc51-sound') === '1';
-const soundBtn = document.getElementById('soundBtn');
-soundBtn.textContent = soundOn ? '🔊' : '🔇';
-soundBtn.addEventListener('click', () => {
-  soundOn = !soundOn;
-  localStorage.setItem('nc51-sound', soundOn ? '1' : '0');
-  soundBtn.textContent = soundOn ? '🔊' : '🔇';
-  showToast(soundOn ? '🔊 Sonidos activados' : '🔇 Sonidos silenciados');
-  if(soundOn) blip(720, .1);
-});
-function blip(freq = 520, dur = .08, type = 'sine', vol = .12){
-  if(!soundOn) return;
-  try{
-    audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
-    const t = audioCtx.currentTime, o = audioCtx.createOscillator(), g = audioCtx.createGain();
-    o.type = type; o.frequency.setValueAtTime(freq, t);
-    g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(.001, t + dur);
-    o.connect(g); g.connect(audioCtx.destination); o.start(t); o.stop(t + dur);
-  }catch(e){}
-}
-let lastBlip = 0;
-document.addEventListener('mouseover', e => {
-  if(!e.target.closest('.btn,.tab,.media-card,.gh-card,.game-card')) return;
-  const now = Date.now();
-  if(now - lastBlip < 90) return;
-  lastBlip = now;
-  blip(480 + Math.random()*180, .05, 'sine', .05);
-});
-function fanfare(){ [523, 659, 784, 1046].forEach((f, i) => setTimeout(() => blip(f, .16, 'square', .09), i*110)); }
 
 /* ===== Toast de bienvenida ===== */
 document.addEventListener('visibilitychange', () => {
@@ -872,7 +831,6 @@ document.getElementById('botWrap').addEventListener('click', e => {
     bot.classList.remove('wobble'); bot.classList.add('spin');
     say('¡VYNC STUDIO! 🚀🚀🚀', 3200);
     burst(e.clientX, e.clientY, 90);
-    fanfare();
     showToast('🤖 ¡Logro desbloqueado: hiciste girar al robot!');
     setTimeout(() => { bot.classList.remove('spin'); clicks = 0; }, 1200);
     return;
@@ -919,7 +877,6 @@ function releaseBot(e){
   botWrap.style.transition = 'transform .9s cubic-bezier(.2,1.75,.4,1)';
   botWrap.style.transform = '';
   burst(e.clientX || innerWidth/2, e.clientY || 200, 14);
-  blip(660, .12, 'triangle');
   if(Math.hypot(dragX, dragY) > 140) say('¡Wooo! Qué mareo… 🌀', 2400);
   dragX = dragY = 0;
 }
@@ -964,14 +921,12 @@ document.getElementById('meCat').addEventListener('click', e => {
   e.stopPropagation();
   catPets++;
   burst(e.clientX, e.clientY, catPets % 5 === 0 ? 60 : 14);
-  blip(760 + Math.random()*160, .09, 'sine', .1);
   sayMe(CAT_SAYS[Math.random()*CAT_SAYS.length|0]);
-  if(catPets % 5 === 0){ fanfare(); showToast('🐾 Logro: cariño felino nivel ' + catPets + ' — QA aprobado'); }
+  if(catPets % 5 === 0){ showToast('🐾 Logro: cariño felino nivel ' + catPets + ' — QA aprobado'); }
 });
 const DESK_SAYS = ['escribiendo luau… ⌨️','git commit -m "fix: todo" 🚀','compilando el obby… 🧱','debuggeando a las 3 AM ☕'];
 document.getElementById('meDesk').addEventListener('click', e => {
   e.stopPropagation();
-  [0, 90, 180, 300].forEach(d => setTimeout(() => blip(200 + Math.random()*90, .035, 'square', .07), d));
   meLight.classList.remove('flick'); void meLight.offsetWidth; meLight.classList.add('flick');
   sayMe(DESK_SAYS[Math.random()*DESK_SAYS.length|0]);
 });
@@ -1220,7 +1175,6 @@ document.querySelectorAll('.skill').forEach(skill => {
     })(t0);
     const r = skill.getBoundingClientRect();
     burst(r.left + r.width/2, r.top + 24, 10);
-    blip(600, .07, 'triangle', .08);
   });
 });
 
@@ -1228,7 +1182,6 @@ document.querySelectorAll('.skill').forEach(skill => {
 document.querySelectorAll('.terminal').forEach(term => {
   term.addEventListener('click', () => {
     term.classList.remove('typed'); void term.offsetWidth; term.classList.add('typed');
-    [0, 60, 130, 210, 300].forEach(d => setTimeout(() => blip(210 + Math.random()*80, .03, 'square', .05), d));
   });
 });
 
@@ -1237,7 +1190,6 @@ document.querySelectorAll('.chip').forEach(chip => {
   chip.addEventListener('click', () => {
     const r = chip.getBoundingClientRect();
     burst(r.left + r.width/2, r.top + r.height/2, 12);
-    blip(880, .06, 'sine', .09);
     chip.animate(
       [{transform:'scale(1)'},{transform:'scale(1.25) rotate(-6deg)'},{transform:'scale(1)'}],
       {duration:320, easing:'cubic-bezier(.34,1.6,.64,1)'}
@@ -1282,7 +1234,6 @@ addEventListener('keydown', e => {
     bot.classList.remove('spin'); void bot.offsetWidth; bot.classList.add('spin');
     say('¡VYNC STUDIO! 🚀 Tú también tienes secretos 👀', 3400);
     burst(innerWidth/2, innerHeight/2.4, 110);
-    fanfare();
     showToast('🤫 Código secreto "vync" activado');
     setTimeout(() => bot.classList.remove('spin'), 1200);
   }
