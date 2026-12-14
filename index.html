@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>NameCode51 — Roblox Game Developer | Vync Studio</title>
-<meta name="description" content="Portafolio de NameCode51: desarrollador de juegos de Roblox y fundador de Vync Studio. Luau, Python, Blender, GUI, building y sistemas.">
+<meta name="description" content="NameCode51's portfolio: Roblox game developer and founder of Vync Studio. Luau, Python, Blender, GUI, building and systems.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%2338bdf8'/%3E%3Cstop offset='1' stop-color='%232563eb'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='14' fill='%23060b18'/%3E%3Ctext x='32' y='42' font-family='Arial Black' font-size='22' font-weight='900' fill='url(%23g)' text-anchor='middle'%3E51%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -44,8 +44,6 @@ p{text-wrap:pretty}
 ::-webkit-scrollbar-track{background:var(--bg)}
 ::-webkit-scrollbar-thumb{background:linear-gradient(#64ffda,#0ea5e9);border-radius:6px}
 
-/* ===== Barra de progreso ===== */
-.progress{position:fixed;top:0;left:0;height:3px;width:0;background:var(--grad);z-index:200;box-shadow:0 0 12px rgba(100,255,218,.8)}
 
 /* ===== Fondos ===== */
 .aurora{position:fixed;inset:0;z-index:-3;overflow:hidden;pointer-events:none}
@@ -151,8 +149,13 @@ section{padding:72px 0}
 .sub-h small{font-family:'JetBrains Mono',monospace;font-weight:400;font-size:.68rem;color:var(--muted);letter-spacing:.06em}
 .sec-head + .sub-h{margin-top:0}
 
-.reveal{opacity:0;transform:translateY(34px);transition:opacity .6s var(--ease),transform .6s var(--ease)}
-.reveal.in{opacity:1;transform:none}
+/* ===== Selector de idioma (compacto, en el footer) ===== */
+.lang-row{display:flex;justify-content:center;align-items:center;gap:12px;margin-bottom:16px}
+.lang-label{font-family:'JetBrains Mono',monospace;font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+.lang-switch{display:inline-flex;gap:4px;padding:4px;border-radius:99px;border:1px solid var(--card-border);background:var(--card)}
+.lang-btn{padding:5px 16px;border-radius:99px;border:0;background:transparent;color:var(--muted);font-family:'JetBrains Mono',monospace;font-size:.72rem;letter-spacing:.1em;cursor:pointer;transition:.25s}
+.lang-btn:hover{color:var(--txt)}
+.lang-btn.active{background:var(--grad);color:#0a192f;font-weight:600;box-shadow:0 4px 14px rgba(45,212,191,.35)}
 
 /* ===== Sobre mí ===== */
 .about-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:center}
@@ -264,10 +267,6 @@ footer{border-top:1px solid rgba(100,255,218,.1);padding:34px 0;margin-top:40px}
 .btn,.tab{position:relative;overflow:hidden}
 .grad{background-size:200% auto;animation:gradShift 5s ease-in-out infinite}
 @keyframes gradShift{50%{background-position:100% center}}
-.reveal-item{opacity:0;transform:translateY(26px) scale(.97);transition:opacity .6s var(--ease),transform .6s var(--ease)}
-.reveal-item.in{opacity:1;transform:none}
-.terminal pre{clip-path:inset(0 0 100% 0);transition:clip-path 2.4s cubic-bezier(.4,0,.2,1) .3s}
-.terminal.typed pre{clip-path:inset(0 0 0% 0)}
 
 /* ===== Toque único ===== */
 @property --ang{syntax:'<angle>';initial-value:0deg;inherits:false}
@@ -311,7 +310,6 @@ body.paused .blob,body.paused .bot,body.paused .bot-dots{animation-play-state:pa
 </head>
 <body>
 
-<div class="progress" id="progress"></div>
 <canvas id="particles"></canvas>
 
 <div class="aurora"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div></div>
@@ -320,8 +318,8 @@ body.paused .blob,body.paused .bot,body.paused .bot-dots{animation-play-state:pa
 
 <div class="rail rail-left">
   <a href="https://github.com/namecode51x" target="_blank" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 16 16" fill="currentColor" style="width:19px;height:19px"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0016 8c0-4.42-3.58-8-8-8z"/></svg></a>
-  <a href="https://www.roblox.com/es/communities/877730011/Vync-Studio#!/about" target="_blank" rel="noopener" aria-label="Vync Studio en Roblox"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" style="width:19px;height:19px"><rect x="2" y="6" width="20" height="12" rx="4"/><path d="M7 12h4M9 10v4M15.5 11.5h.01M17.5 13.5h.01"/></svg></a>
-  <a href="https://www.roblox.com/es/users/9808241609/profile" target="_blank" rel="noopener" aria-label="Perfil de Roblox"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" style="width:19px;height:19px"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></svg></a>
+  <a href="https://www.roblox.com/es/communities/877730011/Vync-Studio#!/about" target="_blank" rel="noopener" aria-label="Vync Studio on Roblox"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" style="width:19px;height:19px"><rect x="2" y="6" width="20" height="12" rx="4"/><path d="M7 12h4M9 10v4M15.5 11.5h.01M17.5 13.5h.01"/></svg></a>
+  <a href="https://www.roblox.com/es/users/9808241609/profile" target="_blank" rel="noopener" aria-label="Roblox profile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" style="width:19px;height:19px"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></svg></a>
 </div>
 <div class="rail rail-right">
   <span>zok.1</span>
@@ -331,14 +329,14 @@ body.paused .blob,body.paused .bot,body.paused .bot-dots{animation-play-state:pa
   <div class="nav-inner">
     <a href="#inicio" class="logo"><span>NameCode51</span></a>
     <ul class="nav-links" id="navLinks">
-      <li><a href="#inicio">/ inicio</a></li>
-      <li><a href="#sobre-mi">/ sobre mí</a></li>
-      <li><a href="#skills">/ skills</a></li>
-      <li><a href="#trabajo">/ trabajo</a></li>
-      <li><a href="#contacto" class="btn btn-ghost" style="padding:9px 20px">Contactar</a></li>
+      <li><a href="#inicio" data-i18n="nav_home">/ home</a></li>
+      <li><a href="#sobre-mi" data-i18n="nav_about">/ about</a></li>
+      <li><a href="#skills" data-i18n="nav_skills">/ skills</a></li>
+      <li><a href="#trabajo" data-i18n="nav_work">/ work</a></li>
+      <li><a href="#contacto" class="btn btn-ghost" style="padding:9px 20px" data-i18n="nav_contact">Contact</a></li>
     </ul>
     <div style="display:flex;align-items:center;gap:10px">
-      <button class="burger" id="burger" aria-label="Menú"><span></span><span></span><span></span></button>
+      <button class="burger" id="burger" aria-label="Menu"><span></span><span></span><span></span></button>
     </div>
   </div>
 </header>
@@ -349,21 +347,21 @@ body.paused .blob,body.paused .bot,body.paused .bot-dots{animation-play-state:pa
   <div class="wrap hero-inner">
     <div class="hero-copy">
       <a class="badge" href="https://www.roblox.com/es/communities/877730011/Vync-Studio#!/about" target="_blank" rel="noopener">
-        <span class="dot"></span>Fundador de Vync Studio — ver comunidad ↗
+        <span class="dot"></span><span data-i18n="badge_text">Vync Studio founder — view community ↗</span>
       </a>
-      <h1>hola, soy<br><span class="grad" id="scramble" data-text="NameCode51">NameCode51</span></h1>
+      <h1><span data-i18n="hero_hi">hi, I'm</span><br><span class="grad" id="scramble" data-text="NameCode51">NameCode51</span></h1>
       <div class="type-line">Roblox Game Developer · <span id="typed"></span><span class="cursor"></span></div>
-      <p class="lead">Creo experiencias jugables en Roblox: sistemas en Luau, mapas modelados en Blender, interfaces que se sienten vivas y builds optimizadas. Todo bajo <strong>Vync Studio</strong>, mi comunidad de desarrollo.</p>
+      <p class="lead" data-i18n="lead">I build playable experiences on Roblox: Luau systems, maps modeled in Blender, interfaces that feel alive and optimized builds. All under <strong>Vync Studio</strong>, my development community.</p>
       <div class="hero-cta">
-        <a href="#trabajo" class="btn btn-primary" data-magnet>Ver mi trabajo →</a>
+        <a href="#trabajo" class="btn btn-primary" data-magnet data-i18n="cta_work">View my work →</a>
         <a href="https://www.roblox.com/es/communities/877730011/Vync-Studio#!/about" class="btn btn-ghost" target="_blank" rel="noopener">🎮 Vync Studio</a>
       </div>
     </div>
     <div class="bot-zone">
       <div class="bot-wrap" id="botWrap">
-        <canvas class="bot bot-canvas" id="botCanvas" width="420" height="420" role="img" aria-label="Skin de Roblox de NameCode51 en punto-matriz — pasa el cursor para verla animarse"></canvas>
+        <canvas class="bot bot-canvas" id="botCanvas" width="420" height="420" role="img" aria-label="NameCode51's Roblox skin in dot-matrix — hover to see it animate"></canvas>
         <div class="bot bot-dots" id="botDots" aria-hidden="true"></div>
-        <img class="bot" id="bot" alt="Skin de Roblox de NameCode51" draggable="false" style="border-radius:26px" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='420' viewBox='0 0 64 64'%3E%3Ctext x='32' y='40' font-family='Arial' font-size='20' font-weight='bold' fill='%2364ffda' text-anchor='middle'%3E51%3C/text%3E%3C/svg%3E">
+        <img class="bot" id="bot" alt="NameCode51's Roblox skin" draggable="false" style="border-radius:26px" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='420' viewBox='0 0 64 64'%3E%3Ctext x='32' y='40' font-family='Arial' font-size='20' font-weight='bold' fill='%2364ffda' text-anchor='middle'%3E51%3C/text%3E%3C/svg%3E">
       </div>
     </div>
   </div>
@@ -373,21 +371,21 @@ body.paused .blob,body.paused .bot,body.paused .bot-dots{animation-play-state:pa
 <section id="sobre-mi">
   <div class="wrap">
     <div class="about-grid">
-      <div class="about-text reveal">
-        <span class="sec-tag">/ sobre mí</span>
-        <h2 class="sec-title">Desarrollador de juegos<br>en Roblox, de la idea al deploy</h2>
-        <p>Soy <strong>NameCode51</strong>, desarrollador de juegos para <strong>Roblox</strong> y fundador de <strong>Vync Studio</strong>. Me muevo entre el código y el arte: escribo la lógica del juego, diseño las interfaces, modelo assets en <strong>Blender</strong> y armo los mapas dentro de Studio.</p>
-        <p>Complemento mi trabajo con <strong>Python</strong> para herramientas y automatización, y uso <strong>IA</strong> como copiloto para programar más rápido sin sacrificar calidad.</p>
+      <div class="about-text">
+        <span class="sec-tag" data-i18n="about_tag">/ about me</span>
+        <h2 class="sec-title" data-i18n="about_title">Roblox game developer,<br>from idea to launch</h2>
+        <p data-i18n="about_p1">I'm <strong>NameCode51</strong>, a <strong>Roblox</strong> game developer and founder of <strong>Vync Studio</strong>. I move between code and art: I write the game logic, design the interfaces, model assets in <strong>Blender</strong> and build the maps inside Studio.</p>
+        <p data-i18n="about_p2">I complement my work with <strong>Python</strong> for tools and automation, and I use <strong>AI</strong> as a copilot to code faster without sacrificing quality.</p>
       </div>
-      <div class="terminal reveal">
+      <div class="terminal">
         <div class="term-bar"><i></i><i></i><i></i><em>namecode51 — vync-studio.lua</em></div>
-<pre><span class="c-com">-- Quién soy, en mi idioma</span>
+<pre><span class="c-com" data-i18n="term_c1">-- Who I am, in my language</span>
 <span class="c-key">local</span> dev = {
     name     = <span class="c-str">"NameCode51"</span>,
     studio   = <span class="c-str">"Vync Studio"</span>,
     stack    = { <span class="c-str">"Luau"</span>, <span class="c-str">"Python"</span>, <span class="c-str">"Blender"</span> },
     focus    = <span class="c-str">"Gameplay + UI + Building"</span>,
-    ai       = <span class="c-key">true</span>,  <span class="c-com">-- siempre aprendiendo</span>
+    ai       = <span class="c-key">true</span>,  <span class="c-com" data-i18n="term_c2">-- always learning</span>
 }
 
 <span class="c-key">function</span> <span class="c-fn">dev.build</span>(idea)
@@ -406,44 +404,44 @@ body.paused .blob,body.paused .bot,body.paused .bot-dots{animation-play-state:pa
 <section id="skills">
   <div class="wrap">
     <div class="sec-head">
-      <span class="sec-tag">/ skills</span>
-      <h2 class="sec-title">Lo que pongo sobre la mesa</h2>
+      <span class="sec-tag" data-i18n="skills_tag">/ skills</span>
+      <h2 class="sec-title" data-i18n="skills_title">What I bring to the table</h2>
     </div>
     <div class="skills-grid">
-      <div class="skill shine reveal">
+      <div class="skill shine">
         <div class="skill-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#64ffda" stroke-width="1.8"><path d="M4 5h16v11H4z"/><path d="M8 21h8M12 16v5"/></svg></div>
-        <div class="skill-body"><h3>Roblox Studio</h3>
-        <p>Mi entorno principal: scripting, testing, publicación y optimización de experiencias.</p></div>
+        <div class="skill-body"><h3 data-i18n="sk1_t">Roblox Studio</h3>
+        <p data-i18n="sk1_d">My main environment: scripting, testing, publishing and optimizing experiences.</p></div>
         <div class="skill-meter"><div class="bar"><i data-w="92%"></i></div><span class="bar-val">92%</span></div>
       </div>
-      <div class="skill shine reveal">
+      <div class="skill shine">
         <div class="skill-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#60a5fa" stroke-width="1.8"><path d="M8 6l-5 6 5 6M16 6l5 6-5 6"/></svg></div>
-        <div class="skill-body"><h3>Lua / Luau</h3>
-        <p>Sistemas de juego, eventos, RemoteEvents, DataStores y lógica del lado cliente y servidor.</p></div>
+        <div class="skill-body"><h3 data-i18n="sk2_t">Lua / Luau</h3>
+        <p data-i18n="sk2_d">Game systems, events, RemoteEvents, DataStores and client & server-side logic.</p></div>
         <div class="skill-meter"><div class="bar"><i data-w="90%"></i></div><span class="bar-val">90%</span></div>
       </div>
-      <div class="skill shine reveal">
+      <div class="skill shine">
         <div class="skill-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#818cf8" stroke-width="1.8"><path d="M4 7h16M4 12h10M4 17h7"/><circle cx="18" cy="16" r="3"/></svg></div>
-        <div class="skill-body"><h3>Python</h3>
-        <p>Herramientas externas, automatización, scripts de apoyo y bases sólidas de programación.</p></div>
+        <div class="skill-body"><h3 data-i18n="sk3_t">Python</h3>
+        <p data-i18n="sk3_d">External tools, automation, helper scripts and solid programming foundations.</p></div>
         <div class="skill-meter"><div class="bar"><i data-w="75%"></i></div><span class="bar-val">75%</span></div>
       </div>
-      <div class="skill shine reveal">
+      <div class="skill shine">
         <div class="skill-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#64ffda" stroke-width="1.8"><path d="M12 2l8 4.5v9L12 20l-8-4.5v-9L12 2z"/><path d="M12 11L4 6.5M12 11l8-4.5M12 11v9"/></svg></div>
-        <div class="skill-body"><h3>Blender</h3>
-        <p>Modelado de assets, props y estructuras listas para importar y optimizar en Roblox.</p></div>
+        <div class="skill-body"><h3 data-i18n="sk4_t">Blender</h3>
+        <p data-i18n="sk4_d">Modeling assets, props and structures ready to import and optimize in Roblox.</p></div>
         <div class="skill-meter"><div class="bar"><i data-w="80%"></i></div><span class="bar-val">80%</span></div>
       </div>
-      <div class="skill shine reveal">
+      <div class="skill shine">
         <div class="skill-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#60a5fa" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M3 9h18M9 21V9"/></svg></div>
-        <div class="skill-body"><h3>Diseño de GUI</h3>
-        <p>Interfaces limpias y modernas: menús, HUDs, inventarios, animaciones y buen UX.</p></div>
+        <div class="skill-body"><h3 data-i18n="sk5_t">GUI Design</h3>
+        <p data-i18n="sk5_d">Clean, modern interfaces: menus, HUDs, inventories, animations and good UX.</p></div>
         <div class="skill-meter"><div class="bar"><i data-w="88%"></i></div><span class="bar-val">88%</span></div>
       </div>
-      <div class="skill shine reveal">
+      <div class="skill shine">
         <div class="skill-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#818cf8" stroke-width="1.8"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3z"/><path d="M19 15l.9 2.6L22.5 18l-2.6.9L19 21.5l-.9-2.6L15.5 18l2.6-.9L19 15z"/></svg></div>
-        <div class="skill-body"><h3>AI-assisted Dev</h3>
-        <p>Uso IA para prototipar, depurar y acelerar el desarrollo manteniendo el control del código.</p></div>
+        <div class="skill-body"><h3 data-i18n="sk6_t">AI-assisted Dev</h3>
+        <p data-i18n="sk6_d">I use AI to prototype, debug and speed up development while keeping full control of the code.</p></div>
         <div class="skill-meter"><div class="bar"><i data-w="85%"></i></div><span class="bar-val">85%</span></div>
       </div>
     </div>
@@ -454,42 +452,42 @@ body.paused .blob,body.paused .bot,body.paused .bot-dots{animation-play-state:pa
 <section id="trabajo">
   <div class="wrap">
     <div class="sec-head">
-      <span class="sec-tag">/ trabajo</span>
-      <h2 class="sec-title">Lo que he construido</h2>
-      <p>Galería, juegos y código: todo mi trabajo en un solo lugar.</p>
+      <span class="sec-tag" data-i18n="work_tag">/ work</span>
+      <h2 class="sec-title" data-i18n="work_title">What I've built</h2>
+      <p data-i18n="work_sub">Gallery, games and code: all my work in one place.</p>
     </div>
-    <div class="sub-h">Galería <small>modelos · construcciones · sistemas</small></div>
-    <div class="tabs reveal" role="tablist">
-      <button class="tab active" data-folder="media/modelos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" style="width:15px;height:15px;vertical-align:-2px;margin-right:7px"><path d="M12 2l8 4.5v9L12 20l-8-4.5v-9L12 2z"/><path d="M12 11L4 6.5M12 11l8-4.5M12 11v9"/></svg>Modelos 3D</button>
-      <button class="tab" data-folder="media/construcciones"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" style="width:15px;height:15px;vertical-align:-2px;margin-right:7px"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 9h.01M15 9h.01M9 13h.01M15 13h.01M10 21v-4h4v4"/></svg>Construcciones</button>
-      <button class="tab" data-folder="media/sistemas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" style="width:15px;height:15px;vertical-align:-2px;margin-right:7px"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 00.34 1.87l.06.06a2 2 0 11-2.83 2.83l-.06-.06a1.7 1.7 0 00-1.87-.34 1.7 1.7 0 00-1 1.55V21a2 2 0 11-4 0v-.09a1.7 1.7 0 00-1-1.55 1.7 1.7 0 00-1.87.34l-.06.06a2 2 0 11-2.83-2.83l.06-.06a1.7 1.7 0 00.34-1.87 1.7 1.7 0 00-1.55-1H3a2 2 0 110-4h.09a1.7 1.7 0 001.55-1 1.7 1.7 0 00-.34-1.87l-.06-.06a2 2 0 112.83-2.83l.06.06a1.7 1.7 0 001.87.34h0a1.7 1.7 0 001-1.55V3a2 2 0 114 0v.09a1.7 1.7 0 001 1.55h0a1.7 1.7 0 001.87-.34l.06-.06a2 2 0 112.83 2.83l-.06.06a1.7 1.7 0 00-.34 1.87v0a1.7 1.7 0 001.55 1H21a2 2 0 110 4h-.09a1.7 1.7 0 00-1.55 1z"/></svg>Sistemas</button>
+    <div class="sub-h"><span data-i18n="sub_gallery">Gallery</span> <small data-i18n="sub_gallery_s">models · builds · systems</small></div>
+    <div class="tabs" role="tablist">
+      <button class="tab active" data-folder="media/modelos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" style="width:15px;height:15px;vertical-align:-2px;margin-right:7px"><path d="M12 2l8 4.5v9L12 20l-8-4.5v-9L12 2z"/><path d="M12 11L4 6.5M12 11l8-4.5M12 11v9"/></svg><span data-i18n="tab_models">3D Models</span></button>
+      <button class="tab" data-folder="media/construcciones"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" style="width:15px;height:15px;vertical-align:-2px;margin-right:7px"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 9h.01M15 9h.01M9 13h.01M15 13h.01M10 21v-4h4v4"/></svg><span data-i18n="tab_builds">Builds</span></button>
+      <button class="tab" data-folder="media/sistemas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" style="width:15px;height:15px;vertical-align:-2px;margin-right:7px"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 00.34 1.87l.06.06a2 2 0 11-2.83 2.83l-.06-.06a1.7 1.7 0 00-1.87-.34 1.7 1.7 0 00-1 1.55V21a2 2 0 11-4 0v-.09a1.7 1.7 0 00-1-1.55 1.7 1.7 0 00-1.87.34l-.06.06a2 2 0 11-2.83-2.83l.06-.06a1.7 1.7 0 00.34-1.87 1.7 1.7 0 00-1.55-1H3a2 2 0 110-4h.09a1.7 1.7 0 001.55-1 1.7 1.7 0 00-.34-1.87l-.06-.06a2 2 0 112.83-2.83l.06.06a1.7 1.7 0 001.87.34h0a1.7 1.7 0 001-1.55V3a2 2 0 114 0v.09a1.7 1.7 0 001 1.55h0a1.7 1.7 0 001.87-.34l.06-.06a2 2 0 112.83 2.83l-.06.06a1.7 1.7 0 00-.34 1.87v0a1.7 1.7 0 001.55 1H21a2 2 0 110 4h-.09a1.7 1.7 0 00-1.55 1z"/></svg><span data-i18n="tab_systems">Systems</span></button>
     </div>
-    <div class="gallery reveal" id="gallery"></div>
+    <div class="gallery" id="gallery"></div>
 
-    <div class="sub-h">Juegos de Vync Studio <small>se actualizan solos</small></div>
-    <div class="games-grid" id="gamesGrid"><div class="loading"><span class="spin"></span>Cargando juegos de la comunidad…</div></div>
-    <div class="vync-cta reveal">
-      <img src="assets/vync-bot.png" alt="Mascota de Vync Studio" loading="lazy">
-      <p>Todo mi trabajo sale bajo <b>Vync Studio</b>, mi comunidad de desarrollo en Roblox.</p>
-      <a href="https://www.roblox.com/es/communities/877730011/Vync-Studio#!/about" target="_blank" rel="noopener">Únete a la comunidad ↗</a>
+    <div class="sub-h"><span data-i18n="sub_games">Vync Studio games</span> <small data-i18n="sub_games_s">auto-updated</small></div>
+    <div class="games-grid" id="gamesGrid"><div class="loading"><span class="spin"></span><span data-i18n="loading_games">Loading community games…</span></div></div>
+    <div class="vync-cta">
+      <img src="assets/vync-bot.png" alt="Vync Studio mascot" loading="lazy">
+      <p data-i18n="vync_cta_p">All my work ships under <b>Vync Studio</b>, my development community on Roblox.</p>
+      <a href="https://www.roblox.com/es/communities/877730011/Vync-Studio#!/about" target="_blank" rel="noopener" data-i18n="vync_cta_a">Join the community ↗</a>
     </div>
 
-    <div class="sub-h">GitHub <small>repos públicos, por actividad reciente</small></div>
-    <div class="gh-grid" id="ghGrid"><div class="loading"><span class="spin"></span>Cargando repositorios…</div></div>
+    <div class="sub-h"><span data-i18n="sub_gh">GitHub</span> <small data-i18n="sub_gh_s">public repos, by recent activity</small></div>
+    <div class="gh-grid" id="ghGrid"><div class="loading"><span class="spin"></span><span data-i18n="loading_repos">Loading repositories…</span></div></div>
   </div>
 </section>
 
 <!-- CONTACTO -->
 <section id="contacto">
   <div class="wrap">
-    <div class="contact-card reveal">
-      <span class="sec-tag">/ contacto</span>
-      <h2>¿Tienes una idea?<br>Hagámosla <span class="grad">jugable</span></h2>
-      <p>Abierto a comisiones, colaboraciones y proyectos de juegos en Roblox a través de Vync Studio. Escríbeme por Discord o únete a la comunidad.</p>
+    <div class="contact-card">
+      <span class="sec-tag" data-i18n="contact_tag">/ contact</span>
+      <h2 data-i18n="contact_title">Got an idea?<br>Let's make it <span class="grad">playable</span></h2>
+      <p data-i18n="contact_p">Open for commissions, collaborations and Roblox game projects through Vync Studio. Message me on Discord or join the community.</p>
       <div class="contact-links">
         <a href="https://www.roblox.com/es/communities/877730011/Vync-Studio#!/about" class="btn btn-primary" data-magnet target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" style="width:17px;height:17px"><rect x="2" y="6" width="20" height="12" rx="4"/><path d="M7 12h4M9 10v4M15.5 11.5h.01M17.5 13.5h.01"/></svg>Vync Studio</a>
-        <button class="btn btn-ghost" id="discordBtn" data-magnet><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" style="width:17px;height:17px"><path d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.48 8.48 0 018 8v.5z"/></svg>Discord: zok.1 <small style="opacity:.6;font-size:.72rem">(clic = copiar)</small></button>
-        <a href="https://www.roblox.com/es/users/9808241609/profile" class="btn btn-ghost" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" style="width:17px;height:17px"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></svg>Mi perfil de Roblox</a>
+        <button class="btn btn-ghost" id="discordBtn" data-magnet><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" style="width:17px;height:17px"><path d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.48 8.48 0 018 8v.5z"/></svg>Discord: zok.1 <small style="opacity:.6;font-size:.72rem" data-i18n="discord_hint">(click = copy)</small></button>
+        <a href="https://www.roblox.com/es/users/9808241609/profile" class="btn btn-ghost" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" style="width:17px;height:17px"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></svg><span data-i18n="btn_profile">My Roblox profile</span></a>
       </div>
     </div>
   </div>
@@ -497,13 +495,21 @@ body.paused .blob,body.paused .bot,body.paused .bot-dots{animation-play-state:pa
 </main>
 
 <footer>
+  <div class="wrap lang-row">
+    <span class="lang-label" data-i18n="lang_label">Language</span>
+    <div class="lang-switch" role="group" aria-label="Language switcher">
+      <button class="lang-btn" data-lang="en" type="button">EN</button>
+      <button class="lang-btn" data-lang="es" type="button">ES</button>
+      <button class="lang-btn" data-lang="pt" type="button">PT</button>
+    </div>
+  </div>
   <div class="wrap foot">
     <span class="mono">© <span id="year">2025</span> NameCode51 · Vync Studio</span>
     <span>
       <a href="https://www.roblox.com/es/communities/877730011/Vync-Studio#!/about" target="_blank" rel="noopener">Vync Studio</a> ·
-      <a href="https://www.roblox.com/es/users/9808241609/profile" target="_blank" rel="noopener">Perfil Roblox</a> ·
+      <a href="https://www.roblox.com/es/users/9808241609/profile" target="_blank" rel="noopener" data-i18n="foot_roblox">Roblox profile</a> ·
       <a href="https://github.com/namecode51x" target="_blank" rel="noopener">GitHub</a> ·
-      <a href="#inicio">volver arriba ↑</a>
+      <a href="#inicio" data-i18n="foot_top">back to top ↑</a>
     </span>
   </div>
 </footer>
@@ -511,7 +517,7 @@ body.paused .blob,body.paused .bot,body.paused .bot-dots{animation-play-state:pa
 <div class="toast" id="toast"></div>
 
 <!-- Lightbox -->
-<div class="lightbox" id="lightbox"><button class="close" id="lbClose" aria-label="Cerrar">✕</button><div id="lbContent"></div></div>
+<div class="lightbox" id="lightbox"><button class="close" id="lbClose" aria-label="Close">✕</button><div id="lbContent"></div></div>
 
 <script>
 /* ===== Config ===== */
@@ -521,36 +527,174 @@ const GROUP_ID = 877730011;
 const VYNC_URL = 'https://www.roblox.com/es/communities/877730011/Vync-Studio#!/about';
 const FINE_POINTER = matchMedia('(hover:hover) and (pointer:fine)').matches;
 
-/* ===== Reveal on scroll (registrado PRIMERO: la visibilidad del contenido no depende del resto del script) ===== */
-const io = ('IntersectionObserver' in window) ? new IntersectionObserver(entries => {
-  entries.forEach(e => {
-    if(e.isIntersecting){
-      e.target.classList.add('in');
-      e.target.querySelectorAll('.bar i').forEach(b => b.style.width = b.dataset.w);
-      e.target.querySelectorAll('.bar-val').forEach(v => {
-        const target = parseInt(v.textContent) || 0, t0 = performance.now();
-        (function tick(t){
-          const p = Math.min((t - t0)/1300, 1);
-          v.textContent = Math.round(target * (1 - Math.pow(1 - p, 3))) + '%';
-          if(p < 1) requestAnimationFrame(tick);
-        })(t0);
-      });
-      io.unobserve(e.target);
-    }
-  });
-}, {threshold: .12, rootMargin: '0px 0px -30px 0px'}) : null;
-if(io){
-  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
-}else{
-  /* Navegadores antiguos sin IntersectionObserver: mostrar todo directamente */
-  document.querySelectorAll('.reveal').forEach(el => el.classList.add('in'));
+/* ===== i18n: inglés por defecto + selector ES/EN/PT ===== */
+const I18N = {
+en:{
+  nav_home:'/ home', nav_about:'/ about', nav_skills:'/ skills', nav_work:'/ work', nav_contact:'Contact',
+  badge_text:'Vync Studio founder — view community ↗',
+  hero_hi:"hi, I'm",
+  lead:'I build playable experiences on Roblox: Luau systems, maps modeled in Blender, interfaces that feel alive and optimized builds. All under <strong>Vync Studio</strong>, my development community.',
+  cta_work:'View my work →',
+  skin_aria:"NameCode51's Roblox skin in dot-matrix — hover to see it animate",
+  about_tag:'/ about me',
+  about_title:'Roblox game developer,<br>from idea to launch',
+  about_p1:"I'm <strong>NameCode51</strong>, a <strong>Roblox</strong> game developer and founder of <strong>Vync Studio</strong>. I move between code and art: I write the game logic, design the interfaces, model assets in <strong>Blender</strong> and build the maps inside Studio.",
+  about_p2:'I complement my work with <strong>Python</strong> for tools and automation, and I use <strong>AI</strong> as a copilot to code faster without sacrificing quality.',
+  term_c1:'-- Who I am, in my language', term_c2:'-- always learning',
+  skills_tag:'/ skills', skills_title:'What I bring to the table',
+  sk1_t:'Roblox Studio', sk1_d:'My main environment: scripting, testing, publishing and optimizing experiences.',
+  sk2_t:'Lua / Luau', sk2_d:'Game systems, events, RemoteEvents, DataStores and client & server-side logic.',
+  sk3_t:'Python', sk3_d:'External tools, automation, helper scripts and solid programming foundations.',
+  sk4_t:'Blender', sk4_d:'Modeling assets, props and structures ready to import and optimize in Roblox.',
+  sk5_t:'GUI Design', sk5_d:'Clean, modern interfaces: menus, HUDs, inventories, animations and good UX.',
+  sk6_t:'AI-assisted Dev', sk6_d:'I use AI to prototype, debug and speed up development while keeping full control of the code.',
+  work_tag:'/ work', work_title:"What I've built", work_sub:'Gallery, games and code: all my work in one place.',
+  sub_gallery:'Gallery', sub_gallery_s:'models · builds · systems',
+  tab_models:'3D Models', tab_builds:'Builds', tab_systems:'Systems',
+  sub_games:'Vync Studio games', sub_games_s:'auto-updated',
+  loading_games:'Loading community games…',
+  vync_cta_p:'All my work ships under <b>Vync Studio</b>, my development community on Roblox.',
+  vync_cta_a:'Join the community ↗',
+  sub_gh:'GitHub', sub_gh_s:'public repos, by recent activity',
+  loading_repos:'Loading repositories…',
+  contact_tag:'/ contact', contact_title:"Got an idea?<br>Let's make it <span class=\"grad\">playable</span>",
+  contact_p:'Open for commissions, collaborations and Roblox game projects through Vync Studio. Message me on Discord or join the community.',
+  discord_hint:'(click = copy)', btn_profile:'My Roblox profile',
+  foot_roblox:'Roblox profile', foot_top:'back to top ↑',
+  lang_label:'Language', lang_aria:'Language switcher',
+  toast_copy:'✅ Discord copied: zok.1 — message me!', toast_fb:'💬 Discord: zok.1',
+  loading_gal:'Loading', gal_modelos:'3D models', gal_constr:'builds', gal_sist:'systems',
+  gal_empty_pre:'📂 Gallery empty for now — upload images or videos to the', gal_empty_post:"folder in the repo and they'll show up here on their own.",
+  gal_error:"Couldn't load the gallery", retry:'Retry ↻',
+  games_empty:"No public games on Vync Studio yet. When you publish the first one, it'll show up here automatically. Meanwhile,",
+  visit_community:'visit the community',
+  games_error:"Couldn't load the games right now. You can always check them out at",
+  gh_empty:'No public repositories to show yet.', gh_nodesc:'No description.',
+  gh_error:"Couldn't load the repositories right now. Visit",
+  game_play:'Vync Studio · play ↗', no_thumb:'no thumbnail',
+  menu_aria:'Menu', close_aria:'Close',
+  roles:['Luau Scripter','GUI Designer','3D Builder & Modeler','Python Dev','AI-assisted Developer']
+},
+es:{
+  nav_home:'/ inicio', nav_about:'/ sobre mí', nav_skills:'/ skills', nav_work:'/ trabajo', nav_contact:'Contactar',
+  badge_text:'Fundador de Vync Studio — ver comunidad ↗',
+  hero_hi:'hola, soy',
+  lead:'Creo experiencias jugables en Roblox: sistemas en Luau, mapas modelados en Blender, interfaces que se sienten vivas y builds optimizadas. Todo bajo <strong>Vync Studio</strong>, mi comunidad de desarrollo.',
+  cta_work:'Ver mi trabajo →',
+  skin_aria:'Skin de Roblox de NameCode51 en punto-matriz — pasa el cursor para verla animarse',
+  about_tag:'/ sobre mí',
+  about_title:'Desarrollador de juegos<br>en Roblox, de la idea al deploy',
+  about_p1:'Soy <strong>NameCode51</strong>, desarrollador de juegos para <strong>Roblox</strong> y fundador de <strong>Vync Studio</strong>. Me muevo entre el código y el arte: escribo la lógica del juego, diseño las interfaces, modelo assets en <strong>Blender</strong> y armo los mapas dentro de Studio.',
+  about_p2:'Complemento mi trabajo con <strong>Python</strong> para herramientas y automatización, y uso <strong>IA</strong> como copiloto para programar más rápido sin sacrificar calidad.',
+  term_c1:'-- Quién soy, en mi idioma', term_c2:'-- siempre aprendiendo',
+  skills_tag:'/ skills', skills_title:'Lo que pongo sobre la mesa',
+  sk1_t:'Roblox Studio', sk1_d:'Mi entorno principal: scripting, testing, publicación y optimización de experiencias.',
+  sk2_t:'Lua / Luau', sk2_d:'Sistemas de juego, eventos, RemoteEvents, DataStores y lógica del lado cliente y servidor.',
+  sk3_t:'Python', sk3_d:'Herramientas externas, automatización, scripts de apoyo y bases sólidas de programación.',
+  sk4_t:'Blender', sk4_d:'Modelado de assets, props y estructuras listas para importar y optimizar en Roblox.',
+  sk5_t:'Diseño de GUI', sk5_d:'Interfaces limpias y modernas: menús, HUDs, inventarios, animaciones y buen UX.',
+  sk6_t:'AI-assisted Dev', sk6_d:'Uso IA para prototipar, depurar y acelerar el desarrollo manteniendo el control del código.',
+  work_tag:'/ trabajo', work_title:'Lo que he construido', work_sub:'Galería, juegos y código: todo mi trabajo en un solo lugar.',
+  sub_gallery:'Galería', sub_gallery_s:'modelos · construcciones · sistemas',
+  tab_models:'Modelos 3D', tab_builds:'Construcciones', tab_systems:'Sistemas',
+  sub_games:'Juegos de Vync Studio', sub_games_s:'se actualizan solos',
+  loading_games:'Cargando juegos de la comunidad…',
+  vync_cta_p:'Todo mi trabajo sale bajo <b>Vync Studio</b>, mi comunidad de desarrollo en Roblox.',
+  vync_cta_a:'Únete a la comunidad ↗',
+  sub_gh:'GitHub', sub_gh_s:'repos públicos, por actividad reciente',
+  loading_repos:'Cargando repositorios…',
+  contact_tag:'/ contacto', contact_title:'¿Tienes una idea?<br>Hagámosla <span class="grad">jugable</span>',
+  contact_p:'Abierto a comisiones, colaboraciones y proyectos de juegos en Roblox a través de Vync Studio. Escríbeme por Discord o únete a la comunidad.',
+  discord_hint:'(clic = copiar)', btn_profile:'Mi perfil de Roblox',
+  foot_roblox:'Perfil Roblox', foot_top:'volver arriba ↑',
+  lang_label:'Idioma', lang_aria:'Selector de idioma',
+  toast_copy:'✅ Discord copiado: zok.1 — ¡escríbeme!', toast_fb:'💬 Discord: zok.1',
+  loading_gal:'Cargando', gal_modelos:'modelos 3D', gal_constr:'construcciones', gal_sist:'sistemas',
+  gal_empty_pre:'📂 Galería vacía por ahora — sube imágenes o videos a la carpeta', gal_empty_post:'del repo y aparecerán aquí solos.',
+  gal_error:'No se pudo cargar la galería', retry:'Reintentar ↻',
+  games_empty:'Aún no hay juegos públicos en Vync Studio. Cuando publiques el primero, aparecerá aquí automáticamente. Mientras tanto,',
+  visit_community:'visita la comunidad',
+  games_error:'No se pudieron cargar los juegos ahora mismo. Puedes verlos siempre en',
+  gh_empty:'Aún no hay repositorios públicos que mostrar.', gh_nodesc:'Sin descripción.',
+  gh_error:'No se pudieron cargar los repositorios ahora mismo. Visita',
+  game_play:'Vync Studio · jugar ↗', no_thumb:'sin miniatura',
+  menu_aria:'Menú', close_aria:'Cerrar',
+  roles:['Scripter Luau','Diseñador de GUI','Builder & Modelador 3D','Python Dev','Desarrollador con IA']
+},
+pt:{
+  nav_home:'/ início', nav_about:'/ sobre mim', nav_skills:'/ skills', nav_work:'/ trabalho', nav_contact:'Contato',
+  badge_text:'Fundador da Vync Studio — ver comunidade ↗',
+  hero_hi:'olá, eu sou',
+  lead:'Crio experiências jogáveis no Roblox: sistemas em Luau, mapas modelados no Blender, interfaces que parecem vivas e builds otimizadas. Tudo sob a <strong>Vync Studio</strong>, minha comunidade de desenvolvimento.',
+  cta_work:'Ver meu trabalho →',
+  skin_aria:'Skin do Roblox do NameCode51 em matriz de pontos — passe o cursor para vê-la animar',
+  about_tag:'/ sobre mim',
+  about_title:'Desenvolvedor de jogos<br>no Roblox, da ideia ao deploy',
+  about_p1:'Sou <strong>NameCode51</strong>, desenvolvedor de jogos para o <strong>Roblox</strong> e fundador da <strong>Vync Studio</strong>. Meu trabalho fica entre o código e a arte: escrevo a lógica do jogo, desenho as interfaces, modelo assets no <strong>Blender</strong> e construo os mapas dentro do Studio.',
+  about_p2:'Complemento meu trabalho com <strong>Python</strong> para ferramentas e automação, e uso <strong>IA</strong> como copiloto para programar mais rápido sem perder qualidade.',
+  term_c1:'-- Quem eu sou, no meu idioma', term_c2:'-- sempre aprendendo',
+  skills_tag:'/ skills', skills_title:'O que eu coloco na mesa',
+  sk1_t:'Roblox Studio', sk1_d:'Meu ambiente principal: scripting, testes, publicação e otimização de experiências.',
+  sk2_t:'Lua / Luau', sk2_d:'Sistemas de jogo, eventos, RemoteEvents, DataStores e lógica no cliente e no servidor.',
+  sk3_t:'Python', sk3_d:'Ferramentas externas, automação, scripts de apoio e bases sólidas de programação.',
+  sk4_t:'Blender', sk4_d:'Modelagem de assets, props e estruturas prontas para importar e otimizar no Roblox.',
+  sk5_t:'Design de GUI', sk5_d:'Interfaces limpas e modernas: menus, HUDs, inventários, animações e boa UX.',
+  sk6_t:'Dev com IA', sk6_d:'Uso IA para prototipar, depurar e acelerar o desenvolvimento mantendo o controle do código.',
+  work_tag:'/ trabalho', work_title:'O que eu construí', work_sub:'Galeria, jogos e código: todo o meu trabalho em um só lugar.',
+  sub_gallery:'Galeria', sub_gallery_s:'modelos · construções · sistemas',
+  tab_models:'Modelos 3D', tab_builds:'Construções', tab_systems:'Sistemas',
+  sub_games:'Jogos da Vync Studio', sub_games_s:'atualizam sozinhos',
+  loading_games:'Carregando jogos da comunidade…',
+  vync_cta_p:'Todo o meu trabalho sai sob a <b>Vync Studio</b>, minha comunidade de desenvolvimento no Roblox.',
+  vync_cta_a:'Entre na comunidade ↗',
+  sub_gh:'GitHub', sub_gh_s:'repos públicos, por atividade recente',
+  loading_repos:'Carregando repositórios…',
+  contact_tag:'/ contato', contact_title:'Tem uma ideia?<br>Vamos torná-la <span class="grad">jogável</span>',
+  contact_p:'Aberto a comissões, colaborações e projetos de jogos no Roblox através da Vync Studio. Me chame no Discord ou entre na comunidade.',
+  discord_hint:'(clique = copiar)', btn_profile:'Meu perfil do Roblox',
+  foot_roblox:'Perfil do Roblox', foot_top:'voltar ao topo ↑',
+  lang_label:'Idioma', lang_aria:'Seletor de idioma',
+  toast_copy:'✅ Discord copiado: zok.1 — me chame!', toast_fb:'💬 Discord: zok.1',
+  loading_gal:'Carregando', gal_modelos:'modelos 3D', gal_constr:'construções', gal_sist:'sistemas',
+  gal_empty_pre:'📂 Galeria vazia por enquanto — envie imagens ou vídeos para a pasta', gal_empty_post:'do repositório e eles aparecerão aqui sozinhos.',
+  gal_error:'Não foi possível carregar a galeria', retry:'Tentar de novo ↻',
+  games_empty:'Ainda não há jogos públicos na Vync Studio. Quando você publicar o primeiro, ele aparecerá aqui automaticamente. Enquanto isso,',
+  visit_community:'visite a comunidade',
+  games_error:'Não foi possível carregar os jogos agora. Você sempre pode vê-los na',
+  gh_empty:'Ainda não há repositórios públicos para mostrar.', gh_nodesc:'Sem descrição.',
+  gh_error:'Não foi possível carregar os repositórios agora. Visite',
+  game_play:'Vync Studio · jogar ↗', no_thumb:'sem miniatura',
+  menu_aria:'Menu', close_aria:'Fechar',
+  roles:['Scripter Luau','Designer de GUI','Builder & Modelador 3D','Python Dev','Dev com IA']
 }
-addEventListener('load', () => {
-  document.querySelectorAll('.reveal:not(.in)').forEach(el => {
-    const r = el.getBoundingClientRect();
-    if(r.top < innerHeight && r.bottom > 0) el.classList.add('in');
+};
+const LANG_LOCALE = {en:'en-US', es:'es-ES', pt:'pt-BR'};
+let LANG = 'en';
+function t(k){ const d = I18N[LANG] || I18N.en; return (d[k] !== undefined) ? d[k] : (I18N.en[k] !== undefined ? I18N.en[k] : k); }
+
+/* ===== Barras de skills: se rellenan al entrar en vista (el contenido nunca se mueve) ===== */
+function fillBars(scope){
+  scope.querySelectorAll('.bar i').forEach(b => b.style.width = b.dataset.w);
+  scope.querySelectorAll('.bar-val').forEach(v => {
+    const target = parseInt(v.textContent) || 0, t0 = performance.now();
+    (function tick(t){
+      const p = Math.min((t - t0)/1300, 1);
+      v.textContent = Math.round(target * (1 - Math.pow(1 - p, 3))) + '%';
+      if(p < 1) requestAnimationFrame(tick);
+    })(t0);
   });
-});
+}
+const skillsGridEl = document.querySelector('.skills-grid');
+if(skillsGridEl){
+  if('IntersectionObserver' in window){
+    const barIO = new IntersectionObserver(entries => {
+      entries.forEach(e => { if(e.isIntersecting){ fillBars(skillsGridEl); barIO.disconnect(); } });
+    }, {threshold: .15});
+    barIO.observe(skillsGridEl);
+  }else{
+    fillBars(skillsGridEl);
+  }
+}
 
 /* ===== Toast (declarado arriba: se usa en toda la web) ===== */
 const toast = document.getElementById('toast');
@@ -588,12 +732,10 @@ function cachedJSON(key, url, ms = 8000){
   });
 }
 
-/* ===== Barra de progreso + nav ===== */
-const nav = document.getElementById('nav'), progress = document.getElementById('progress');
+/* ===== Nav al scrollear ===== */
+const nav = document.getElementById('nav');
 addEventListener('scroll', () => {
-  const y = scrollY;
-  nav.classList.toggle('scrolled', y > 30);
-  progress.style.width = (y / (document.documentElement.scrollHeight - innerHeight) * 100) + '%';
+  nav.classList.toggle('scrolled', scrollY > 30);
 }, {passive:true});
 
 /* ===== Menú móvil ===== */
@@ -601,20 +743,13 @@ const burger = document.getElementById('burger'), links = document.getElementByI
 burger.addEventListener('click', () => { burger.classList.toggle('open'); links.classList.toggle('open'); });
 links.querySelectorAll('a').forEach(a => a.addEventListener('click', () => { burger.classList.remove('open'); links.classList.remove('open'); }));
 
-/* ===== Entrada en cascada para tarjetas ===== */
-function staggerIn(el, idx){
-  el.classList.add('reveal-item');
-  el.style.transitionDelay = Math.min(idx * 60, 420) + 'ms';
-  io.observe(el);
-}
-
 /* ===== Discord: copiar usuario ===== */
 document.getElementById('discordBtn').addEventListener('click', e => {
   try{
     navigator.clipboard.writeText('zok.1').then(() => {
-      showToast('✅ Discord copiado: zok.1 — ¡escríbeme!');
-    }).catch(() => showToast('💬 Discord: zok.1'));
-  }catch(err){ showToast('💬 Discord: zok.1'); }
+      showToast(t('toast_copy'));
+    }).catch(() => showToast(t('toast_fb')));
+  }catch(err){ showToast(t('toast_fb')); }
 });
 
 document.addEventListener('visibilitychange', () => {
@@ -866,7 +1001,7 @@ document.querySelectorAll('.sec-title').forEach(t => {
 });
 
 /* ===== Efecto de escritura ===== */
-const roles = ['Scripter Luau','Diseñador de GUI','Builder & Modelador 3D','Python Dev','AI-assisted Developer'];
+let roles = I18N.en.roles.slice();
 const typed = document.getElementById('typed');
 let ri = 0, ci = 0, del = false;
 (function type(){
@@ -879,12 +1014,6 @@ let ri = 0, ci = 0, del = false;
   else { del = false; ri = (ri + 1) % roles.length; setTimeout(type, 350); }
 })();
 
-/* ===== Terminal que se "compila" al entrar en vista ===== */
-const termIO = new IntersectionObserver(entries => {
-  entries.forEach(e => { if(e.isIntersecting){ e.target.classList.add('typed'); termIO.unobserve(e.target); } });
-}, {threshold: .35});
-document.querySelectorAll('.terminal').forEach(t => termIO.observe(t));
-
 /* ===== Lightbox ===== */
 const lb = document.getElementById('lightbox'), lbContent = document.getElementById('lbContent');
 document.getElementById('lbClose').addEventListener('click', () => { lb.classList.remove('open'); lbContent.innerHTML = ''; });
@@ -895,11 +1024,13 @@ addEventListener('keydown', e => { if(e.key === 'Escape'){ lb.classList.remove('
 const IMG_EXT = ['png','jpg','jpeg','webp','gif','avif'];
 const VID_EXT = ['mp4','webm','m4v','mov'];
 const gallery = document.getElementById('gallery');
+let galLoaded = false, currentFolder = 'media/modelos';
 function emptyState(folder){
-  return `<div class="empty">📂 Galería vacía por ahora — sube imágenes o videos a la carpeta <code>${folder}</code> del repo y aparecerán aquí solos.</div>`;
+  return `<div class="empty">${t('gal_empty_pre')} <code>${folder}</code> ${t('gal_empty_post')}</div>`;
 }
 async function loadGallery(folder){
-  gallery.innerHTML = `<div class="loading"><span class="spin"></span>Cargando ${folder.split('/')[1]}…</div>`;
+  currentFolder = folder; galLoaded = true;
+  gallery.innerHTML = `<div class="loading"><span class="spin"></span>${t('loading_gal')} ${t('gal_' + folder.split('/')[1])}…</div>`;
   try{
     const res = await cachedJSON('gal-' + folder, `https://api.github.com/repos/${REPO}/contents/${folder}`);
     const files = (res || []).filter(f => f.type === 'file' &&
@@ -925,12 +1056,11 @@ async function loadGallery(folder){
         card.addEventListener('mouseenter', () => v.play().catch(()=>{}));
         card.addEventListener('mouseleave', () => { v.pause(); v.currentTime = 0; });
       }
-      staggerIn(card, idx);
       gallery.appendChild(card);
     });
   }catch(err){
-    gallery.innerHTML = `<div class="empty">No se pudo cargar la galería (${folder.split('/')[1]}).<br>
-      <button class="btn btn-ghost" style="margin-top:14px;padding:10px 22px" onclick="loadGallery('${folder}')">Reintentar ↻</button></div>`;
+    gallery.innerHTML = `<div class="empty">${t('gal_error')} (${t('gal_' + folder.split('/')[1])}).<br>
+      <button class="btn btn-ghost" style="margin-top:14px;padding:10px 22px" onclick="loadGallery('${folder}')">${t('retry')}</button></div>`;
   }
 }
 document.querySelectorAll('.tab').forEach(tab => {
@@ -944,14 +1074,15 @@ loadGallery('media/modelos');
 
 /* ===== Juegos de Vync Studio (auto desde Roblox) ===== */
 const gamesGrid = document.getElementById('gamesGrid');
+let gamesLoaded = false;
 async function loadGames(){
+  gamesLoaded = true;
   try{
     const g = await cachedJSON('games', `https://games.roproxy.com/v2/groups/${GROUP_ID}/games?accessFilter=Public&limit=50&sortOrder=Desc`);
     const games = g.data || [];
     if(!games.length){
-      gamesGrid.innerHTML = `<div class="empty">🎮 Aún no hay juegos públicos en Vync Studio.
-        Cuando publiques el primero, aparecerá aquí automáticamente. Mientras tanto,
-        <b><a href="${VYNC_URL}" target="_blank" rel="noopener" style="color:#7ffce0">visita la comunidad</a></b>.</div>`;
+      gamesGrid.innerHTML = `<div class="empty">🎮 ${t('games_empty')}
+        <b><a href="${VYNC_URL}" target="_blank" rel="noopener" style="color:#7ffce0">${t('visit_community')}</a></b>.</div>`;
       return;
     }
     const ids = games.map(x => x.id).join(',');
@@ -967,15 +1098,14 @@ async function loadGames(){
       a.innerHTML = `
         <div class="game-thumb">${iconMap[game.id]
           ? `<img src="${iconMap[game.id]}" alt="${game.name}" loading="lazy">`
-          : '🎮 sin miniatura'}</div>
-        <div class="game-body"><h3>${game.name}</h3><span>Vync Studio · jugar ↗</span></div>`;
-      staggerIn(a, idx);
+          : '🎮 ' + t('no_thumb')}</div>
+        <div class="game-body"><h3>${game.name}</h3><span>${t('game_play')}</span></div>`;
       gamesGrid.appendChild(a);
     });
   }catch(err){
-    gamesGrid.innerHTML = `<div class="empty">No se pudieron cargar los juegos ahora mismo. Puedes verlos siempre en
+    gamesGrid.innerHTML = `<div class="empty">${t('games_error')}
       <b><a href="${VYNC_URL}" target="_blank" rel="noopener" style="color:#7ffce0">Vync Studio</a></b>.<br>
-      <button class="btn btn-ghost" style="margin-top:14px;padding:10px 22px" onclick="loadGames()">Reintentar ↻</button></div>`;
+      <button class="btn btn-ghost" style="margin-top:14px;padding:10px 22px" onclick="loadGames()">${t('retry')}</button></div>`;
   }
 }
 loadGames();
@@ -983,11 +1113,13 @@ loadGames();
 /* ===== Proyectos de GitHub (auto) ===== */
 const LANG_COLORS = {Lua:'#000080', Luau:'#00a2ff', Python:'#3572A5', JavaScript:'#f1e05a', TypeScript:'#3178c6', HTML:'#e34c26', CSS:'#563d7c', Shell:'#89e051', 'C++':'#f34b7d', 'C#':'#178600', Java:'#b07219', Go:'#00ADD8', Rust:'#dea584'};
 const ghGrid = document.getElementById('ghGrid');
+let reposLoaded = false;
 async function loadRepos(){
+  reposLoaded = true;
   try{
     const repos = await cachedJSON('repos', `https://api.github.com/users/${GH_USER}/repos?sort=updated&per_page=100`);
     const list = repos.filter(r => !r.fork && !r.archived).slice(0, 6);
-    if(!list.length){ ghGrid.innerHTML = '<div class="empty">Aún no hay repositorios públicos que mostrar.</div>'; return; }
+    if(!list.length){ ghGrid.innerHTML = `<div class="empty">${t('gh_empty')}</div>`; return; }
     ghGrid.innerHTML = '';
     list.forEach((r, idx) => {
       const lang = r.language;
@@ -997,18 +1129,17 @@ async function loadRepos(){
       card.href = r.html_url; card.target = '_blank'; card.rel = 'noopener';
       card.innerHTML = `
         <span class="gh-name"><svg viewBox="0 0 16 16"><path d="M2 2.5A2.5 2.5 0 014.5 0h8.75a.75.75 0 01.75.75v12.5a.75.75 0 01-.75.75h-2.5a.75.75 0 010-1.5h1.75v-2h-8a1 1 0 00-.714 1.7.75.75 0 01-1.072 1.05A2.495 2.495 0 012 11.5v-9zm10.5-1V9h-8c-.356 0-.694.074-1 .208V2.5a1 1 0 011-1h8zM5 12.25v3.25a.25.25 0 00.4.2l1.45-1.087a.25.25 0 01.3 0L8.6 15.7a.25.25 0 00.4-.2v-3.25a.25.25 0 00-.25-.25h-3.5a.25.25 0 00-.25.25z"/></svg>${r.name}</span>
-        <span class="gh-desc">${r.description ? r.description.replace(/</g,'&lt;') : 'Sin descripción.'}</span>
+        <span class="gh-desc">${r.description ? r.description.replace(/</g,'&lt;') : t('gh_nodesc')}</span>
         <span class="gh-meta">
           ${lang ? `<span><i class="lang-dot" style="background:${color}"></i>${lang}</span>` : ''}
           <span>★ ${r.stargazers_count}</span>
-          <span>⎇ ${new Date(r.updated_at).toLocaleDateString('es-ES',{day:'numeric',month:'short'})}</span>
+          <span>⎇ ${new Date(r.updated_at).toLocaleDateString(LANG_LOCALE[LANG] || 'en-US',{day:'numeric',month:'short'})}</span>
         </span>`;
-      staggerIn(card, idx);
       ghGrid.appendChild(card);
     });
   }catch(err){
-    ghGrid.innerHTML = `<div class="empty">No se pudieron cargar los repositorios ahora mismo. Visita <b><a href="https://github.com/namecode51x" target="_blank" rel="noopener" style="color:#7ffce0">github.com/namecode51x</a></b>.<br>
-      <button class="btn btn-ghost" style="margin-top:14px;padding:10px 22px" onclick="loadRepos()">Reintentar ↻</button></div>`;
+    ghGrid.innerHTML = `<div class="empty">${t('gh_error')} <b><a href="https://github.com/${GH_USER}" target="_blank" rel="noopener" style="color:#7ffce0">github.com/${GH_USER}</a></b>.<br>
+      <button class="btn btn-ghost" style="margin-top:14px;padding:10px 22px" onclick="loadRepos()">${t('retry')}</button></div>`;
   }
 }
 loadRepos();
@@ -1016,6 +1147,39 @@ loadRepos();
 /* ===== Año dinámico del footer ===== */
 const yearEl = document.getElementById('year');
 if(yearEl) yearEl.textContent = new Date().getFullYear();
+
+/* ===== Idioma: EN por defecto + ES/PT con botones del footer, guardado en localStorage ===== */
+const langBtns = document.querySelectorAll('.lang-btn');
+function applyLang(lang, first){
+  if(!I18N[lang]) lang = 'en';
+  LANG = lang;
+  try{ localStorage.setItem('nc51-lang', lang); }catch(e){}
+  document.documentElement.lang = lang;
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const v = I18N[lang][el.dataset.i18n];
+    if(typeof v === 'string') el.innerHTML = v;
+  });
+  const bc = document.getElementById('botCanvas');
+  if(bc) bc.setAttribute('aria-label', t('skin_aria'));
+  const lbC = document.getElementById('lbClose');
+  if(lbC) lbC.setAttribute('aria-label', t('close_aria'));
+  const bg = document.getElementById('burger');
+  if(bg) bg.setAttribute('aria-label', t('menu_aria'));
+  const ls = document.querySelector('.lang-switch');
+  if(ls) ls.setAttribute('aria-label', t('lang_aria'));
+  roles = I18N[lang].roles.slice();
+  ri = 0; ci = 0; del = false;
+  langBtns.forEach(b => b.classList.toggle('active', b.dataset.lang === lang));
+  if(!first){
+    if(galLoaded) loadGallery(currentFolder);
+    if(gamesLoaded) loadGames();
+    if(reposLoaded) loadRepos();
+  }
+}
+let savedLang = null;
+try{ savedLang = localStorage.getItem('nc51-lang'); }catch(e){}
+applyLang(savedLang || 'en', true);
+langBtns.forEach(b => b.addEventListener('click', () => applyLang(b.dataset.lang, false)));
 </script>
 </body>
 </html>
