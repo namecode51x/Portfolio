@@ -150,9 +150,9 @@ p{text-wrap:pretty}
 /* Skin en punto-matriz (halftone) */
 .bot-canvas{display:none;background:transparent;border:0;box-shadow:none;clip-path:inset(100% 0 0 0);transition:clip-path 1.2s cubic-bezier(.4,0,.2,1)}
 .bot-canvas.show{display:block;clip-path:inset(0 0 0 0)}
-.bot-dots{display:none;aspect-ratio:1;background-color:transparent;border:0;box-shadow:none;background-image:radial-gradient(circle,var(--sky) 1.3px,transparent 1.8px);background-size:6px 6px;-webkit-mask-size:contain;mask-size:contain;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-position:center;mask-position:center;animation:dotsDrift 1.8s linear infinite}
+.bot-dots{display:none;aspect-ratio:1;background-color:transparent;border:0;box-shadow:none;background-image:radial-gradient(circle,var(--sky) 1.5px,transparent 2.1px);background-size:4px 4px;-webkit-mask-size:contain;mask-size:contain;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-position:center;mask-position:center;animation:dotsDrift 1.8s linear infinite}
 .bot-dots.show{display:block}
-@keyframes dotsDrift{to{background-position:0 -6px}}
+@keyframes dotsDrift{to{background-position:0 -4px}}
 .bot-scan{position:absolute;inset:0;border-radius:26px;pointer-events:none;overflow:hidden}
 .bot-scan::before{content:'';position:absolute;left:0;right:0;top:-22%;height:16%;background:linear-gradient(180deg,transparent,rgba(100,255,218,.2),transparent);animation:botScan 3.8s ease-in-out infinite}
 @keyframes botScan{0%{top:-22%}55%,100%{top:112%}}
@@ -309,8 +309,7 @@ footer{border-top:1px solid rgba(100,255,218,.1);padding:34px 0;margin-top:40px}
 @keyframes ltrWave{35%{transform:translateY(-16px) rotate(-6deg) scale(1.12)}}
 .click-ring{position:fixed;border:2px solid rgba(100,255,218,.6);border-radius:50%;pointer-events:none;z-index:98;transform:translate(-50%,-50%);animation:ringGrow .7s ease-out forwards}
 @keyframes ringGrow{from{width:8px;height:8px;opacity:.9}to{width:110px;height:110px;opacity:0}}
-.bot-wrap{position:relative;display:inline-block;cursor:grab;touch-action:none}
-.bot-wrap:active{cursor:grabbing}
+.bot-wrap{position:relative;display:inline-block;cursor:pointer}
 
 /* ===== Escena nocturna interactiva (Sobre mí) ===== */
 .me-scene{margin-top:64px;perspective:1100px;text-align:center}
@@ -423,7 +422,7 @@ body.paused .blob,body.paused .marquee-track,body.paused .bot,body.paused .bot-d
         <div class="bot-scan" aria-hidden="true"></div>
       </div>
       <div class="bot-bubble" id="botBubble">¡Bip bop! 🤖</div>
-      <div class="bot-hint">← tu skin: arrástrala o haz clic →</div>
+      <div class="bot-hint">← tu skin: haz clic →</div>
     </div>
   </div>
 </section>
@@ -758,7 +757,7 @@ document.getElementById('discordBtn').addEventListener('click', e => {
 document.addEventListener('visibilitychange', () => {
   document.body.classList.toggle('paused', document.hidden);
 });
-setTimeout(() => showToast('👋 Bienvenido: arrastra al robot, acaricia al gato… y escribe "vync"'), 1600);
+setTimeout(() => showToast('👋 Bienvenido: haz clic en tu skin, acaricia al gato… y escribe "vync"'), 1600);
 
 /* ===== Partículas + confeti (un solo rAF por frame: duplicar el scheduling crece 2^n y congela la página) ===== */
 const canvas = document.getElementById('particles'), ctx = canvas.getContext ? canvas.getContext('2d') : null;
@@ -825,7 +824,6 @@ function say(text, ms = 2600){
   bubbleTimer = setTimeout(() => bubble.classList.remove('show'), ms);
 }
 document.getElementById('botWrap').addEventListener('click', e => {
-  if(botMoved){ botMoved = false; return; }
   clicks++;
   if(clicks === 5){
     bot.classList.remove('wobble'); bot.classList.add('spin');
@@ -837,55 +835,6 @@ document.getElementById('botWrap').addEventListener('click', e => {
   }
   bot.classList.remove('wobble'); void bot.offsetWidth; bot.classList.add('wobble');
   say(PHRASES[Math.random()*PHRASES.length|0]);
-});
-
-/* Parallax suave del robot según el mouse */
-if(FINE_POINTER){
-  let botRaf = 0, botX = 0, botY = 0;
-  addEventListener('mousemove', e => {
-    botX = (e.clientX/innerWidth - .5); botY = (e.clientY/innerHeight - .5);
-    if(botRaf) return;
-    botRaf = requestAnimationFrame(() => {
-      botRaf = 0;
-      bot.style.translate = `${(botX*20).toFixed(1)}px ${(botY*12).toFixed(1)}px`;
-    });
-  }, {passive:true});
-}
-
-/* ===== Robot arrastrable con física ===== */
-const botWrap = document.getElementById('botWrap');
-let dragging = false, dragX = 0, dragY = 0, offX = 0, offY = 0, lastPX = 0, velX = 0, botMoved = false;
-botWrap.addEventListener('pointerdown', e => {
-  dragging = true; botMoved = false;
-  offX = e.clientX - dragX; offY = e.clientY - dragY; lastPX = e.clientX;
-  botWrap.setPointerCapture(e.pointerId);
-  bot.style.animationPlayState = 'paused';
-  bubble.classList.remove('show');
-});
-botWrap.addEventListener('pointermove', e => {
-  if(!dragging) return;
-  dragX = e.clientX - offX; dragY = e.clientY - offY;
-  velX = e.clientX - lastPX; lastPX = e.clientX;
-  if(Math.hypot(dragX, dragY) > 6) botMoved = true;
-  botWrap.style.transition = 'none';
-  botWrap.style.transform = `translate(${dragX}px,${dragY}px) rotate(${Math.max(-12, Math.min(12, velX*.6))}deg)`;
-});
-function releaseBot(e){
-  if(!dragging) return;
-  dragging = false;
-  bot.style.animationPlayState = 'running';
-  botWrap.style.transition = 'transform .9s cubic-bezier(.2,1.75,.4,1)';
-  botWrap.style.transform = '';
-  burst(e.clientX || innerWidth/2, e.clientY || 200, 14);
-  if(Math.hypot(dragX, dragY) > 140) say('¡Wooo! Qué mareo… 🌀', 2400);
-  dragX = dragY = 0;
-}
-botWrap.addEventListener('pointerup', releaseBot);
-botWrap.addEventListener('pointercancel', () => {
-  dragging = false;
-  bot.style.animationPlayState = 'running';
-  botWrap.style.transform = '';
-  dragX = dragY = 0;
 });
 
 /* ===== Escena nocturna interactiva ===== */
@@ -988,7 +937,7 @@ function sizeBotCanvas(){
   bctx.imageSmoothingQuality = 'high';
 }
 function buildParticles(data){
-  const S = 420, step = 7;
+  const S = 420, step = 5;
   const pts = [];
   for(let y = step; y < S; y += step){
     for(let x = step; x < S; x += step){
@@ -996,16 +945,16 @@ function buildParticles(data){
       if(a < 70) continue;
       const r = data[i], g = data[i+1], b = data[i+2];
       const lum = (r*.3 + g*.59 + b*.11) / 255;
-      if(Math.random() > .3 + .7*(1 - lum)) continue;
+      if(Math.random() > .6 + .4*(1 - lum)) continue;
       pts.push([
         x + (Math.random()-.5)*step*.7,
         y + (Math.random()-.5)*step*.7,
-        step * (.24 + Math.random()*.16) * (.55 + .45*(1 - lum)),
+        step * (.3 + Math.random()*.18) * (.55 + .45*(1 - lum)),
         r, g, b, lum
       ]);
     }
   }
-  while(pts.length > 2200) pts.splice((Math.random()*pts.length)|0, 1);
+  while(pts.length > 3600) pts.splice((Math.random()*pts.length)|0, 1);
   const sums = Array.from({length: 6}, () => [0, 0, 0, 0]);
   for(const p of pts){
     const band = Math.min(5, (p[6]*6)|0);
@@ -1063,17 +1012,6 @@ function botFrame(){
   if(bActive || moving) bRaf = requestAnimationFrame(botFrame);
 }
 function botKick(){ if(!bRaf && BP) bRaf = requestAnimationFrame(botFrame); }
-const heroSec = document.getElementById('inicio');
-heroSec.addEventListener('pointermove', e => {
-  if(!BP || !botCanvas.classList.contains('show')) return;
-  bCx = e.clientX; bCy = e.clientY;
-  bRect = botCanvas.getBoundingClientRect();
-  bActive = true;
-  botKick();
-}, {passive:true});
-heroSec.addEventListener('pointerleave', () => { bActive = false; botKick(); });
-heroSec.addEventListener('pointerup', () => { bActive = false; });
-heroSec.addEventListener('pointercancel', () => { bActive = false; });
 (async () => {
   if(bctx){
     try{
