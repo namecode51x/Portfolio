@@ -136,26 +136,15 @@ p{text-wrap:pretty}
 
 /* Mascota robot */
 .bot-zone{position:relative;display:grid;place-items:center;min-height:420px}
-.bot{width:min(360px,72vw);position:relative;border-radius:26px;border:1px solid rgba(100,255,218,.22);background:#112240;will-change:transform;animation:botFloat 5s ease-in-out infinite;user-select:none;-webkit-user-drag:none}
+.bot{width:min(360px,72vw);position:relative;border-radius:26px;animation:botFloat 5s ease-in-out infinite;user-select:none;-webkit-user-drag:none}
 @keyframes botFloat{0%,100%{transform:translateY(0) rotate(-1.5deg)}50%{transform:translateY(-22px) rotate(1.5deg)}}
-.bot.wobble{animation:wobble .6s ease, botFloat 5s ease-in-out .6s infinite}
-@keyframes wobble{0%{transform:rotate(0) scale(1)}25%{transform:rotate(-7deg) scale(1.05)}50%{transform:rotate(6deg) scale(1.04)}75%{transform:rotate(-3deg) scale(1.02)}100%{transform:rotate(0) scale(1)}}
-.bot.spin{animation:spinJoy 1.1s cubic-bezier(.34,1.4,.64,1)}
-@keyframes spinJoy{0%{transform:rotate(0) scale(1)}40%{transform:rotate(360deg) scale(1.12)}55%{transform:rotate(360deg) scale(1.12)}100%{transform:rotate(720deg) scale(1)}}
-.bot-bubble{position:absolute;top:-6px;right:2%;max-width:230px;background:rgba(17,34,64,.92);border:1px solid rgba(100,255,218,.45);color:var(--txt);font-size:.82rem;padding:11px 15px;border-radius:14px 14px 14px 3px;opacity:0;transform:translateY(8px) scale(.9);transition:.3s cubic-bezier(.34,1.5,.64,1);pointer-events:none;box-shadow:0 10px 30px rgba(0,0,0,.5);z-index:5}
-.bot-bubble.show{opacity:1;transform:none}
-.bot-hint{position:absolute;bottom:-6px;left:50%;transform:translateX(-50%);font-family:'JetBrains Mono',monospace;font-size:.68rem;color:var(--muted);opacity:.8;animation:hintBob 2.4s ease-in-out infinite;white-space:nowrap}
-@keyframes hintBob{50%{transform:translate(-50%,-6px)}}
 
 /* Skin en punto-matriz (halftone) */
 .bot-canvas{display:none;background:transparent;border:0;box-shadow:none;clip-path:inset(100% 0 0 0);transition:clip-path 1.2s cubic-bezier(.4,0,.2,1)}
 .bot-canvas.show{display:block;clip-path:inset(0 0 0 0)}
-.bot-dots{display:none;aspect-ratio:1;background-color:transparent;border:0;box-shadow:none;background-image:radial-gradient(circle,var(--sky) 1.5px,transparent 2.1px);background-size:4px 4px;-webkit-mask-size:contain;mask-size:contain;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-position:center;mask-position:center;animation:dotsDrift 1.8s linear infinite}
+.bot-dots{display:none;aspect-ratio:1;background-color:transparent;border:0;box-shadow:none;background-image:radial-gradient(circle,var(--sky) 1.1px,transparent 1.6px);background-size:3px 3px;-webkit-mask-size:contain;mask-size:contain;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-position:center;mask-position:center;animation:dotsDrift 1.8s linear infinite}
 .bot-dots.show{display:block}
 @keyframes dotsDrift{to{background-position:0 -4px}}
-.bot-scan{position:absolute;inset:0;border-radius:26px;pointer-events:none;overflow:hidden}
-.bot-scan::before{content:'';position:absolute;left:0;right:0;top:-22%;height:16%;background:linear-gradient(180deg,transparent,rgba(100,255,218,.2),transparent);animation:botScan 3.8s ease-in-out infinite}
-@keyframes botScan{0%{top:-22%}55%,100%{top:112%}}
 
 /* ===== Secciones ===== */
 section{padding:100px 0}
@@ -287,9 +276,6 @@ footer{border-top:1px solid rgba(100,255,218,.1);padding:34px 0;margin-top:40px}
 
 /* ===== Micro-interacciones premium ===== */
 .btn,.tab{position:relative;overflow:hidden}
-.ripple{position:absolute;border-radius:50%;background:rgba(255,255,255,.35);transform:scale(0);animation:rip .65s ease-out forwards;pointer-events:none}
-.tab .ripple,.btn-ghost .ripple{background:rgba(100,255,218,.3)}
-@keyframes rip{to{transform:scale(2.6);opacity:0}}
 .grad{background-size:200% auto;animation:gradShift 5s ease-in-out infinite}
 @keyframes gradShift{50%{background-position:100% center}}
 .reveal-item{opacity:0;transform:translateY(26px) scale(.97);transition:opacity .6s var(--ease),transform .6s var(--ease)}
@@ -307,9 +293,7 @@ footer{border-top:1px solid rgba(100,255,218,.1);padding:34px 0;margin-top:40px}
 @keyframes ltrIn{from{opacity:0;transform:translateY(60px) rotate(12deg) scale(.6)}}
 .hero-name.wave .ltr{animation:ltrWave .55s ease;animation-delay:calc(var(--i)*55ms)}
 @keyframes ltrWave{35%{transform:translateY(-16px) rotate(-6deg) scale(1.12)}}
-.click-ring{position:fixed;border:2px solid rgba(100,255,218,.6);border-radius:50%;pointer-events:none;z-index:98;transform:translate(-50%,-50%);animation:ringGrow .7s ease-out forwards}
-@keyframes ringGrow{from{width:8px;height:8px;opacity:.9}to{width:110px;height:110px;opacity:0}}
-.bot-wrap{position:relative;display:inline-block;cursor:pointer}
+.bot-wrap{position:relative;display:inline-block}
 
 /* ===== Escena nocturna interactiva (Sobre mí) ===== */
 .me-scene{margin-top:64px;perspective:1100px;text-align:center}
@@ -318,14 +302,6 @@ footer{border-top:1px solid rgba(100,255,218,.1);padding:34px 0;margin-top:40px}
 .me-tilt:hover{box-shadow:0 34px 90px rgba(0,0,0,.6),0 0 90px rgba(100,255,218,.28)}
 .me-tilt img{width:100%;display:block;user-select:none;-webkit-user-drag:none;pointer-events:none}
 .me-light{position:absolute;inset:0;pointer-events:none;mix-blend-mode:screen;background:radial-gradient(320px circle at var(--gx,72%) var(--gy,40%),rgba(125,211,252,.22),transparent 62%)}
-.me-light.flick{animation:meFlick .5s steps(2) 2}
-@keyframes meFlick{50%{opacity:.15}}
-.me-hot{position:absolute;background:transparent;border:0;padding:0;cursor:pointer;border-radius:16px}
-.me-hot:focus-visible{outline:2px dashed rgba(100,255,218,.7);outline-offset:-6px}
-.me-cat{right:1.5%;top:26%;width:21%;height:36%}
-.me-desk{left:16%;top:11%;width:56%;height:40%}
-.me-bubble{position:absolute;top:4%;left:3%;max-width:250px;background:rgba(17,34,64,.92);border:1px solid rgba(100,255,218,.45);color:var(--txt);font-size:.82rem;padding:11px 15px;border-radius:14px 14px 14px 3px;opacity:0;transform:translateY(8px) scale(.9);transition:.3s cubic-bezier(.34,1.5,.64,1);pointer-events:none;box-shadow:0 10px 30px rgba(0,0,0,.5);z-index:5;text-align:left}
-.me-bubble.show{opacity:1;transform:none}
 .me-caption{margin-top:16px;font-family:'JetBrains Mono',monospace;font-size:.8rem;color:var(--muted)}
 .me-caption b{color:#7ffce0;font-weight:600}
 .terminal{cursor:pointer}
@@ -355,7 +331,7 @@ footer{border-top:1px solid rgba(100,255,218,.1);padding:34px 0;margin-top:40px}
   *,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important}
   html{scroll-behavior:auto}
 }
-body.paused .blob,body.paused .marquee-track,body.paused .bot,body.paused .bot-dots,body.paused .bot-scan::before,body.paused .me-tilt,body.paused .me-light{animation-play-state:paused}
+body.paused .blob,body.paused .marquee-track,body.paused .bot,body.paused .bot-dots,body.paused .me-tilt,body.paused .me-light{animation-play-state:paused}
 </style>
 </head>
 <body>
@@ -419,10 +395,7 @@ body.paused .blob,body.paused .marquee-track,body.paused .bot,body.paused .bot-d
         <canvas class="bot bot-canvas" id="botCanvas" width="420" height="420" role="img" aria-label="Skin de Roblox de NameCode51 en estilo punto-matriz"></canvas>
         <div class="bot bot-dots" id="botDots" aria-hidden="true"></div>
         <img class="bot" id="bot" alt="Skin de Roblox de NameCode51" draggable="false" style="border-radius:26px" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='420' viewBox='0 0 64 64'%3E%3Ctext x='32' y='40' font-family='Arial' font-size='20' font-weight='bold' fill='%2364ffda' text-anchor='middle'%3E51%3C/text%3E%3C/svg%3E">
-        <div class="bot-scan" aria-hidden="true"></div>
       </div>
-      <div class="bot-bubble" id="botBubble">¡Bip bop! 🤖</div>
-      <div class="bot-hint">← tu skin: haz clic →</div>
     </div>
   </div>
 </section>
@@ -482,11 +455,8 @@ body.paused .blob,body.paused .marquee-track,body.paused .bot,body.paused .bot-d
       <div class="me-tilt" id="meTilt">
         <img src="assets/me-night.png" alt="Ilustración de NameCode51 programando de madrugada con su gato naranja" loading="lazy" draggable="false">
         <div class="me-light" id="meLight"></div>
-        <button class="me-hot me-desk" id="meDesk" aria-label="Tocar el teclado"></button>
-        <button class="me-hot me-cat" id="meCat" aria-label="Acariciar al gato"></button>
-        <div class="me-bubble" id="meBubble"></div>
       </div>
-      <p class="me-caption"><b>~/sobre-mi</b> — yo cerrando bugs a las 3 AM con mi gato de QA 🐈 · toca el gato o el teclado</p>
+      <p class="me-caption"><b>~/sobre-mi</b> — yo cerrando bugs a las 3 AM con mi gato de QA 🐈</p>
     </div>
   </div>
 </section>
@@ -709,33 +679,6 @@ const burger = document.getElementById('burger'), links = document.getElementByI
 burger.addEventListener('click', () => { burger.classList.toggle('open'); links.classList.toggle('open'); });
 links.querySelectorAll('a').forEach(a => a.addEventListener('click', () => { burger.classList.remove('open'); links.classList.remove('open'); }));
 
-/* ===== Ripple al hacer clic ===== */
-document.addEventListener('pointerdown', e => {
-  const el = e.target.closest('.btn, .tab');
-  if(!el) return;
-  const r = el.getBoundingClientRect();
-  const s = document.createElement('span');
-  s.className = 'ripple';
-  const size = Math.max(r.width, r.height) * 1.2;
-  s.style.width = s.style.height = size + 'px';
-  s.style.left = (e.clientX - r.left - size/2) + 'px';
-  s.style.top = (e.clientY - r.top - size/2) + 'px';
-  el.appendChild(s);
-  setTimeout(() => s.remove(), 680);
-});
-
-/* ===== Mini burst + anillo expansivo en cada clic ===== */
-document.addEventListener('click', e => {
-  if(e.target.closest('.media-card')) return;
-  burst(e.clientX, e.clientY, 9);
-  const ring = document.createElement('div');
-  ring.className = 'click-ring';
-  ring.style.left = e.clientX + 'px';
-  ring.style.top = e.clientY + 'px';
-  document.body.appendChild(ring);
-  setTimeout(() => ring.remove(), 750);
-});
-
 /* ===== Entrada en cascada para tarjetas ===== */
 function staggerIn(el, idx){
   el.classList.add('reveal-item');
@@ -747,17 +690,14 @@ function staggerIn(el, idx){
 document.getElementById('discordBtn').addEventListener('click', e => {
   try{
     navigator.clipboard.writeText('zok.1').then(() => {
-      burst(e.clientX, e.clientY, 26);
       showToast('✅ Discord copiado: zok.1 — ¡escríbeme!');
     }).catch(() => showToast('💬 Discord: zok.1'));
   }catch(err){ showToast('💬 Discord: zok.1'); }
 });
 
-/* ===== Toast de bienvenida ===== */
 document.addEventListener('visibilitychange', () => {
   document.body.classList.toggle('paused', document.hidden);
 });
-setTimeout(() => showToast('👋 Bienvenido: haz clic en tu skin, acaricia al gato… y escribe "vync"'), 1600);
 
 /* ===== Partículas + confeti (un solo rAF por frame: duplicar el scheduling crece 2^n y congela la página) ===== */
 const canvas = document.getElementById('particles'), ctx = canvas.getContext ? canvas.getContext('2d') : null;
@@ -773,14 +713,6 @@ for(let i = 0; i < P_COUNT; i++) parts.push({
 });
 let pmx = 0, pmy = 0;
 addEventListener('mousemove', e => { pmx = (e.clientX/innerWidth - .5); pmy = (e.clientY/innerHeight - .5); });
-function burst(x, y, n = 46){
-  if(!ctx) return;
-  for(let i = 0; i < n; i++){
-    const ang = Math.random()*Math.PI*2, sp = Math.random()*6 + 2;
-    parts.push({x, y, r: Math.random()*3.4 + 1.4, vy: Math.sin(ang)*sp, vx: Math.cos(ang)*sp,
-      c: COLORS[Math.random()*COLORS.length|0], a: 1, depth: 1, life: 1, burst: true});
-  }
-}
 (function draw(){
   requestAnimationFrame(draw);
   if(!ctx || document.hidden) return;
@@ -788,16 +720,10 @@ function burst(x, y, n = 46){
     ctx.clearRect(0, 0, W, H);
     for(let i = parts.length - 1; i >= 0; i--){
       const p = parts[i];
-      if(p.burst){
-        p.vy += .09; p.x += p.vx; p.y += p.vy; p.life -= .012;
-        if(p.life <= 0){ parts.splice(i, 1); continue; }
-        ctx.globalAlpha = Math.max(p.life, 0);
-      } else {
-        p.y += p.vy; p.x += p.vx + pmx * p.depth * .6;
-        if(p.y < -12){ p.y = H + 12; p.x = Math.random()*W; }
-        if(p.x < -12) p.x = W + 12; else if(p.x > W + 12) p.x = -12;
-        ctx.globalAlpha = p.a;
-      }
+      p.y += p.vy; p.x += p.vx + pmx * p.depth * .6;
+      if(p.y < -12){ p.y = H + 12; p.x = Math.random()*W; }
+      if(p.x < -12) p.x = W + 12; else if(p.x > W + 12) p.x = -12;
+      ctx.globalAlpha = p.a;
       ctx.fillStyle = p.c;
       ctx.beginPath(); ctx.arc(p.x - pmx * p.depth * 30, p.y - pmy * p.depth * 16, p.r, 0, 7); ctx.fill();
     }
@@ -805,48 +731,13 @@ function burst(x, y, n = 46){
   }catch(e){ /* un frame fallido no mata el bucle */ }
 })();
 
-/* ===== Mascota robot ===== */
+/* ===== Skin de Roblox (punto-matriz estático, sin interacción) ===== */
 const botImg = document.getElementById('bot'), botCanvas = document.getElementById('botCanvas'), botDotsEl = document.getElementById('botDots');
 let bot = botImg;
-const bubble = document.getElementById('botBubble');
-const PHRASES = [
-  '¡Bip bop! ¿Vemos ese código? 👀','Vync Studio dice: ¡a construir! 🛠️',
-  'Café cargado al 100% ☕','¿Un obby? ¿Un tycoon? ¡Hagámoslo! 🎮',
-  'Ctrl+S es mi mejor amigo 💾','Blender y yo somos mejores amigos 🧊',
-  'Dato: si escribes "vync" en la web… 🤫','¡Cada juego aquí salió de mi pantalla! 🖥️',
-  'Luau > todo 🚀','Pssst… los videos se ven al pasar el mouse 😏'
-];
-let bubbleTimer, clicks = 0;
-function say(text, ms = 2600){
-  bubble.textContent = text;
-  bubble.classList.add('show');
-  clearTimeout(bubbleTimer);
-  bubbleTimer = setTimeout(() => bubble.classList.remove('show'), ms);
-}
-document.getElementById('botWrap').addEventListener('click', e => {
-  clicks++;
-  if(clicks === 5){
-    bot.classList.remove('wobble'); bot.classList.add('spin');
-    say('¡VYNC STUDIO! 🚀🚀🚀', 3200);
-    burst(e.clientX, e.clientY, 90);
-    showToast('🤖 ¡Logro desbloqueado: hiciste girar al robot!');
-    setTimeout(() => { bot.classList.remove('spin'); clicks = 0; }, 1200);
-    return;
-  }
-  bot.classList.remove('wobble'); void bot.offsetWidth; bot.classList.add('wobble');
-  say(PHRASES[Math.random()*PHRASES.length|0]);
-});
 
-/* ===== Escena nocturna interactiva ===== */
+/* ===== Escena nocturna (Sobre mí) ===== */
 const meScene = document.getElementById('meScene'), meTilt = document.getElementById('meTilt'),
-      meLight = document.getElementById('meLight'), meBubbleEl = document.getElementById('meBubble');
-let meBubbleTimer;
-function sayMe(text, ms = 2400){
-  meBubbleEl.textContent = text;
-  meBubbleEl.classList.add('show');
-  clearTimeout(meBubbleTimer);
-  meBubbleTimer = setTimeout(() => meBubbleEl.classList.remove('show'), ms);
-}
+      meLight = document.getElementById('meLight');
 if(FINE_POINTER){
   let meRaf = 0, meEv = null;
   meScene.addEventListener('pointermove', e => {
@@ -864,21 +755,6 @@ if(FINE_POINTER){
   }, {passive:true});
   meScene.addEventListener('pointerleave', () => { meTilt.style.transform = ''; });
 }
-const CAT_SAYS = ['¡Miau! 🐈','prffff… 😌','El QA aprueba este build ✅','Miau = hay un bug bajo el mapa 🐛','¿Y mi snack de las 3 AM? 🍗'];
-let catPets = 0;
-document.getElementById('meCat').addEventListener('click', e => {
-  e.stopPropagation();
-  catPets++;
-  burst(e.clientX, e.clientY, catPets % 5 === 0 ? 60 : 14);
-  sayMe(CAT_SAYS[Math.random()*CAT_SAYS.length|0]);
-  if(catPets % 5 === 0){ showToast('🐾 Logro: cariño felino nivel ' + catPets + ' — QA aprobado'); }
-});
-const DESK_SAYS = ['escribiendo luau… ⌨️','git commit -m "fix: todo" 🚀','compilando el obby… 🧱','debuggeando a las 3 AM ☕'];
-document.getElementById('meDesk').addEventListener('click', e => {
-  e.stopPropagation();
-  meLight.classList.remove('flick'); void meLight.offsetWidth; meLight.classList.add('flick');
-  sayMe(DESK_SAYS[Math.random()*DESK_SAYS.length|0]);
-});
 
 /* ===== Skin de Roblox en vivo: halftone punto-matriz ===== */
 function renderPixels(url){
@@ -913,22 +789,9 @@ function useDots(url){
   botDotsEl.classList.add('show');
 }
 
-/* ===== Campo de orbes interactivo (retrato pointillism) ===== */
+/* ===== Skin en punto-matriz estático: denso, sin física ni interacción ===== */
 const bctx = botCanvas.getContext ? botCanvas.getContext('2d') : null;
 const BDPR = Math.min(devicePixelRatio || 1, 2);
-let BSPRITES = [];
-function makeSprite(cr, cg, cb){
-  const s = document.createElement('canvas'); s.width = s.height = 64;
-  const sc = s.getContext('2d');
-  const g = sc.createRadialGradient(32, 32, 0, 32, 32, 32);
-  const col = `rgb(${cr},${cg},${cb})`;
-  g.addColorStop(0, col);
-  g.addColorStop(.45, col);
-  g.addColorStop(1, 'rgba(0,0,0,0)');
-  sc.fillStyle = g; sc.beginPath(); sc.arc(32, 32, 32, 0, 7); sc.fill();
-  return s;
-}
-let BP = null, bCx = -9999, bCy = -9999, bActive = false, bRaf = 0, bRect = null;
 function sizeBotCanvas(){
   if(!bctx) return;
   botCanvas.width = 420 * BDPR;
@@ -936,89 +799,31 @@ function sizeBotCanvas(){
   bctx.imageSmoothingEnabled = true;
   bctx.imageSmoothingQuality = 'high';
 }
-function buildParticles(data){
-  const S = 420, step = 5;
-  const pts = [];
-  for(let y = step; y < S; y += step){
-    for(let x = step; x < S; x += step){
-      const i = (((y|0)*S) + (x|0)) * 4, a = data[i+3];
-      if(a < 70) continue;
-      const r = data[i], g = data[i+1], b = data[i+2];
-      const lum = (r*.3 + g*.59 + b*.11) / 255;
-      if(Math.random() > .6 + .4*(1 - lum)) continue;
-      pts.push([
-        x + (Math.random()-.5)*step*.7,
-        y + (Math.random()-.5)*step*.7,
-        step * (.3 + Math.random()*.18) * (.55 + .45*(1 - lum)),
-        r, g, b, lum
-      ]);
-    }
-  }
-  while(pts.length > 3600) pts.splice((Math.random()*pts.length)|0, 1);
-  const sums = Array.from({length: 6}, () => [0, 0, 0, 0]);
-  for(const p of pts){
-    const band = Math.min(5, (p[6]*6)|0);
-    sums[band][0] += p[3]; sums[band][1] += p[4]; sums[band][2] += p[5]; sums[band][3]++;
-  }
-  BSPRITES = sums.map(s => {
-    const t = s[3] ? 1/s[3] : 0;
-    return makeSprite(
-      Math.round(s[0]*t*.5 + 100*.5),
-      Math.round(s[1]*t*.5 + 255*.5),
-      Math.round(s[2]*t*.5 + 218*.5)
-    );
-  });
-  BSPRITES.push(makeSprite(240, 255, 250));
-  const n = pts.length;
-  BP = {
-    n,
-    hx: Float32Array.from(pts.map(p => p[0])),
-    hy: Float32Array.from(pts.map(p => p[1])),
-    x: Float32Array.from(pts.map(p => p[0])),
-    y: Float32Array.from(pts.map(p => p[1])),
-    vx: new Float32Array(n), vy: new Float32Array(n),
-    r: Float32Array.from(pts.map(p => p[2])),
-    si: Uint8Array.from(pts.map(p => Math.min(5, (p[6]*6)|0)))
-  };
+function drawHalftone(data){
+  if(!bctx) return;
+  const S = 420, step = 4;
   sizeBotCanvas();
-}
-function botFrame(){
-  bRaf = 0;
-  if(!BP || !bRect || !bctx) return;
-  const S = 420, R = 130, R2 = R*R;
-  let moving = false;
   bctx.setTransform(BDPR, 0, 0, BDPR, 0, 0);
   bctx.clearRect(0, 0, S, S);
-  const mx = (bCx - bRect.left) * (S / bRect.width), my = (bCy - bRect.top) * (S / bRect.height);
-  for(let i = 0; i < BP.n; i++){
-    const dx = BP.x[i] - mx, dy = BP.y[i] - my, d2 = dx*dx + dy*dy;
-    let g = 0;
-    if(d2 < R2 && d2 > .01){
-      const d = Math.sqrt(d2), f = 1 - d/R;
-      g = f;
-      const push = f * f * 16;
-      BP.vx[i] += (dx/d) * push;
-      BP.vy[i] += (dy/d) * push;
+  for(let y = 2; y < S; y += step){
+    for(let x = 2; x < S; x += step){
+      const i = (((y|0)*S) + (x|0)) * 4, a = data[i+3];
+      if(a < 30) continue;
+      const r = data[i], g = data[i+1], b = data[i+2];
+      const lum = (r*.3 + g*.59 + b*.11) / 255;
+      const rad = step * (.46 + .17*(1 - lum));
+      bctx.fillStyle = `rgb(${r},${g},${b})`;
+      bctx.beginPath();
+      bctx.arc(x, y, rad, 0, 6.2832);
+      bctx.fill();
     }
-    BP.vx[i] += (BP.hx[i] - BP.x[i]) * .09;
-    BP.vy[i] += (BP.hy[i] - BP.y[i]) * .09;
-    BP.vx[i] *= .8; BP.vy[i] *= .8;
-    BP.x[i] += BP.vx[i]; BP.y[i] += BP.vy[i];
-    if(Math.abs(BP.x[i] - BP.hx[i]) > .2 || Math.abs(BP.y[i] - BP.hy[i]) > .2 || g > 0) moving = true;
-    const sz = BP.r[i] * 3 * (1 + g*1.7);
-    const sp = g > .5 ? BSPRITES[6] : BSPRITES[BP.si[i]];
-    bctx.drawImage(sp, BP.x[i] - sz/2, BP.y[i] - sz/2, sz, sz);
   }
-  if(bActive || moving) bRaf = requestAnimationFrame(botFrame);
 }
-function botKick(){ if(!bRaf && BP) bRaf = requestAnimationFrame(botFrame); }
 (async () => {
   if(bctx){
     try{
-      buildParticles(await renderPixels(botImg.src));
+      drawHalftone(await renderPixels(botImg.src));
       useCanvas();
-      bRect = botCanvas.getBoundingClientRect();
-      botKick();
     }
     catch(e){ /* se queda la imagen normal de reserva */ }
     try{
@@ -1026,10 +831,8 @@ function botKick(){ if(!bRaf && BP) bRaf = requestAnimationFrame(botFrame); }
       const d = (t.data || [])[0];
       if(d && d.state === 'Completed' && d.imageUrl){
         try{
-          buildParticles(await renderPixels(d.imageUrl));
+          drawHalftone(await renderPixels(d.imageUrl));
           useCanvas();
-          bRect = botCanvas.getBoundingClientRect();
-          botKick();
         }
         catch(err){ useDots(d.imageUrl); }
       }
@@ -1111,8 +914,6 @@ document.querySelectorAll('.skill').forEach(skill => {
       val.textContent = Math.round(target * (1 - Math.pow(1 - p, 3))) + '%';
       if(p < 1) requestAnimationFrame(tick);
     })(t0);
-    const r = skill.getBoundingClientRect();
-    burst(r.left + r.width/2, r.top + 24, 10);
   });
 });
 
@@ -1122,20 +923,6 @@ document.querySelectorAll('.terminal').forEach(term => {
     term.classList.remove('typed'); void term.offsetWidth; term.classList.add('typed');
   });
 });
-
-/* ===== Chips que explotan al hacer clic ===== */
-document.querySelectorAll('.chip').forEach(chip => {
-  chip.addEventListener('click', () => {
-    const r = chip.getBoundingClientRect();
-    burst(r.left + r.width/2, r.top + r.height/2, 12);
-    chip.animate(
-      [{transform:'scale(1)'},{transform:'scale(1.25) rotate(-6deg)'},{transform:'scale(1)'}],
-      {duration:320, easing:'cubic-bezier(.34,1.6,.64,1)'}
-    );
-  });
-});
-
-
 
 /* ===== Efecto de escritura ===== */
 const roles = ['Scripter Luau','Diseñador de GUI','Builder & Modelador 3D','Python Dev','AI-assisted Developer'];
@@ -1162,20 +949,6 @@ const termIO = new IntersectionObserver(entries => {
   entries.forEach(e => { if(e.isIntersecting){ e.target.classList.add('typed'); termIO.unobserve(e.target); } });
 }, {threshold: .35});
 document.querySelectorAll('.terminal').forEach(t => termIO.observe(t));
-
-/* ===== Easter egg: escribe "vync" ===== */
-let buf = '';
-addEventListener('keydown', e => {
-  if(e.key.length !== 1) return;
-  buf = (buf + e.key.toLowerCase()).slice(-4);
-  if(buf === 'vync'){
-    bot.classList.remove('spin'); void bot.offsetWidth; bot.classList.add('spin');
-    say('¡VYNC STUDIO! 🚀 Tú también tienes secretos 👀', 3400);
-    burst(innerWidth/2, innerHeight/2.4, 110);
-    showToast('🤫 Código secreto "vync" activado');
-    setTimeout(() => bot.classList.remove('spin'), 1200);
-  }
-});
 
 /* ===== Lightbox ===== */
 const lb = document.getElementById('lightbox'), lbContent = document.getElementById('lbContent');
@@ -1266,8 +1039,6 @@ async function loadGames(){
       staggerIn(a, idx);
       gamesGrid.appendChild(a);
     });
-    const gr = gamesGrid.getBoundingClientRect();
-    burst(gr.left + gr.width/2, Math.max(gr.top + 60, 120), 28);
   }catch(err){
     gamesGrid.innerHTML = `<div class="empty">No se pudieron cargar los juegos ahora mismo. Puedes verlos siempre en
       <b><a href="${VYNC_URL}" target="_blank" rel="noopener" style="color:#7ffce0">Vync Studio</a></b>.<br>
