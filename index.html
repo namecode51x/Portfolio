@@ -662,7 +662,7 @@ pt:{
   visit_community:'visite a comunidade',
   games_error:'Não foi possível carregar os jogos agora. Você sempre pode vê-los na',
   gh_empty:'Ainda não há repositórios públicos para mostrar.', gh_nodesc:'Sem descrição.',
-  gh_error:'Não foi possível carregar os repositórios agora. Visite',
+  gh_error:'Não foi possível carregar os repositórios agora. Visita',
   game_play:'Vync Studio · jogar ↗', no_thumb:'sem miniatura',
   menu_aria:'Menu', close_aria:'Fechar',
   roles:['Scripter Luau','Designer de GUI','Builder & Modelador 3D','Python Dev','Dev com IA']
@@ -851,7 +851,7 @@ function drawHalftone(data){
       const lum = (r*.3 + g*.59 + b*.11) / 255;
       const rad = step * (.46 + .17*(1 - lum));
       const dx = x - 210, dy = y - 210;
-      dots.push({x, y, r: rad, col: `rgb(${r},${g},${b})`, d: Math.sqrt(dx*dx + dy*dy), ph: (x + y) * .013});
+      dots.push({x, y, r: rad, col: `rgb(${r},${g},${b})`, d: Math.sqrt(dx*dx + dy*dy), ph: (x + y) * .013, ox: 0, oy: 0});
       bctx.fillStyle = `rgb(${r},${g},${b})`;
       bctx.beginPath();
       bctx.arc(x, y, rad, 0, 6.2832);
@@ -880,63 +880,86 @@ function drawHalftone(data){
   }
 })();
 
-/* ===== Animación de la skin al pasar el cursor: onda luminosa + respiración sutil =====
-   Estática cuando no hay hover; al entrar, una onda recorre la figura engordando los
-   puntos a su paso y luego respira suavemente; al salir, vuelve al estado exacto. */
+/* ===== Animación de la skin al pasar el cursor: separación de puntos =====
+   Al entrar, los puntos se separan suavemente: la figura "florece" hacia afuera
+   con un vaivén orgánico y el cursor ahueca la nube a su paso (repulsión fluida).
+   Al salir, todo vuelve a encajar en el halftone exacto. Sin hover: estático perfecto. */
 const botWrap = document.getElementById('botWrap');
-let hState = 'idle', hT0 = 0, hRaf = 0;
-const HOVER_IN = 950, HOVER_OUT = 700, WAVE_MAX = 310, WAVE_W = 110;
-function paintSkin(now){
+let hState = 'idle', hT0 = 0, hRaf = 0, lastT = 0;
+let mx = 210, my = 210;
+const SEP_IN = 600, SEP_OUT = 820;   /* rampa de entrada y salida de la separación */
+const SEP_EXP = 17;                  /* apertura global desde el centro */
+const REP_R = 135, REP_PUSH = 46;    /* radio y empuje del cursor */
+function easeOut(p){ return 1 - Math.pow(1 - p, 3); }
+function paintSkin(now, dt){
   if(!bctx) return;
   const S = 420;
   bctx.setTransform(BDPR, 0, 0, BDPR, 0, 0);
   bctx.clearRect(0, 0, S, S);
-  let waveR = -1, breath = 0, fade = 1;
   const t = now - hT0;
-  if(hState === 'enter' || hState === 'hover'){
-    const p = Math.min(t / HOVER_IN, 1);
-    waveR = p * WAVE_MAX;
-    breath = p;
-  }else if(hState === 'leave'){
-    fade = 1 - Math.min(t / HOVER_OUT, 1);
-    breath = fade;
-    waveR = WAVE_MAX;
-  }
+  let sep = 0;
+  if(hState === 'hover') sep = easeOut(Math.min(t / SEP_IN, 1));
+  else if(hState === 'leave') sep = 1 - Math.min(t / SEP_OUT, 1);
+  const k = 1 - Math.exp(-(dt || 16) / 110); /* suavizado independiente del framerate */
   for(let i = 0; i < dots.length; i++){
     const o = dots[i];
-    let s = 1;
-    if(waveR >= 0){
-      const band = 1 - Math.abs(o.d - waveR) / WAVE_W;
-      if(band > 0) s += band * band * .55;
+    /* objetivo 1: apertura orgánica desde el centro (cada punto con su propio vaivén) */
+    const wob = .72 + .28 * Math.sin(o.ph * 2.7 + now * .0012 + o.d * .011);
+    const inv = sep * SEP_EXP * wob / (o.d || 1);
+    let tx = (o.x - 210) * inv, ty = (o.y - 210) * inv;
+    /* objetivo 2: repulsión del cursor sobre la posición actual del punto */
+    const dx = o.x + o.ox - mx, dy = o.y + o.oy - my;
+    const dist = Math.sqrt(dx*dx + dy*dy);
+    if(dist < REP_R && dist > .01){
+      let rep = 1 - dist / REP_R;
+      rep *= rep * sep * REP_PUSH;
+      tx += dx / dist * rep; ty += dy / dist * rep;
     }
-    if(breath > 0) s += breath * .07 * Math.sin(now * .0021 + o.ph);
-    s = 1 + (s - 1) * fade;
+    o.ox += (tx - o.ox) * k;
+    o.oy += (ty - o.oy) * k;
+    /* tamaño: respiración sutil + los puntos muy desplazados brillan un poco más */
+    const disp = Math.sqrt(o.ox*o.ox + o.oy*o.oy);
+    const s = 1 + sep * .05 * Math.sin(now * .0021 + o.ph) + Math.min(disp / REP_PUSH, 1) * .16;
     bctx.fillStyle = o.col;
     bctx.beginPath();
-    bctx.arc(o.x, o.y, o.r * s, 0, 6.2832);
+    bctx.arc(o.x + o.ox, o.y + o.oy, o.r * s, 0, 6.2832);
     bctx.fill();
   }
 }
 function skinLoop(now){
-  if(hState === 'leave' && now - hT0 >= HOVER_OUT){
+  const dt = Math.min(now - lastT, 50); lastT = now;
+  if(hState === 'leave' && now - hT0 >= SEP_OUT + 260){
+    for(let i = 0; i < dots.length; i++){ dots[i].ox = 0; dots[i].oy = 0; }
     hState = 'idle'; hRaf = 0;
-    paintSkin(now); /* frame final = estático exacto */
+    paintSkin(now, dt); /* frame final = estático exacto */
     return;
   }
-  paintSkin(now);
+  paintSkin(now, dt);
   hRaf = requestAnimationFrame(skinLoop);
 }
-function startSkinAnim(state){
+function startSkinAnim(state, e){
   if(!dots.length || !bctx) return;
   if(!FINE_POINTER || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  hState = state;
-  hT0 = performance.now();
+  if(e){
+    const r = botCanvas.getBoundingClientRect();
+    mx = (e.clientX - r.left) * (420 / r.width);
+    my = (e.clientY - r.top) * (420 / r.height);
+  }
+  hState = state; hT0 = performance.now(); lastT = hT0;
   if(!hRaf) hRaf = requestAnimationFrame(skinLoop);
 }
 if(botWrap && botCanvas){
-  botWrap.addEventListener('mouseenter', () => startSkinAnim('enter'));
-  botWrap.addEventListener('mouseleave', () => { if(hState === 'enter' || hState === 'hover') startSkinAnim('leave'); });
+  botWrap.addEventListener('mouseenter', e => { if(hState !== 'hover') startSkinAnim('hover', e); });
+  botWrap.addEventListener('mousemove', e => {
+    const r = botCanvas.getBoundingClientRect();
+    mx = (e.clientX - r.left) * (420 / r.width);
+    my = (e.clientY - r.top) * (420 / r.height);
+  });
+  botWrap.addEventListener('mouseleave', () => { if(hState === 'hover') startSkinAnim('leave'); });
 }
+/* hooks de diagnóstico (baratos: solo lectura) */
+window.__skinSep = () => { try{ let a = 0; for(let i = 0; i < dots.length; i++) a += Math.abs(dots[i].ox) + Math.abs(dots[i].oy); return a; }catch(e){ return -1; } };
+window.__skinNear = (x, y, r) => { try{ let a = 0; for(let i = 0; i < dots.length; i++){ const dx = dots[i].x - x, dy = dots[i].y - y; if(dx*dx + dy*dy < r*r) a += Math.sqrt(dots[i].ox*dots[i].ox + dots[i].oy*dots[i].oy); } return a; }catch(e){ return -1; } };
 
 /* ===== Nombre interactivo: letras que caen y saltan ===== */
 const nameEl = document.getElementById('scramble');
