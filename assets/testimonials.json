@@ -1,0 +1,24 @@
+{
+  "_leeme": "Agrega aquí tus testimonios reales. Reglas: cada item con 'placeholder': false, un 'quote' real y un 'name' real hará que la sección 'Voces' aparezca sola en la web (máximo 3). Borra los ejemplos cuando agregues los tuyos.",
+  "_readme_en": "Add your real testimonials here. Each item with placeholder:false + real quote + real name makes the 'Voices' section appear on the site (max 3 shown). Delete the examples once you add yours.",
+  "items": [
+    {
+      "quote": "Ejemplo — reemplázame: entregó el sistema en 3 días y con detalles que ni pedí. Comunicación de 10.",
+      "name": "Cliente Ejemplo",
+      "role": "comisión de GUI",
+      "placeholder": true
+    },
+    {
+      "quote": "Example — replace me: shipped the map ahead of schedule, optimization notes included. Would hire again.",
+      "name": "Sample Client",
+      "role": "map commission",
+      "placeholder": true
+    },
+    {
+      "quote": "Exemplo — substitua-me: sistema de inventário entregue rápido e sem bugs. Recomendo.",
+      "name": "Cliente Exemplo",
+      "role": "sistema de inventário",
+      "placeholder": true
+    }
+  ]
+}

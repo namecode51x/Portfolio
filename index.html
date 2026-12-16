@@ -5,308 +5,27 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>NameCode51 — Roblox Game Developer | Vync Studio</title>
 <meta name="description" content="NameCode51's portfolio: Roblox game developer and founder of Vync Studio. Luau, Python, Blender, GUI, building and systems.">
+<meta name="theme-color" content="#0a192f">
+<link rel="canonical" href="https://namecode51x.github.io/Portfolio/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://namecode51x.github.io/Portfolio/">
+<meta property="og:site_name" content="NameCode51">
+<meta property="og:title" content="NameCode51 — Roblox Game Developer | Vync Studio">
+<meta property="og:description" content="Luau systems, maps modeled in Blender and GUIs that feel alive. Founder of Vync Studio — open for commissions.">
+<meta property="og:image" content="https://thumbnails.roproxy.com/v1/users/avatar?userIds=9808241609&amp;size=420x420&amp;format=Png&amp;isCircular=false">
+<meta property="og:image:width" content="420">
+<meta property="og:image:height" content="420">
+<meta property="og:image:alt" content="NameCode51's Roblox avatar">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="NameCode51 — Roblox Game Developer | Vync Studio">
+<meta name="twitter:description" content="Luau systems, maps modeled in Blender and GUIs that feel alive. Founder of Vync Studio — open for commissions.">
+<meta name="twitter:image" content="https://thumbnails.roproxy.com/v1/users/avatar?userIds=9808241609&amp;size=420x420&amp;format=Png&amp;isCircular=false">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%2338bdf8'/%3E%3Cstop offset='1' stop-color='%232563eb'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='14' fill='%23060b18'/%3E%3Ctext x='32' y='42' font-family='Arial Black' font-size='22' font-weight='900' fill='url(%23g)' text-anchor='middle'%3E51%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-<style>
-:root{
-  --bg:#0a192f;
-  --bg-soft:#112240;
-  --card:rgba(100,255,218,.04);
-  --card-border:rgba(100,255,218,.16);
-  --txt:#ccd6f6;
-  --muted:#8892b0;
-  --sky:#64ffda;
-  --blue:#64ffda;
-  --azure:#0ea5e9;
-  --indigo:#a78bfa;
-  --grad:linear-gradient(92deg,#64ffda 0%,#64ffda 100%);
-  --radius:18px;
-  --maxw:1120px;
-  --ease:cubic-bezier(.16,1,.3,1);
-}
-*{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{
-  background:var(--bg);
-  color:var(--txt);
-  font-family:'Inter',sans-serif;
-  overflow-x:hidden;
-  caret-color:var(--sky);
-  line-height:1.6;
-}
-::selection{background:rgba(100,255,218,.35)}
-:focus-visible{outline:2px solid var(--sky);outline-offset:3px;border-radius:6px}
-h1,h2,h3{text-wrap:balance}
-p{text-wrap:pretty}
-::-webkit-scrollbar{width:10px}
-::-webkit-scrollbar-track{background:var(--bg)}
-::-webkit-scrollbar-thumb{background:linear-gradient(#64ffda,#0ea5e9);border-radius:6px}
-
-
-/* ===== Fondos ===== */
-.aurora{position:fixed;inset:0;z-index:-3;overflow:hidden;pointer-events:none}
-.blob{position:absolute;border-radius:50%;filter:blur(90px);opacity:.35;will-change:transform}
-.blob.b1{width:560px;height:560px;background:#0e7490;top:-180px;left:-140px;animation:drift1 26s ease-in-out infinite alternate}
-.blob.b2{width:480px;height:480px;background:#0e7490;top:22%;right:-180px;animation:drift2 32s ease-in-out infinite alternate}
-.blob.b3{width:440px;height:440px;background:#134e4a;bottom:-180px;left:28%;opacity:.35;animation:drift3 38s ease-in-out infinite alternate}
-@keyframes drift1{to{transform:translate(130px,100px) scale(1.15)}}
-@keyframes drift2{to{transform:translate(-120px,150px) scale(1.1)}}
-@keyframes drift3{to{transform:translate(100px,-130px) scale(1.2)}}
-.grid-lines{position:fixed;inset:0;z-index:-2;pointer-events:none;
-  background-image:linear-gradient(rgba(100,255,218,.05) 1px,transparent 1px),
-                   linear-gradient(90deg,rgba(100,255,218,.05) 1px,transparent 1px);
-  background-size:56px 56px;
-  mask-image:radial-gradient(ellipse 90% 70% at 50% 0%,#000 30%,transparent 75%);
-  -webkit-mask-image:radial-gradient(ellipse 90% 70% at 50% 0%,#000 30%,transparent 75%);
-}
-#particles{position:fixed;inset:0;z-index:-1;pointer-events:none}
-.noise{position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.04;
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-}
-.wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px}
-
-/* ===== Rieles laterales fijos ===== */
-.rail{position:fixed;bottom:0;left:34px;z-index:90;display:none;flex-direction:column;align-items:center;gap:20px}
-.rail-right{left:auto;right:34px}
-.rail::after{content:'';width:1px;height:110px;background:var(--muted);opacity:.4;margin-top:6px}
-.rail a{color:var(--muted);transition:.25s;display:grid;place-items:center}
-.rail a:hover{color:var(--sky);transform:translateY(-3px)}
-.rail-right span{writing-mode:vertical-rl;font-family:'JetBrains Mono',monospace;font-size:.74rem;letter-spacing:.2em;color:var(--muted);transition:.25s}
-.rail-right:hover span{color:var(--sky)}
-@media(min-width:1100px){.rail{display:flex}}
-
-/* ===== Nav ===== */
-.nav{position:fixed;top:0;left:0;right:0;z-index:100;transition:.35s;border-bottom:1px solid transparent}
-.nav.scrolled{background:rgba(10,25,47,.75);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid rgba(100,255,218,.12)}
-.nav-inner{max-width:var(--maxw);margin:0 auto;padding:14px 24px;display:flex;align-items:center;justify-content:space-between}
-.logo{font-family:'Sora',sans-serif;font-weight:800;font-size:1.12rem;text-decoration:none;color:var(--txt);display:flex;align-items:center;gap:11px}
-.logo img{width:38px;height:38px;object-fit:contain;filter:drop-shadow(0 0 10px rgba(100,255,218,.6));transition:.4s}
-.logo:hover img{transform:rotate(-12deg) scale(1.12)}
-.logo span{background:var(--grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
-.nav-links{display:flex;gap:24px;align-items:center;list-style:none}
-.nav-links a{color:var(--muted);text-decoration:none;font-family:'JetBrains Mono',monospace;font-size:.8rem;transition:.25s;position:relative}
-.nav-links a:not(.btn)::after{content:'';position:absolute;left:0;bottom:-5px;width:0;height:2px;background:var(--grad);border-radius:2px;transition:.25s}
-.nav-links a:not(.btn):hover{color:var(--txt)}
-.nav-links a:not(.btn):hover::after{width:100%}
-.burger{display:none;background:none;border:0;cursor:pointer;flex-direction:column;gap:5px;padding:6px}
-.burger span{width:24px;height:2px;background:var(--txt);border-radius:2px;transition:.3s}
-
-/* ===== Hero ===== */
-.hero{min-height:92vh;display:flex;align-items:center;padding:110px 0 40px;position:relative}
-.hero-inner{display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center;width:100%}
-.hero-copy{text-align:left}
-.badge{display:inline-flex;align-items:center;gap:8px;padding:7px 16px;border-radius:99px;border:1px solid var(--card-border);background:var(--card);font-size:.8rem;color:var(--muted);font-weight:500;margin-bottom:20px;text-decoration:none;transition:.25s}
-.badge:hover{border-color:rgba(100,255,218,.5);color:var(--txt)}
-.badge .dot{width:8px;height:8px;border-radius:50%;background:#34d399;box-shadow:0 0 0 0 rgba(52,211,153,.6);animation:pulse 2s infinite;flex-shrink:0}
-@keyframes pulse{70%{box-shadow:0 0 0 9px rgba(52,211,153,0)}100%{box-shadow:0 0 0 0 rgba(52,211,153,0)}}
-.hero h1{font-family:'Sora',sans-serif;font-size:clamp(2.4rem,5.6vw,4.2rem);font-weight:800;letter-spacing:-.03em;line-height:1.08}
-.hero h1 .grad{background:var(--grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 0 28px rgba(45,212,191,.45));display:inline-block}
-.type-line{margin-top:16px;font-family:'JetBrains Mono',monospace;font-size:clamp(.85rem,2vw,1.1rem);color:var(--muted)}
-.type-line .cursor{display:inline-block;width:9px;height:1.15em;background:var(--sky);vertical-align:text-bottom;margin-left:3px;animation:blink 1s steps(1) infinite}
-@keyframes blink{50%{opacity:0}}
-.lead{max-width:560px;margin:18px 0 0;color:var(--muted);font-size:1.02rem}
-.lead strong{color:var(--sky);font-weight:600}
-.hero-cta{display:flex;gap:14px;margin-top:26px;flex-wrap:wrap}
-.btn{display:inline-flex;align-items:center;gap:9px;padding:13px 28px;border-radius:14px;font-weight:600;font-size:.95rem;text-decoration:none;transition:box-shadow .25s,border-color .25s,background .25s;font-family:'Inter',sans-serif;will-change:transform}
-.btn-primary{background:var(--grad);color:#0a192f;box-shadow:0 8px 30px rgba(45,212,191,.45);border:0;cursor:pointer}
-.btn-primary:hover{box-shadow:0 14px 44px rgba(100,255,218,.55)}
-.btn-ghost{border:1px solid var(--card-border);color:var(--txt);background:var(--card)}
-.btn:hover{transform:translateY(-1px)}
-.btn:active{transform:scale(.97)}
-.btn-ghost:hover{border-color:rgba(100,255,218,.55);background:rgba(100,255,218,.1)}
-.hero-copy > *{animation:heroIn .7s var(--ease) backwards}
-.hero-copy > *:nth-child(2){animation-delay:.1s}
-.hero-copy > *:nth-child(3){animation-delay:.2s}
-.hero-copy > *:nth-child(4){animation-delay:.3s}
-.hero-copy > *:nth-child(5){animation-delay:.4s}
-.hero-copy > *:nth-child(6){animation-delay:.5s}
-@keyframes heroIn{from{opacity:0;transform:translateY(22px)}}
-.bot-zone{animation:heroIn .8s var(--ease) .15s backwards}
-
-/* Mascota robot */
-.bot-zone{position:relative;display:grid;place-items:center;min-height:420px}
-.bot{width:min(360px,72vw);position:relative;border-radius:26px;animation:botFloat 5s ease-in-out infinite;user-select:none;-webkit-user-drag:none}
-@keyframes botFloat{0%,100%{transform:translateY(0) rotate(-1.5deg)}50%{transform:translateY(-22px) rotate(1.5deg)}}
-
-/* Skin en punto-matriz (halftone) */
-.bot-canvas{display:none;background:transparent;border:0;box-shadow:none;clip-path:inset(100% 0 0 0);transition:clip-path 1.2s cubic-bezier(.4,0,.2,1),filter .6s ease}
-.bot-canvas.show{display:block;clip-path:inset(0 0 0 0)}
-.bot-wrap:hover .bot-canvas.show{filter:drop-shadow(0 0 30px rgba(100,255,218,.22))}
-.bot-dots{display:none;aspect-ratio:1;background-color:transparent;border:0;box-shadow:none;background-image:radial-gradient(circle,var(--sky) 1.1px,transparent 1.6px);background-size:3px 3px;-webkit-mask-size:contain;mask-size:contain;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-position:center;mask-position:center;animation:dotsDrift 1.8s linear infinite}
-.bot-dots.show{display:block}
-@keyframes dotsDrift{to{background-position:0 -4px}}
-
-/* ===== Secciones ===== */
-section{padding:72px 0}
-.sec-tag{display:inline-block;font-family:'JetBrains Mono',monospace;font-size:.75rem;letter-spacing:.25em;text-transform:uppercase;color:var(--sky);margin-bottom:10px}
-.sec-title{font-family:'Sora',sans-serif;font-size:clamp(1.7rem,4vw,2.5rem);font-weight:700;letter-spacing:-.02em;margin-bottom:10px}
-.sec-head{text-align:center;margin-bottom:34px}
-.sec-head p{color:var(--muted);max-width:600px;margin:0 auto}
-.sub-h{display:flex;align-items:baseline;gap:12px;margin:48px 0 20px;font-family:'Sora',sans-serif;font-weight:700;font-size:1.12rem;letter-spacing:-.01em}
-.sub-h::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,rgba(100,255,218,.3),transparent);align-self:center}
-.sub-h small{font-family:'JetBrains Mono',monospace;font-weight:400;font-size:.68rem;color:var(--muted);letter-spacing:.06em}
-.sec-head + .sub-h{margin-top:0}
-
-/* ===== Selector de idioma (compacto, en el footer) ===== */
-.lang-row{display:flex;justify-content:center;align-items:center;gap:12px;margin-bottom:16px}
-.lang-label{font-family:'JetBrains Mono',monospace;font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
-.lang-switch{display:inline-flex;gap:4px;padding:4px;border-radius:99px;border:1px solid var(--card-border);background:var(--card)}
-.lang-btn{padding:5px 16px;border-radius:99px;border:0;background:transparent;color:var(--muted);font-family:'JetBrains Mono',monospace;font-size:.72rem;letter-spacing:.1em;cursor:pointer;transition:.25s}
-.lang-btn:hover{color:var(--txt)}
-.lang-btn.active{background:var(--grad);color:#0a192f;font-weight:600;box-shadow:0 4px 14px rgba(45,212,191,.35)}
-
-/* ===== Sobre mí ===== */
-.about-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:center}
-.about-text p{color:var(--muted);margin-bottom:18px}
-.about-text strong{color:var(--txt)}
-.terminal{border-radius:var(--radius);overflow:hidden;border:1px solid var(--card-border);background:#112240;box-shadow:0 30px 70px rgba(0,0,0,.5),0 0 60px rgba(29,78,216,.18);transition:.4s}
-.terminal:hover{transform:scale(1.01)}
-.term-bar{display:flex;align-items:center;gap:8px;padding:13px 18px;background:rgba(255,255,255,.04);border-bottom:1px solid var(--card-border)}
-.term-bar i{width:12px;height:12px;border-radius:50%}
-.term-bar i:nth-child(1){background:#f87171}.term-bar i:nth-child(2){background:#fbbf24}.term-bar i:nth-child(3){background:#34d399}
-.term-bar em{font-style:normal;font-family:'JetBrains Mono',monospace;font-size:.75rem;color:var(--muted);margin-left:8px}
-.terminal pre{padding:24px;font-family:'JetBrains Mono',monospace;font-size:.83rem;line-height:1.75;overflow-x:auto}
-.c-key{color:var(--indigo)}.c-str{color:#6ee7b7}.c-fn{color:var(--sky)}.c-com{color:#4d5f85}
-
-/* ===== Skills ===== */
-.skills-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-.skill{position:relative;border-radius:var(--radius);padding:14px 16px;display:grid;grid-template-columns:auto 1fr auto;gap:6px 14px;align-items:center;border:1px solid var(--card-border);background:#112240;transition:border-color .2s var(--ease),box-shadow .2s var(--ease),background .2s var(--ease);overflow:hidden}
-.skill:hover{border-color:rgba(100,255,218,.5);box-shadow:0 12px 36px rgba(0,0,0,.4),0 0 32px rgba(45,212,191,.14)}
-.skill-icon{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;border:1px solid var(--card-border);background:rgba(100,255,218,.07);transition:.35s}
-.skill:hover .skill-icon{transform:translateY(-4px) rotate(-6deg) scale(1.08);box-shadow:0 0 22px rgba(100,255,218,.4)}
-.skill-icon svg{width:24px;height:24px}
-.skill h3{font-family:'Sora',sans-serif;font-size:1.05rem;}
-.skill-body{min-width:0}
-.skill p{font-size:.84rem}
-.skill-meter{display:flex;flex-direction:column;align-items:flex-end;gap:3px;min-width:92px}
-.skill-meter .bar{width:92px;margin-top:0}
-.skill-meter .bar-val{margin-top:0}
-.skill p{font-size:.88rem;color:var(--muted)}
-.bar{height:6px;border-radius:99px;background:rgba(255,255,255,.07);margin-top:18px;overflow:hidden}
-.bar i{display:block;height:100%;width:0;border-radius:99px;background:var(--grad);transition:width 1.3s cubic-bezier(.22,1,.36,1)}
-.bar-val{font-family:'JetBrains Mono',monospace;font-size:.68rem;color:var(--muted);margin-top:7px;display:block;text-align:right}
-.shine{position:relative}
-.shine::after{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .3s;
-  background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),rgba(125,211,252,.13),transparent 45%)}
-.shine:hover::after{opacity:1}
-
-/* ===== Galería ===== */
-.tabs{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:38px}
-.tab{padding:10px 22px;border-radius:12px;border:1px solid var(--card-border);background:var(--card);color:var(--muted);font-family:'Inter',sans-serif;font-weight:600;font-size:.9rem;cursor:pointer;transition:.25s;will-change:transform}
-.tab:hover{color:var(--txt);border-color:rgba(100,255,218,.4)}
-.tab.active{background:var(--grad);color:#0a192f;border-color:transparent;box-shadow:0 8px 26px rgba(45,212,191,.4)}
-.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-.media-card{position:relative;border-radius:16px;overflow:hidden;border:1px solid var(--card-border);background:var(--bg-soft);cursor:zoom-in;transition:border-color .2s var(--ease),box-shadow .2s var(--ease);transition:border-color .2s var(--ease),box-shadow .2s var(--ease),transform .2s var(--ease);aspect-ratio:16/11;will-change:transform}
-.media-card:hover{border-color:rgba(100,255,218,.55);box-shadow:0 14px 40px rgba(0,0,0,.45);transform:translateY(-2px)}
-.media-card img,.media-card video{width:100%;height:100%;object-fit:cover;display:block}
-.media-card .m-type{position:absolute;top:12px;right:12px;font-family:'JetBrains Mono',monospace;font-size:.62rem;padding:4px 10px;border-radius:99px;background:rgba(10,25,47,.7);backdrop-filter:blur(6px);border:1px solid rgba(100,255,218,.3);color:#7ffce0;pointer-events:none}
-.media-card video{pointer-events:none}
-.media-card img,.media-card video{transition:transform .45s var(--ease)}
-.media-card:hover img,.media-card:hover video{transform:scale(1.03)}
-.empty,.loading{grid-column:1/-1;border:1.5px dashed rgba(100,255,218,.35);border-radius:16px;padding:22px 20px;text-align:center;color:var(--muted);font-size:.88rem}
-.empty b{color:var(--sky)}
-.empty code{font-family:'JetBrains Mono',monospace;background:rgba(100,255,218,.1);padding:2px 8px;border-radius:6px;color:#7ffce0;font-size:.8rem}
-.loading .spin{display:inline-block;width:18px;height:18px;border:2.5px solid rgba(100,255,218,.25);border-top-color:var(--sky);border-radius:50%;animation:rot 1s linear infinite;vertical-align:-4px;margin-right:9px}
-@keyframes rot{to{transform:rotate(360deg)}}
-
-/* Lightbox */
-.lightbox{position:fixed;inset:0;z-index:200;background:rgba(10,25,47,.92);backdrop-filter:blur(10px);display:grid;place-items:center;padding:28px;opacity:0;visibility:hidden;transition:opacity .35s,visibility .35s}
-.lightbox.open{opacity:1;visibility:visible}
-.lightbox img,.lightbox video{max-width:min(1000px,94vw);max-height:86vh;border-radius:16px;border:1px solid var(--card-border);box-shadow:0 30px 90px rgba(0,0,0,.7);transform:scale(.88);transition:transform .45s cubic-bezier(.34,1.4,.64,1)}
-.lightbox.open img,.lightbox.open video{transform:scale(1)}
-.lightbox .close{position:absolute;top:20px;right:26px;background:none;border:0;color:var(--txt);font-size:2rem;cursor:pointer;line-height:1}
-
-/* ===== Juegos ===== */
-.games-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
-.game-card{display:block;text-decoration:none;color:var(--txt);border-radius:var(--radius);overflow:hidden;border:1px solid var(--card-border);background:var(--card);transition:border-color .2s var(--ease),box-shadow .2s var(--ease),transform .2s var(--ease)}
-.game-card:hover{border-color:rgba(100,255,218,.55);box-shadow:0 16px 44px rgba(0,0,0,.45),0 0 36px rgba(45,212,191,.18);transform:translateY(-2px)}
-.game-thumb{aspect-ratio:16/9;background:linear-gradient(135deg,#11315a,#0d2547);display:grid;place-items:center;color:var(--muted);font-size:.8rem;overflow:hidden}
-.game-thumb img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .45s var(--ease)}
-.game-card:hover .game-thumb img{transform:scale(1.03)}
-.game-body{padding:18px 20px}
-.game-body h3{font-family:'Sora',sans-serif;font-size:1rem;margin-bottom:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.game-body span{font-family:'JetBrains Mono',monospace;font-size:.68rem;color:#7ffce0}
-/* ===== CTA Vync compacto ===== */
-.vync-cta{margin-top:34px;display:flex;align-items:center;justify-content:center;gap:16px;padding:16px 24px;border-radius:16px;border:1px solid rgba(100,255,218,.3);background:rgba(100,255,218,.05);flex-wrap:wrap}
-.vync-cta img{width:36px;height:36px;object-fit:contain;filter:drop-shadow(0 0 12px rgba(100,255,218,.45))}
-.vync-cta p{color:var(--muted);font-size:.9rem;margin:0}
-.vync-cta b{color:var(--txt)}
-.vync-cta a{color:#7ffce0;font-weight:600;text-decoration:none;white-space:nowrap;transition:.25s}
-.vync-cta a:hover{color:var(--sky);text-shadow:0 0 14px rgba(100,255,218,.7)}
-
-/* ===== GitHub ===== */
-.gh-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-.gh-card{display:flex;flex-direction:column;gap:10px;padding:24px;border-radius:var(--radius);border:1px solid var(--card-border);background:var(--card);text-decoration:none;color:var(--txt);transition:border-color .2s var(--ease),box-shadow .2s var(--ease),transform .2s var(--ease);overflow:hidden}
-.gh-card:hover{border-color:rgba(100,255,218,.5);box-shadow:0 14px 40px rgba(0,0,0,.42);transform:translateY(-2px)}
-.gh-card .gh-name{font-family:'Sora',sans-serif;font-size:1rem;color:#7ffce0;display:flex;align-items:center;gap:8px}
-.gh-card .gh-name svg{width:17px;height:17px;fill:currentColor;flex-shrink:0}
-.gh-card .gh-desc{font-size:.84rem;color:var(--muted);flex:1}
-.gh-card .gh-meta{display:flex;gap:16px;align-items:center;font-family:'JetBrains Mono',monospace;font-size:.7rem;color:var(--muted)}
-.gh-meta .lang-dot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:5px;vertical-align:-1px}
-
-/* ===== Contacto ===== */
-.contact-card{position:relative;border-radius:26px;padding:clamp(32px,5vw,56px);text-align:center;overflow:hidden;border:1px solid var(--card-border);background:linear-gradient(180deg,rgba(100,255,218,.1),rgba(45,212,191,.05))}
-.contact-card::before{content:'';position:absolute;top:-120px;left:50%;transform:translateX(-50%);width:440px;height:240px;background:var(--grad);filter:blur(120px);opacity:.35}
-.contact-card h2{font-family:'Sora',sans-serif;font-size:clamp(1.8rem,4.5vw,2.8rem);font-weight:800;letter-spacing:-.02em;position:relative}
-.contact-card h2 .grad{background:var(--grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
-.contact-card p{color:var(--muted);max-width:560px;margin:14px auto 26px;position:relative}
-.contact-links{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;position:relative}
-
-/* ===== Footer + extra ===== */
-footer{border-top:1px solid rgba(100,255,218,.1);padding:34px 0;margin-top:40px}
-.foot{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;color:var(--muted);font-size:.83rem}
-.foot a{color:var(--muted);text-decoration:none;transition:.25s}
-.foot a:hover{color:var(--sky)}
-.foot .mono{font-family:'JetBrains Mono',monospace}
-.toast{position:fixed;bottom:26px;left:50%;transform:translate(-50%,80px);background:rgba(17,34,64,.95);border:1px solid rgba(100,255,218,.5);color:var(--txt);padding:12px 22px;border-radius:12px;font-size:.85rem;z-index:150;transition:.4s cubic-bezier(.34,1.4,.64,1);box-shadow:0 12px 40px rgba(0,0,0,.6)}
-.toast.show{transform:translate(-50%,0)}
-
-/* ===== Micro-interacciones premium ===== */
-.btn,.tab{position:relative;overflow:hidden}
-.grad{background-size:200% auto;animation:gradShift 5s ease-in-out infinite}
-@keyframes gradShift{50%{background-position:100% center}}
-
-/* ===== Toque único ===== */
-@property --ang{syntax:'<angle>';initial-value:0deg;inherits:false}
-.shine::before{content:'';position:absolute;inset:0;border-radius:inherit;padding:1.5px;background:conic-gradient(from var(--ang),transparent 0 18%,#64ffda 32%,#7ffce0 42%,transparent 55% 100%);-webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);mask-composite:exclude;opacity:0;transition:opacity .4s;animation:spinAng 3.2s linear infinite;pointer-events:none;z-index:2}
-.shine:hover::before{opacity:1}
-@keyframes spinAng{to{--ang:360deg}}
-.ltr{display:inline-block;background:var(--grad);background-size:200% auto;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;transition:transform .25s cubic-bezier(.34,1.6,.64,1),filter .25s;animation:ltrIn .7s cubic-bezier(.22,1.4,.36,1) backwards;animation-delay:calc(var(--i)*70ms + .3s)}
-.ltr:hover{transform:translateY(-12px) rotate(-8deg) scale(1.18);filter:drop-shadow(0 0 14px rgba(100,255,218,.9))}
-@keyframes ltrIn{from{opacity:0;transform:translateY(60px) rotate(12deg) scale(.6)}}
-.hero-name.wave .ltr{animation:ltrWave .55s ease;animation-delay:calc(var(--i)*55ms)}
-@keyframes ltrWave{35%{transform:translateY(-16px) rotate(-6deg) scale(1.12)}}
-.bot-wrap{position:relative;display:inline-block}
-
-/* ===== Responsive ===== */
-@media(max-width:960px){
-  .hero-inner{grid-template-columns:1fr;text-align:center}
-  .hero-copy{display:flex;flex-direction:column;align-items:center}
-  .bot-zone{order:-1;min-height:300px}
-  .skills-grid,.gallery,.games-grid,.gh-grid{grid-template-columns:repeat(2,1fr)}
-  .about-grid{grid-template-columns:1fr;gap:40px}
-  .terminal{transform:none}
-}
-@media(max-width:640px){
-  .skills-grid,.gallery,.games-grid,.gh-grid{grid-template-columns:1fr}
-  .skill{grid-template-columns:44px 1fr}
-  .skill-meter{grid-column:2;align-items:flex-start}
-  .nav-links{position:fixed;top:64px;right:0;flex-direction:column;background:rgba(10,25,47,.97);backdrop-filter:blur(20px);width:min(78vw,300px);padding:34px 30px;border-radius:0 0 0 20px;border:1px solid var(--card-border);border-right:0;transform:translateX(110%);transition:.35s;align-items:flex-start;gap:22px}
-  .nav-links.open{transform:none}
-  .burger{display:flex}
-  .burger.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
-  .burger.open span:nth-child(2){opacity:0}
-  .burger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
-  section{padding:56px 0}
-}
-@media(prefers-reduced-motion:reduce){
-  *,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important}
-  html{scroll-behavior:auto}
-}
-body.paused .blob,body.paused .bot,body.paused .bot-dots{animation-play-state:paused}
-</style>
+<link rel="stylesheet" href="assets/style.css?v=4">
+<link rel="stylesheet" href="assets/extra.css?v=4">
 </head>
 <body>
 
@@ -355,6 +74,12 @@ body.paused .blob,body.paused .bot,body.paused .bot-dots{animation-play-state:pa
       <div class="hero-cta">
         <a href="#trabajo" class="btn btn-primary" data-magnet data-i18n="cta_work">View my work →</a>
         <a href="https://www.roblox.com/es/communities/877730011/Vync-Studio#!/about" class="btn btn-ghost" target="_blank" rel="noopener">🎮 Vync Studio</a>
+      </div>
+      <div class="stat-strip" aria-live="polite">
+        <div class="stat"><b id="stGames">—</b><span data-i18n="st_games">games live</span></div>
+        <div class="stat"><b id="stVisits">—</b><span data-i18n="st_visits">total visits</span></div>
+        <div class="stat"><b id="stRepos">—</b><span data-i18n="st_repos">public repos</span></div>
+        <div class="stat"><b id="stMembers">—</b><span data-i18n="st_members">Vync members</span></div>
       </div>
     </div>
     <div class="bot-zone">
@@ -414,7 +139,7 @@ body.paused .blob,body.paused .bot,body.paused .bot-dots{animation-play-state:pa
         <p data-i18n="sk1_d">My main environment: scripting, testing, publishing and optimizing experiences.</p></div>
         <div class="skill-meter"><div class="bar"><i data-w="92%"></i></div><span class="bar-val">92%</span></div>
       </div>
-      <div class="skill shine">
+      <div class="skill shine" id="skLuau">
         <div class="skill-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#60a5fa" stroke-width="1.8"><path d="M8 6l-5 6 5 6M16 6l5 6-5 6"/></svg></div>
         <div class="skill-body"><h3 data-i18n="sk2_t">Lua / Luau</h3>
         <p data-i18n="sk2_d">Game systems, events, RemoteEvents, DataStores and client & server-side logic.</p></div>
@@ -426,7 +151,7 @@ body.paused .blob,body.paused .bot,body.paused .bot-dots{animation-play-state:pa
         <p data-i18n="sk3_d">External tools, automation, helper scripts and solid programming foundations.</p></div>
         <div class="skill-meter"><div class="bar"><i data-w="75%"></i></div><span class="bar-val">75%</span></div>
       </div>
-      <div class="skill shine">
+      <div class="skill shine" id="skBlender">
         <div class="skill-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#64ffda" stroke-width="1.8"><path d="M12 2l8 4.5v9L12 20l-8-4.5v-9L12 2z"/><path d="M12 11L4 6.5M12 11l8-4.5M12 11v9"/></svg></div>
         <div class="skill-body"><h3 data-i18n="sk4_t">Blender</h3>
         <p data-i18n="sk4_d">Modeling assets, props and structures ready to import and optimize in Roblox.</p></div>
@@ -456,6 +181,24 @@ body.paused .blob,body.paused .bot,body.paused .bot-dots{animation-play-state:pa
       <h2 class="sec-title" data-i18n="work_title">What I've built</h2>
       <p data-i18n="work_sub">Gallery, games and code: all my work in one place.</p>
     </div>
+    <div class="featured">
+      <div class="feat-card shine">
+        <span class="feat-chip" data-i18n="feat_chip">case study · this website</span>
+        <h3 data-i18n="feat_t">A portfolio that is itself the demo</h3>
+        <p data-i18n="feat_d">This site is hand-built with zero frameworks and zero build steps: a generative halftone skin drawn live on canvas, hover physics with frame-rate-independent easing that returns pixel-perfect, three languages, and a hidden terminal. The source code is the demo.</p>
+        <div class="feat-tags"><span>Canvas API</span><span>i18n · ES/EN/PT</span><span>hover physics</span><span>0 dependencies</span></div>
+        <a class="feat-link" href="https://github.com/namecode51x/Portfolio" target="_blank" rel="noopener" data-i18n="feat_link">view source ↗</a>
+      </div>
+      <div class="feat-card game-case" id="gameCase" hidden></div>
+    </div>
+    <div class="reel" id="reel" hidden>
+      <div class="reel-frame" id="reelFrame">
+        <div class="reel-slides" id="reelSlides"></div>
+        <div class="reel-tag"><span class="reel-live"></span><span data-i18n="reel_tag">showreel</span></div>
+        <div class="reel-caption" id="reelCaption"></div>
+        <div class="reel-dots" id="reelDots"></div>
+      </div>
+    </div>
     <div class="sub-h"><span data-i18n="sub_gallery">Gallery</span> <small data-i18n="sub_gallery_s">models · builds · systems</small></div>
     <div class="tabs" role="tablist">
       <button class="tab active" data-folder="media/modelos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" style="width:15px;height:15px;vertical-align:-2px;margin-right:7px"><path d="M12 2l8 4.5v9L12 20l-8-4.5v-9L12 2z"/><path d="M12 11L4 6.5M12 11l8-4.5M12 11v9"/></svg><span data-i18n="tab_models">3D Models</span></button>
@@ -477,6 +220,17 @@ body.paused .blob,body.paused .bot,body.paused .bot-dots{animation-play-state:pa
   </div>
 </section>
 
+<!-- VOCES: se auto-activa cuando assets/testimonials.json tenga testimonios reales -->
+<section id="voces" hidden>
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-tag" data-i18n="tes_tag">/ voices</span>
+      <h2 class="sec-title" data-i18n="tes_title">What people say</h2>
+    </div>
+    <div class="tes-grid" id="tesGrid"></div>
+  </div>
+</section>
+
 <!-- CONTACTO -->
 <section id="contacto">
   <div class="wrap">
@@ -487,6 +241,7 @@ body.paused .blob,body.paused .bot,body.paused .bot-dots{animation-play-state:pa
       <div class="contact-links">
         <a href="https://www.roblox.com/es/communities/877730011/Vync-Studio#!/about" class="btn btn-primary" data-magnet target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" style="width:17px;height:17px"><rect x="2" y="6" width="20" height="12" rx="4"/><path d="M7 12h4M9 10v4M15.5 11.5h.01M17.5 13.5h.01"/></svg>Vync Studio</a>
         <button class="btn btn-ghost" id="discordBtn" data-magnet><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" style="width:17px;height:17px"><path d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.48 8.48 0 018 8v.5z"/></svg>Discord: zok.1 <small style="opacity:.6;font-size:.72rem" data-i18n="discord_hint">(click = copy)</small></button>
+        <a href="cv.html" class="btn btn-ghost" data-magnet><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" style="width:17px;height:17px"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6M9 13h6M9 17h6"/></svg><span data-i18n="btn_cv">Download CV</span></a>
         <a href="https://www.roblox.com/es/users/9808241609/profile" class="btn btn-ghost" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" style="width:17px;height:17px"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></svg><span data-i18n="btn_profile">My Roblox profile</span></a>
       </div>
     </div>
@@ -516,693 +271,19 @@ body.paused .blob,body.paused .bot,body.paused .bot-dots{animation-play-state:pa
 
 <div class="toast" id="toast"></div>
 
+<!-- Terminal interactiva: botón o tecla ` -->
+<button class="term-fab" id="termFab" aria-label="Open terminal" title="terminal (`)">&gt;_</button>
+<div class="term-panel" id="termPanel" role="dialog" aria-label="Interactive terminal" hidden>
+  <div class="tp-bar"><i></i><i></i><i></i><em>guest@namecode51 — zsh</em><button class="tp-close" id="termClose" aria-label="Close terminal">×</button></div>
+  <div class="tp-out" id="termOut"></div>
+  <form class="tp-line" id="termForm"><span class="tp-ps1">guest@nc51:~$</span><input id="termInput" autocomplete="off" spellcheck="false" aria-label="Terminal input"></form>
+</div>
+
 <!-- Lightbox -->
 <div class="lightbox" id="lightbox"><button class="close" id="lbClose" aria-label="Close">✕</button><div id="lbContent"></div></div>
 
-<script>
-/* ===== Config ===== */
-const REPO = 'namecode51x/Portfolio';
-const GH_USER = 'namecode51x';
-const GROUP_ID = 877730011;
-const VYNC_URL = 'https://www.roblox.com/es/communities/877730011/Vync-Studio#!/about';
-const FINE_POINTER = matchMedia('(hover:hover) and (pointer:fine)').matches;
-
-/* ===== i18n: inglés por defecto + selector ES/EN/PT ===== */
-const I18N = {
-en:{
-  nav_home:'/ home', nav_about:'/ about', nav_skills:'/ skills', nav_work:'/ work', nav_contact:'Contact',
-  badge_text:'Vync Studio founder — view community ↗',
-  hero_hi:"hi, I'm",
-  lead:'I build playable experiences on Roblox: Luau systems, maps modeled in Blender, interfaces that feel alive and optimized builds. All under <strong>Vync Studio</strong>, my development community.',
-  cta_work:'View my work →',
-  skin_aria:"NameCode51's Roblox skin in dot-matrix — hover to see it animate",
-  about_tag:'/ about me',
-  about_title:'Roblox game developer,<br>from idea to launch',
-  about_p1:"I'm <strong>NameCode51</strong>, a <strong>Roblox</strong> game developer and founder of <strong>Vync Studio</strong>. I move between code and art: I write the game logic, design the interfaces, model assets in <strong>Blender</strong> and build the maps inside Studio.",
-  about_p2:'I complement my work with <strong>Python</strong> for tools and automation, and I use <strong>AI</strong> as a copilot to code faster without sacrificing quality.',
-  term_c1:'-- Who I am, in my language', term_c2:'-- always learning',
-  skills_tag:'/ skills', skills_title:'What I bring to the table',
-  sk1_t:'Roblox Studio', sk1_d:'My main environment: scripting, testing, publishing and optimizing experiences.',
-  sk2_t:'Lua / Luau', sk2_d:'Game systems, events, RemoteEvents, DataStores and client & server-side logic.',
-  sk3_t:'Python', sk3_d:'External tools, automation, helper scripts and solid programming foundations.',
-  sk4_t:'Blender', sk4_d:'Modeling assets, props and structures ready to import and optimize in Roblox.',
-  sk5_t:'GUI Design', sk5_d:'Clean, modern interfaces: menus, HUDs, inventories, animations and good UX.',
-  sk6_t:'AI-assisted Dev', sk6_d:'I use AI to prototype, debug and speed up development while keeping full control of the code.',
-  work_tag:'/ work', work_title:"What I've built", work_sub:'Gallery, games and code: all my work in one place.',
-  sub_gallery:'Gallery', sub_gallery_s:'models · builds · systems',
-  tab_models:'3D Models', tab_builds:'Builds', tab_systems:'Systems',
-  sub_games:'Vync Studio games', sub_games_s:'auto-updated',
-  loading_games:'Loading community games…',
-  vync_cta_p:'All my work ships under <b>Vync Studio</b>, my development community on Roblox.',
-  vync_cta_a:'Join the community ↗',
-  sub_gh:'GitHub', sub_gh_s:'public repos, by recent activity',
-  loading_repos:'Loading repositories…',
-  contact_tag:'/ contact', contact_title:"Got an idea?<br>Let's make it <span class=\"grad\">playable</span>",
-  contact_p:'Open for commissions, collaborations and Roblox game projects through Vync Studio. Message me on Discord or join the community.',
-  discord_hint:'(click = copy)', btn_profile:'My Roblox profile',
-  foot_roblox:'Roblox profile', foot_top:'back to top ↑',
-  lang_label:'Language', lang_aria:'Language switcher',
-  toast_copy:'✅ Discord copied: zok.1 — message me!', toast_fb:'💬 Discord: zok.1',
-  loading_gal:'Loading', gal_modelos:'3D models', gal_constr:'builds', gal_sist:'systems',
-  gal_empty_pre:'📂 Gallery empty for now — upload images or videos to the', gal_empty_post:"folder in the repo and they'll show up here on their own.",
-  gal_error:"Couldn't load the gallery", retry:'Retry ↻',
-  games_empty:"No public games on Vync Studio yet. When you publish the first one, it'll show up here automatically. Meanwhile,",
-  visit_community:'visit the community',
-  games_error:"Couldn't load the games right now. You can always check them out at",
-  gh_empty:'No public repositories to show yet.', gh_nodesc:'No description.',
-  gh_error:"Couldn't load the repositories right now. Visit",
-  game_play:'Vync Studio · play ↗', no_thumb:'no thumbnail',
-  menu_aria:'Menu', close_aria:'Close',
-  roles:['Luau Scripter','GUI Designer','3D Builder & Modeler','Python Dev','AI-assisted Developer']
-},
-es:{
-  nav_home:'/ inicio', nav_about:'/ sobre mí', nav_skills:'/ skills', nav_work:'/ trabajo', nav_contact:'Contactar',
-  badge_text:'Fundador de Vync Studio — ver comunidad ↗',
-  hero_hi:'hola, soy',
-  lead:'Creo experiencias jugables en Roblox: sistemas en Luau, mapas modelados en Blender, interfaces que se sienten vivas y builds optimizadas. Todo bajo <strong>Vync Studio</strong>, mi comunidad de desarrollo.',
-  cta_work:'Ver mi trabajo →',
-  skin_aria:'Skin de Roblox de NameCode51 en punto-matriz — pasa el cursor para verla animarse',
-  about_tag:'/ sobre mí',
-  about_title:'Desarrollador de juegos<br>en Roblox, de la idea al deploy',
-  about_p1:'Soy <strong>NameCode51</strong>, desarrollador de juegos para <strong>Roblox</strong> y fundador de <strong>Vync Studio</strong>. Me muevo entre el código y el arte: escribo la lógica del juego, diseño las interfaces, modelo assets en <strong>Blender</strong> y armo los mapas dentro de Studio.',
-  about_p2:'Complemento mi trabajo con <strong>Python</strong> para herramientas y automatización, y uso <strong>IA</strong> como copiloto para programar más rápido sin sacrificar calidad.',
-  term_c1:'-- Quién soy, en mi idioma', term_c2:'-- siempre aprendiendo',
-  skills_tag:'/ skills', skills_title:'Lo que pongo sobre la mesa',
-  sk1_t:'Roblox Studio', sk1_d:'Mi entorno principal: scripting, testing, publicación y optimización de experiencias.',
-  sk2_t:'Lua / Luau', sk2_d:'Sistemas de juego, eventos, RemoteEvents, DataStores y lógica del lado cliente y servidor.',
-  sk3_t:'Python', sk3_d:'Herramientas externas, automatización, scripts de apoyo y bases sólidas de programación.',
-  sk4_t:'Blender', sk4_d:'Modelado de assets, props y estructuras listas para importar y optimizar en Roblox.',
-  sk5_t:'Diseño de GUI', sk5_d:'Interfaces limpias y modernas: menús, HUDs, inventarios, animaciones y buen UX.',
-  sk6_t:'AI-assisted Dev', sk6_d:'Uso IA para prototipar, depurar y acelerar el desarrollo manteniendo el control del código.',
-  work_tag:'/ trabajo', work_title:'Lo que he construido', work_sub:'Galería, juegos y código: todo mi trabajo en un solo lugar.',
-  sub_gallery:'Galería', sub_gallery_s:'modelos · construcciones · sistemas',
-  tab_models:'Modelos 3D', tab_builds:'Construcciones', tab_systems:'Sistemas',
-  sub_games:'Juegos de Vync Studio', sub_games_s:'se actualizan solos',
-  loading_games:'Cargando juegos de la comunidad…',
-  vync_cta_p:'Todo mi trabajo sale bajo <b>Vync Studio</b>, mi comunidad de desarrollo en Roblox.',
-  vync_cta_a:'Únete a la comunidad ↗',
-  sub_gh:'GitHub', sub_gh_s:'repos públicos, por actividad reciente',
-  loading_repos:'Cargando repositorios…',
-  contact_tag:'/ contacto', contact_title:'¿Tienes una idea?<br>Hagámosla <span class="grad">jugable</span>',
-  contact_p:'Abierto a comisiones, colaboraciones y proyectos de juegos en Roblox a través de Vync Studio. Escríbeme por Discord o únete a la comunidad.',
-  discord_hint:'(clic = copiar)', btn_profile:'Mi perfil de Roblox',
-  foot_roblox:'Perfil Roblox', foot_top:'volver arriba ↑',
-  lang_label:'Idioma', lang_aria:'Selector de idioma',
-  toast_copy:'✅ Discord copiado: zok.1 — ¡escríbeme!', toast_fb:'💬 Discord: zok.1',
-  loading_gal:'Cargando', gal_modelos:'modelos 3D', gal_constr:'construcciones', gal_sist:'sistemas',
-  gal_empty_pre:'📂 Galería vacía por ahora — sube imágenes o videos a la carpeta', gal_empty_post:'del repo y aparecerán aquí solos.',
-  gal_error:'No se pudo cargar la galería', retry:'Reintentar ↻',
-  games_empty:'Aún no hay juegos públicos en Vync Studio. Cuando publiques el primero, aparecerá aquí automáticamente. Mientras tanto,',
-  visit_community:'visita la comunidad',
-  games_error:'No se pudieron cargar los juegos ahora mismo. Puedes verlos siempre en',
-  gh_empty:'Aún no hay repositorios públicos que mostrar.', gh_nodesc:'Sin descripción.',
-  gh_error:'No se pudieron cargar los repositorios ahora mismo. Visita',
-  game_play:'Vync Studio · jugar ↗', no_thumb:'sin miniatura',
-  menu_aria:'Menú', close_aria:'Cerrar',
-  roles:['Scripter Luau','Diseñador de GUI','Builder & Modelador 3D','Python Dev','Desarrollador con IA']
-},
-pt:{
-  nav_home:'/ início', nav_about:'/ sobre mim', nav_skills:'/ skills', nav_work:'/ trabalho', nav_contact:'Contato',
-  badge_text:'Fundador da Vync Studio — ver comunidade ↗',
-  hero_hi:'olá, eu sou',
-  lead:'Crio experiências jogáveis no Roblox: sistemas em Luau, mapas modelados no Blender, interfaces que parecem vivas e builds otimizadas. Tudo sob a <strong>Vync Studio</strong>, minha comunidade de desenvolvimento.',
-  cta_work:'Ver meu trabalho →',
-  skin_aria:'Skin do Roblox do NameCode51 em matriz de pontos — passe o cursor para vê-la animar',
-  about_tag:'/ sobre mim',
-  about_title:'Desenvolvedor de jogos<br>no Roblox, da ideia ao deploy',
-  about_p1:'Sou <strong>NameCode51</strong>, desenvolvedor de jogos para o <strong>Roblox</strong> e fundador da <strong>Vync Studio</strong>. Meu trabalho fica entre o código e a arte: escrevo a lógica do jogo, desenho as interfaces, modelo assets no <strong>Blender</strong> e construo os mapas dentro do Studio.',
-  about_p2:'Complemento meu trabalho com <strong>Python</strong> para ferramentas e automação, e uso <strong>IA</strong> como copiloto para programar mais rápido sem perder qualidade.',
-  term_c1:'-- Quem eu sou, no meu idioma', term_c2:'-- sempre aprendendo',
-  skills_tag:'/ skills', skills_title:'O que eu coloco na mesa',
-  sk1_t:'Roblox Studio', sk1_d:'Meu ambiente principal: scripting, testes, publicação e otimização de experiências.',
-  sk2_t:'Lua / Luau', sk2_d:'Sistemas de jogo, eventos, RemoteEvents, DataStores e lógica no cliente e no servidor.',
-  sk3_t:'Python', sk3_d:'Ferramentas externas, automação, scripts de apoio e bases sólidas de programação.',
-  sk4_t:'Blender', sk4_d:'Modelagem de assets, props e estruturas prontas para importar e otimizar no Roblox.',
-  sk5_t:'Design de GUI', sk5_d:'Interfaces limpas e modernas: menus, HUDs, inventários, animações e boa UX.',
-  sk6_t:'Dev com IA', sk6_d:'Uso IA para prototipar, depurar e acelerar o desenvolvimento mantendo o controle do código.',
-  work_tag:'/ trabalho', work_title:'O que eu construí', work_sub:'Galeria, jogos e código: todo o meu trabalho em um só lugar.',
-  sub_gallery:'Galeria', sub_gallery_s:'modelos · construções · sistemas',
-  tab_models:'Modelos 3D', tab_builds:'Construções', tab_systems:'Sistemas',
-  sub_games:'Jogos da Vync Studio', sub_games_s:'atualizam sozinhos',
-  loading_games:'Carregando jogos da comunidade…',
-  vync_cta_p:'Todo o meu trabalho sai sob a <b>Vync Studio</b>, minha comunidade de desenvolvimento no Roblox.',
-  vync_cta_a:'Entre na comunidade ↗',
-  sub_gh:'GitHub', sub_gh_s:'repos públicos, por atividade recente',
-  loading_repos:'Carregando repositórios…',
-  contact_tag:'/ contato', contact_title:'Tem uma ideia?<br>Vamos torná-la <span class="grad">jogável</span>',
-  contact_p:'Aberto a comissões, colaborações e projetos de jogos no Roblox através da Vync Studio. Me chame no Discord ou entre na comunidade.',
-  discord_hint:'(clique = copiar)', btn_profile:'Meu perfil do Roblox',
-  foot_roblox:'Perfil do Roblox', foot_top:'voltar ao topo ↑',
-  lang_label:'Idioma', lang_aria:'Seletor de idioma',
-  toast_copy:'✅ Discord copiado: zok.1 — me chame!', toast_fb:'💬 Discord: zok.1',
-  loading_gal:'Carregando', gal_modelos:'modelos 3D', gal_constr:'construções', gal_sist:'sistemas',
-  gal_empty_pre:'📂 Galeria vazia por enquanto — envie imagens ou vídeos para a pasta', gal_empty_post:'do repositório e eles aparecerão aqui sozinhos.',
-  gal_error:'Não foi possível carregar a galeria', retry:'Tentar de novo ↻',
-  games_empty:'Ainda não há jogos públicos na Vync Studio. Quando você publicar o primeiro, ele aparecerá aqui automaticamente. Enquanto isso,',
-  visit_community:'visite a comunidade',
-  games_error:'Não foi possível carregar os jogos agora. Você sempre pode vê-los na',
-  gh_empty:'Ainda não há repositórios públicos para mostrar.', gh_nodesc:'Sem descrição.',
-  gh_error:'Não foi possível carregar os repositórios agora. Visita',
-  game_play:'Vync Studio · jogar ↗', no_thumb:'sem miniatura',
-  menu_aria:'Menu', close_aria:'Fechar',
-  roles:['Scripter Luau','Designer de GUI','Builder & Modelador 3D','Python Dev','Dev com IA']
-}
-};
-const LANG_LOCALE = {en:'en-US', es:'es-ES', pt:'pt-BR'};
-let LANG = 'en';
-function t(k){ const d = I18N[LANG] || I18N.en; return (d[k] !== undefined) ? d[k] : (I18N.en[k] !== undefined ? I18N.en[k] : k); }
-
-/* ===== Barras de skills: se rellenan al entrar en vista (el contenido nunca se mueve) ===== */
-function fillBars(scope){
-  scope.querySelectorAll('.bar i').forEach(b => b.style.width = b.dataset.w);
-  scope.querySelectorAll('.bar-val').forEach(v => {
-    const target = parseInt(v.textContent) || 0, t0 = performance.now();
-    (function tick(t){
-      const p = Math.min((t - t0)/1300, 1);
-      v.textContent = Math.round(target * (1 - Math.pow(1 - p, 3))) + '%';
-      if(p < 1) requestAnimationFrame(tick);
-    })(t0);
-  });
-}
-const skillsGridEl = document.querySelector('.skills-grid');
-if(skillsGridEl){
-  if('IntersectionObserver' in window){
-    const barIO = new IntersectionObserver(entries => {
-      entries.forEach(e => { if(e.isIntersecting){ fillBars(skillsGridEl); barIO.disconnect(); } });
-    }, {threshold: .15});
-    barIO.observe(skillsGridEl);
-  }else{
-    fillBars(skillsGridEl);
-  }
-}
-
-/* ===== Toast (declarado arriba: se usa en toda la web) ===== */
-const toast = document.getElementById('toast');
-let toastTimer;
-function showToast(msg){
-  if(!toast) return;
-  toast.textContent = msg;
-  toast.classList.add('show');
-  clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => toast.classList.remove('show'), 3400);
-}
-
-/* ===== Red: timeout + caché local + reintento ===== */
-function fetchJSON(url, ms = 8000){
-  return new Promise((resolve, reject) => {
-    const ctrl = new AbortController();
-    const timer = setTimeout(() => ctrl.abort(), ms);
-    fetch(url, {signal: ctrl.signal})
-      .then(r => { clearTimeout(timer); if(!r.ok) throw new Error(r.status); return r.json(); })
-      .then(d => { clearTimeout(timer); resolve(d); })
-      .catch(e => { clearTimeout(timer); reject(e); });
-  });
-}
-function cachedJSON(key, url, ms = 8000){
-  const store = `nc51-${key}`;
-  let stale = null;
-  try{ stale = JSON.parse(localStorage.getItem(store) || 'null'); }catch(e){}
-  if(stale && Date.now() - stale.t < 15*60*1000) return Promise.resolve(stale.d);
-  return fetchJSON(url, ms).then(d => {
-    try{ localStorage.setItem(store, JSON.stringify({t: Date.now(), d})); }catch(e){}
-    return d;
-  }).catch(err => {
-    if(stale) return stale.d;
-    throw err;
-  });
-}
-
-/* ===== Nav al scrollear ===== */
-const nav = document.getElementById('nav');
-addEventListener('scroll', () => {
-  nav.classList.toggle('scrolled', scrollY > 30);
-}, {passive:true});
-
-/* ===== Menú móvil ===== */
-const burger = document.getElementById('burger'), links = document.getElementById('navLinks');
-burger.addEventListener('click', () => { burger.classList.toggle('open'); links.classList.toggle('open'); });
-links.querySelectorAll('a').forEach(a => a.addEventListener('click', () => { burger.classList.remove('open'); links.classList.remove('open'); }));
-
-/* ===== Discord: copiar usuario ===== */
-document.getElementById('discordBtn').addEventListener('click', e => {
-  try{
-    navigator.clipboard.writeText('zok.1').then(() => {
-      showToast(t('toast_copy'));
-    }).catch(() => showToast(t('toast_fb')));
-  }catch(err){ showToast(t('toast_fb')); }
-});
-
-document.addEventListener('visibilitychange', () => {
-  document.body.classList.toggle('paused', document.hidden);
-});
-
-/* ===== Partículas + confeti (un solo rAF por frame: duplicar el scheduling crece 2^n y congela la página) ===== */
-const canvas = document.getElementById('particles'), ctx = canvas.getContext ? canvas.getContext('2d') : null;
-let W, H, parts = [];
-const COLORS = ['#64ffda','#60a5fa','#818cf8','#e0f2fe','#0ea5e9'];
-function resize(){ W = canvas.width = innerWidth; H = canvas.height = innerHeight; }
-if(ctx){ resize(); addEventListener('resize', resize); }
-const P_COUNT = innerWidth < 700 ? 20 : 34;
-for(let i = 0; i < P_COUNT; i++) parts.push({
-  x: Math.random()*innerWidth, y: Math.random()*innerHeight,
-  r: Math.random()*2.2 + .6, vy: -(Math.random()*.35 + .12), vx: (Math.random()-.5)*.15,
-  c: COLORS[Math.random()*COLORS.length|0], a: Math.random()*.5 + .15, depth: Math.random()*.8 + .2
-});
-let pmx = 0, pmy = 0;
-addEventListener('mousemove', e => { pmx = (e.clientX/innerWidth - .5); pmy = (e.clientY/innerHeight - .5); });
-(function draw(){
-  requestAnimationFrame(draw);
-  if(!ctx || document.hidden) return;
-  try{
-    ctx.clearRect(0, 0, W, H);
-    for(let i = parts.length - 1; i >= 0; i--){
-      const p = parts[i];
-      p.y += p.vy; p.x += p.vx + pmx * p.depth * .6;
-      if(p.y < -12){ p.y = H + 12; p.x = Math.random()*W; }
-      if(p.x < -12) p.x = W + 12; else if(p.x > W + 12) p.x = -12;
-      ctx.globalAlpha = p.a;
-      ctx.fillStyle = p.c;
-      ctx.beginPath(); ctx.arc(p.x - pmx * p.depth * 30, p.y - pmy * p.depth * 16, p.r, 0, 7); ctx.fill();
-    }
-    ctx.globalAlpha = 1;
-  }catch(e){ /* un frame fallido no mata el bucle */ }
-})();
-
-/* ===== Skin de Roblox (punto-matriz estático, sin interacción) ===== */
-const botImg = document.getElementById('bot'), botCanvas = document.getElementById('botCanvas'), botDotsEl = document.getElementById('botDots');
-let bot = botImg;
-
-/* ===== Skin de Roblox en vivo: halftone punto-matriz ===== */
-function renderPixels(url){
-  return new Promise((resolve, reject) => {
-    const img = new Image();
-    img.crossOrigin = 'anonymous';
-    img.onload = () => {
-      try{
-        const S = 420, off = document.createElement('canvas');
-        off.width = S; off.height = S;
-        const octx = off.getContext('2d');
-        octx.drawImage(img, 0, 0, S, S);
-        resolve(octx.getImageData(0, 0, S, S).data);
-      }catch(err){ reject(err); }
-    };
-    img.onerror = reject;
-    img.src = url;
-  });
-}
-function useCanvas(){
-  bot = botCanvas;
-  botImg.style.display = 'none';
-  botDotsEl.classList.remove('show');
-  botCanvas.classList.add('show');
-}
-function useDots(url){
-  bot = botDotsEl;
-  botImg.style.display = 'none';
-  botCanvas.classList.remove('show');
-  botDotsEl.style.webkitMaskImage = `url("${url}")`;
-  botDotsEl.style.maskImage = `url("${url}")`;
-  botDotsEl.classList.add('show');
-}
-
-/* ===== Skin en punto-matriz estático: denso, sin física ni interacción ===== */
-const bctx = botCanvas.getContext ? botCanvas.getContext('2d') : null;
-const BDPR = Math.min(devicePixelRatio || 1, 2);
-function sizeBotCanvas(){
-  if(!bctx) return;
-  botCanvas.width = 420 * BDPR;
-  botCanvas.height = 420 * BDPR;
-  bctx.imageSmoothingEnabled = true;
-  bctx.imageSmoothingQuality = 'high';
-}
-let dots = [];
-function drawHalftone(data){
-  if(!bctx) return;
-  const S = 420, step = 4;
-  sizeBotCanvas();
-  bctx.setTransform(BDPR, 0, 0, BDPR, 0, 0);
-  bctx.clearRect(0, 0, S, S);
-  dots = [];
-  for(let y = 2; y < S; y += step){
-    for(let x = 2; x < S; x += step){
-      const i = (((y|0)*S) + (x|0)) * 4, a = data[i+3];
-      if(a < 30) continue;
-      const r = data[i], g = data[i+1], b = data[i+2];
-      const lum = (r*.3 + g*.59 + b*.11) / 255;
-      const rad = step * (.46 + .17*(1 - lum));
-      const dx = x - 210, dy = y - 210;
-      dots.push({x, y, r: rad, col: `rgb(${r},${g},${b})`, d: Math.sqrt(dx*dx + dy*dy), ph: (x + y) * .013, ox: 0, oy: 0});
-      bctx.fillStyle = `rgb(${r},${g},${b})`;
-      bctx.beginPath();
-      bctx.arc(x, y, rad, 0, 6.2832);
-      bctx.fill();
-    }
-  }
-}
-(async () => {
-  if(bctx){
-    try{
-      drawHalftone(await renderPixels(botImg.src));
-      useCanvas();
-    }
-    catch(e){ /* se queda la imagen normal de reserva */ }
-    try{
-      const t = await cachedJSON('avatar', 'https://thumbnails.roproxy.com/v1/users/avatar?userIds=9808241609&size=420x420&format=Png&isCircular=false');
-      const d = (t.data || [])[0];
-      if(d && d.state === 'Completed' && d.imageUrl){
-        try{
-          drawHalftone(await renderPixels(d.imageUrl));
-          useCanvas();
-        }
-        catch(err){ useDots(d.imageUrl); }
-      }
-    }catch(e){ /* se queda el punto-matriz del monograma */ }
-  }
-})();
-
-/* ===== Animación de la skin al pasar el cursor: separación de puntos =====
-   Al entrar, los puntos se separan suavemente: la figura "florece" hacia afuera
-   con un vaivén orgánico y el cursor ahueca la nube a su paso (repulsión fluida).
-   Al salir, todo vuelve a encajar en el halftone exacto. Sin hover: estático perfecto. */
-const botWrap = document.getElementById('botWrap');
-let hState = 'idle', hT0 = 0, hRaf = 0, lastT = 0;
-let mx = 210, my = 210;
-const SEP_IN = 600, SEP_OUT = 820;   /* rampa de entrada y salida de la separación */
-const SEP_EXP = 17;                  /* apertura global desde el centro */
-const REP_R = 135, REP_PUSH = 46;    /* radio y empuje del cursor */
-function easeOut(p){ return 1 - Math.pow(1 - p, 3); }
-function paintSkin(now, dt){
-  if(!bctx) return;
-  const S = 420;
-  bctx.setTransform(BDPR, 0, 0, BDPR, 0, 0);
-  bctx.clearRect(0, 0, S, S);
-  const t = now - hT0;
-  let sep = 0;
-  if(hState === 'hover') sep = easeOut(Math.min(t / SEP_IN, 1));
-  else if(hState === 'leave') sep = 1 - Math.min(t / SEP_OUT, 1);
-  const k = 1 - Math.exp(-(dt || 16) / 110); /* suavizado independiente del framerate */
-  for(let i = 0; i < dots.length; i++){
-    const o = dots[i];
-    /* objetivo 1: apertura orgánica desde el centro (cada punto con su propio vaivén) */
-    const wob = .72 + .28 * Math.sin(o.ph * 2.7 + now * .0012 + o.d * .011);
-    const inv = sep * SEP_EXP * wob / (o.d || 1);
-    let tx = (o.x - 210) * inv, ty = (o.y - 210) * inv;
-    /* objetivo 2: repulsión del cursor sobre la posición actual del punto */
-    const dx = o.x + o.ox - mx, dy = o.y + o.oy - my;
-    const dist = Math.sqrt(dx*dx + dy*dy);
-    if(dist < REP_R && dist > .01){
-      let rep = 1 - dist / REP_R;
-      rep *= rep * sep * REP_PUSH;
-      tx += dx / dist * rep; ty += dy / dist * rep;
-    }
-    o.ox += (tx - o.ox) * k;
-    o.oy += (ty - o.oy) * k;
-    /* tamaño: respiración sutil + los puntos muy desplazados brillan un poco más */
-    const disp = Math.sqrt(o.ox*o.ox + o.oy*o.oy);
-    const s = 1 + sep * .05 * Math.sin(now * .0021 + o.ph) + Math.min(disp / REP_PUSH, 1) * .16;
-    bctx.fillStyle = o.col;
-    bctx.beginPath();
-    bctx.arc(o.x + o.ox, o.y + o.oy, o.r * s, 0, 6.2832);
-    bctx.fill();
-  }
-}
-function skinLoop(now){
-  const dt = Math.min(now - lastT, 50); lastT = now;
-  if(hState === 'leave' && now - hT0 >= SEP_OUT + 260){
-    for(let i = 0; i < dots.length; i++){ dots[i].ox = 0; dots[i].oy = 0; }
-    hState = 'idle'; hRaf = 0;
-    paintSkin(now, dt); /* frame final = estático exacto */
-    return;
-  }
-  paintSkin(now, dt);
-  hRaf = requestAnimationFrame(skinLoop);
-}
-function startSkinAnim(state, e){
-  if(!dots.length || !bctx) return;
-  if(!FINE_POINTER || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  if(e){
-    const r = botCanvas.getBoundingClientRect();
-    mx = (e.clientX - r.left) * (420 / r.width);
-    my = (e.clientY - r.top) * (420 / r.height);
-  }
-  hState = state; hT0 = performance.now(); lastT = hT0;
-  if(!hRaf) hRaf = requestAnimationFrame(skinLoop);
-}
-if(botWrap && botCanvas){
-  botWrap.addEventListener('mouseenter', e => { if(hState !== 'hover') startSkinAnim('hover', e); });
-  botWrap.addEventListener('mousemove', e => {
-    const r = botCanvas.getBoundingClientRect();
-    mx = (e.clientX - r.left) * (420 / r.width);
-    my = (e.clientY - r.top) * (420 / r.height);
-  });
-  botWrap.addEventListener('mouseleave', () => { if(hState === 'hover') startSkinAnim('leave'); });
-}
-/* hooks de diagnóstico (baratos: solo lectura) */
-window.__skinSep = () => { try{ let a = 0; for(let i = 0; i < dots.length; i++) a += Math.abs(dots[i].ox) + Math.abs(dots[i].oy); return a; }catch(e){ return -1; } };
-window.__skinNear = (x, y, r) => { try{ let a = 0; for(let i = 0; i < dots.length; i++){ const dx = dots[i].x - x, dy = dots[i].y - y; if(dx*dx + dy*dy < r*r) a += Math.sqrt(dots[i].ox*dots[i].ox + dots[i].oy*dots[i].oy); } return a; }catch(e){ return -1; } };
-
-/* ===== Nombre interactivo: letras que caen y saltan ===== */
-const nameEl = document.getElementById('scramble');
-if(nameEl && nameEl.dataset.text){
-  const nameText = nameEl.dataset.text;
-  nameEl.innerHTML = nameText.split('').map((ch, i) =>
-    `<span class="ltr" style="--i:${i};background-position:${i*9}% center">${ch}</span>`).join('');
-  nameEl.classList.add('hero-name');
-  setInterval(() => {
-    nameEl.classList.add('wave');
-    setTimeout(() => nameEl.classList.remove('wave'), 1200);
-  }, 9000);
-}
-
-/* ===== Botones magnéticos ===== */
-if(FINE_POINTER) document.querySelectorAll('[data-magnet]').forEach(btn => {
-  btn.addEventListener('mousemove', e => {
-    const r = btn.getBoundingClientRect();
-    btn.style.transform = `translate(${(e.clientX - r.left - r.width/2)*.18}px, ${(e.clientY - r.top - r.height/2)*.3}px)`;
-  });
-  btn.addEventListener('mouseleave', () => btn.style.transform = '');
-});
-
-/* ===== Brillo que sigue el cursor en tarjetas ===== */
-let shineRaf = 0, shineEv = null;
-document.addEventListener('mousemove', e => {
-  shineEv = e;
-  if(shineRaf) return;
-  shineRaf = requestAnimationFrame(() => {
-    shineRaf = 0;
-    const card = shineEv.target.closest('.shine');
-    if(!card) return;
-    const r = card.getBoundingClientRect();
-    card.style.setProperty('--mx', (shineEv.clientX - r.left) + 'px');
-    card.style.setProperty('--my', (shineEv.clientY - r.top) + 'px');
-  });
-}, {passive:true});
-
-/* ===== Títulos que se decodifican al pasar el mouse ===== */
-const GLYPHS = '!<>-_\\/[]{}=+*^?#01';
-document.querySelectorAll('.sec-title').forEach(t => {
-  if(t.children.length) return;
-  const original = t.textContent;
-  let running = false;
-  t.addEventListener('mouseenter', () => {
-    if(running) return;
-    running = true;
-    let frame = 0;
-    (function step(){
-      frame++;
-      const reveal = Math.floor(frame * 1.4);
-      let out = '';
-      for(let i = 0; i < original.length; i++){
-        const ch = original[i];
-        out += (ch === ' ' || i < reveal) ? ch : GLYPHS[Math.random()*GLYPHS.length|0];
-      }
-      t.textContent = out;
-      if(reveal < original.length) requestAnimationFrame(step);
-      else { t.textContent = original; running = false; }
-    })();
-  });
-});
-
-/* ===== Efecto de escritura ===== */
-let roles = I18N.en.roles.slice();
-const typed = document.getElementById('typed');
-let ri = 0, ci = 0, del = false;
-(function type(){
-  if(!typed) return;
-  const word = roles[ri];
-  typed.textContent = word.slice(0, ci);
-  if(!del && ci < word.length){ ci++; setTimeout(type, 65); }
-  else if(!del){ del = true; setTimeout(type, 1600); }
-  else if(ci > 0){ ci--; setTimeout(type, 32); }
-  else { del = false; ri = (ri + 1) % roles.length; setTimeout(type, 350); }
-})();
-
-/* ===== Lightbox ===== */
-const lb = document.getElementById('lightbox'), lbContent = document.getElementById('lbContent');
-document.getElementById('lbClose').addEventListener('click', () => { lb.classList.remove('open'); lbContent.innerHTML = ''; });
-lb.addEventListener('click', e => { if(e.target === lb){ lb.classList.remove('open'); lbContent.innerHTML = ''; } });
-addEventListener('keydown', e => { if(e.key === 'Escape'){ lb.classList.remove('open'); lbContent.innerHTML = ''; } });
-
-/* ===== Galería (auto desde carpetas del repo) ===== */
-const IMG_EXT = ['png','jpg','jpeg','webp','gif','avif'];
-const VID_EXT = ['mp4','webm','m4v','mov'];
-const gallery = document.getElementById('gallery');
-let galLoaded = false, currentFolder = 'media/modelos';
-function emptyState(folder){
-  return `<div class="empty">${t('gal_empty_pre')} <code>${folder}</code> ${t('gal_empty_post')}</div>`;
-}
-async function loadGallery(folder){
-  currentFolder = folder; galLoaded = true;
-  gallery.innerHTML = `<div class="loading"><span class="spin"></span>${t('loading_gal')} ${t('gal_' + folder.split('/')[1])}…</div>`;
-  try{
-    const res = await cachedJSON('gal-' + folder, `https://api.github.com/repos/${REPO}/contents/${folder}`);
-    const files = (res || []).filter(f => f.type === 'file' &&
-      [...IMG_EXT, ...VID_EXT].includes(f.name.split('.').pop().toLowerCase()));
-    if(!files.length){ gallery.innerHTML = emptyState(folder); return; }
-    gallery.innerHTML = '';
-    files.forEach((f, idx) => {
-      const ext = f.name.split('.').pop().toLowerCase();
-      const isVideo = VID_EXT.includes(ext);
-      const card = document.createElement('div');
-      card.className = 'media-card shine';
-      card.innerHTML = isVideo
-        ? `<video src="${f.download_url}" muted loop playsinline preload="metadata"></video><span class="m-type">▶ VIDEO</span>`
-        : `<img src="${f.download_url}" alt="${f.name}" loading="lazy"><span class="m-type">IMG</span>`;
-      card.addEventListener('click', () => {
-        lbContent.innerHTML = isVideo
-          ? `<video src="${f.download_url}" controls autoplay loop></video>`
-          : `<img src="${f.download_url}" alt="${f.name}">`;
-        lb.classList.add('open');
-      });
-      if(isVideo){
-        const v = card.querySelector('video');
-        card.addEventListener('mouseenter', () => v.play().catch(()=>{}));
-        card.addEventListener('mouseleave', () => { v.pause(); v.currentTime = 0; });
-      }
-      gallery.appendChild(card);
-    });
-  }catch(err){
-    gallery.innerHTML = `<div class="empty">${t('gal_error')} (${t('gal_' + folder.split('/')[1])}).<br>
-      <button class="btn btn-ghost" style="margin-top:14px;padding:10px 22px" onclick="loadGallery('${folder}')">${t('retry')}</button></div>`;
-  }
-}
-document.querySelectorAll('.tab').forEach(tab => {
-  tab.addEventListener('click', () => {
-    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
-    tab.classList.add('active');
-    loadGallery(tab.dataset.folder);
-  });
-});
-loadGallery('media/modelos');
-
-/* ===== Juegos de Vync Studio (auto desde Roblox) ===== */
-const gamesGrid = document.getElementById('gamesGrid');
-let gamesLoaded = false;
-async function loadGames(){
-  gamesLoaded = true;
-  try{
-    const g = await cachedJSON('games', `https://games.roproxy.com/v2/groups/${GROUP_ID}/games?accessFilter=Public&limit=50&sortOrder=Desc`);
-    const games = g.data || [];
-    if(!games.length){
-      gamesGrid.innerHTML = `<div class="empty">🎮 ${t('games_empty')}
-        <b><a href="${VYNC_URL}" target="_blank" rel="noopener" style="color:#7ffce0">${t('visit_community')}</a></b>.</div>`;
-      return;
-    }
-    const ids = games.map(x => x.id).join(',');
-    const thumbs = await cachedJSON('icons-' + ids, `https://thumbnails.roproxy.com/v1/games/icons?universeIds=${ids}&size=768x432&format=Png&isCircular=false`);
-    const iconMap = {};
-    (thumbs.data || []).forEach(t => iconMap[t.targetId] = t.state === 'Completed' ? t.imageUrl : null);
-    gamesGrid.innerHTML = '';
-    games.forEach((game, idx) => {
-      const a = document.createElement('a');
-      a.className = 'game-card shine';
-      a.href = `https://www.roblox.com/games/${game.rootPlace.id}`;
-      a.target = '_blank'; a.rel = 'noopener';
-      a.innerHTML = `
-        <div class="game-thumb">${iconMap[game.id]
-          ? `<img src="${iconMap[game.id]}" alt="${game.name}" loading="lazy">`
-          : '🎮 ' + t('no_thumb')}</div>
-        <div class="game-body"><h3>${game.name}</h3><span>${t('game_play')}</span></div>`;
-      gamesGrid.appendChild(a);
-    });
-  }catch(err){
-    gamesGrid.innerHTML = `<div class="empty">${t('games_error')}
-      <b><a href="${VYNC_URL}" target="_blank" rel="noopener" style="color:#7ffce0">Vync Studio</a></b>.<br>
-      <button class="btn btn-ghost" style="margin-top:14px;padding:10px 22px" onclick="loadGames()">${t('retry')}</button></div>`;
-  }
-}
-loadGames();
-
-/* ===== Proyectos de GitHub (auto) ===== */
-const LANG_COLORS = {Lua:'#000080', Luau:'#00a2ff', Python:'#3572A5', JavaScript:'#f1e05a', TypeScript:'#3178c6', HTML:'#e34c26', CSS:'#563d7c', Shell:'#89e051', 'C++':'#f34b7d', 'C#':'#178600', Java:'#b07219', Go:'#00ADD8', Rust:'#dea584'};
-const ghGrid = document.getElementById('ghGrid');
-let reposLoaded = false;
-async function loadRepos(){
-  reposLoaded = true;
-  try{
-    const repos = await cachedJSON('repos', `https://api.github.com/users/${GH_USER}/repos?sort=updated&per_page=100`);
-    const list = repos.filter(r => !r.fork && !r.archived).slice(0, 6);
-    if(!list.length){ ghGrid.innerHTML = `<div class="empty">${t('gh_empty')}</div>`; return; }
-    ghGrid.innerHTML = '';
-    list.forEach((r, idx) => {
-      const lang = r.language;
-      const color = LANG_COLORS[lang] || '#60a5fa';
-      const card = document.createElement('a');
-      card.className = 'gh-card shine';
-      card.href = r.html_url; card.target = '_blank'; card.rel = 'noopener';
-      card.innerHTML = `
-        <span class="gh-name"><svg viewBox="0 0 16 16"><path d="M2 2.5A2.5 2.5 0 014.5 0h8.75a.75.75 0 01.75.75v12.5a.75.75 0 01-.75.75h-2.5a.75.75 0 010-1.5h1.75v-2h-8a1 1 0 00-.714 1.7.75.75 0 01-1.072 1.05A2.495 2.495 0 012 11.5v-9zm10.5-1V9h-8c-.356 0-.694.074-1 .208V2.5a1 1 0 011-1h8zM5 12.25v3.25a.25.25 0 00.4.2l1.45-1.087a.25.25 0 01.3 0L8.6 15.7a.25.25 0 00.4-.2v-3.25a.25.25 0 00-.25-.25h-3.5a.25.25 0 00-.25.25z"/></svg>${r.name}</span>
-        <span class="gh-desc">${r.description ? r.description.replace(/</g,'&lt;') : t('gh_nodesc')}</span>
-        <span class="gh-meta">
-          ${lang ? `<span><i class="lang-dot" style="background:${color}"></i>${lang}</span>` : ''}
-          <span>★ ${r.stargazers_count}</span>
-          <span>⎇ ${new Date(r.updated_at).toLocaleDateString(LANG_LOCALE[LANG] || 'en-US',{day:'numeric',month:'short'})}</span>
-        </span>`;
-      ghGrid.appendChild(card);
-    });
-  }catch(err){
-    ghGrid.innerHTML = `<div class="empty">${t('gh_error')} <b><a href="https://github.com/${GH_USER}" target="_blank" rel="noopener" style="color:#7ffce0">github.com/${GH_USER}</a></b>.<br>
-      <button class="btn btn-ghost" style="margin-top:14px;padding:10px 22px" onclick="loadRepos()">${t('retry')}</button></div>`;
-  }
-}
-loadRepos();
-
-/* ===== Año dinámico del footer ===== */
-const yearEl = document.getElementById('year');
-if(yearEl) yearEl.textContent = new Date().getFullYear();
-
-/* ===== Idioma: EN por defecto + ES/PT con botones del footer, guardado en localStorage ===== */
-const langBtns = document.querySelectorAll('.lang-btn');
-function applyLang(lang, first){
-  if(!I18N[lang]) lang = 'en';
-  LANG = lang;
-  try{ localStorage.setItem('nc51-lang', lang); }catch(e){}
-  document.documentElement.lang = lang;
-  document.querySelectorAll('[data-i18n]').forEach(el => {
-    const v = I18N[lang][el.dataset.i18n];
-    if(typeof v === 'string') el.innerHTML = v;
-  });
-  const bc = document.getElementById('botCanvas');
-  if(bc) bc.setAttribute('aria-label', t('skin_aria'));
-  const lbC = document.getElementById('lbClose');
-  if(lbC) lbC.setAttribute('aria-label', t('close_aria'));
-  const bg = document.getElementById('burger');
-  if(bg) bg.setAttribute('aria-label', t('menu_aria'));
-  const ls = document.querySelector('.lang-switch');
-  if(ls) ls.setAttribute('aria-label', t('lang_aria'));
-  roles = I18N[lang].roles.slice();
-  ri = 0; ci = 0; del = false;
-  langBtns.forEach(b => b.classList.toggle('active', b.dataset.lang === lang));
-  if(!first){
-    if(galLoaded) loadGallery(currentFolder);
-    if(gamesLoaded) loadGames();
-    if(reposLoaded) loadRepos();
-  }
-}
-let savedLang = null;
-try{ savedLang = localStorage.getItem('nc51-lang'); }catch(e){}
-applyLang(savedLang || 'en', true);
-langBtns.forEach(b => b.addEventListener('click', () => applyLang(b.dataset.lang, false)));
-</script>
+<script src="assets/app-i18n.js?v=4"></script>
+<script src="assets/app-main.js?v=4"></script>
+<script src="assets/extra.js?v=4"></script>
 </body>
 </html>
