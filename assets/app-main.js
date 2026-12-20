@@ -79,42 +79,6 @@ document.getElementById('discordBtn').addEventListener('click', e => {
   }catch(err){ showToast(t('toast_fb')); }
 });
 
-document.addEventListener('visibilitychange', () => {
-  document.body.classList.toggle('paused', document.hidden);
-});
-
-/* ===== Partículas + confeti (un solo rAF por frame: duplicar el scheduling crece 2^n y congela la página) ===== */
-const canvas = document.getElementById('particles'), ctx = canvas.getContext ? canvas.getContext('2d') : null;
-let W, H, parts = [];
-const COLORS = ['#64ffda','#60a5fa','#818cf8','#e0f2fe','#0ea5e9'];
-function resize(){ W = canvas.width = innerWidth; H = canvas.height = innerHeight; }
-if(ctx){ resize(); addEventListener('resize', resize); }
-const P_COUNT = innerWidth < 700 ? 20 : 34;
-for(let i = 0; i < P_COUNT; i++) parts.push({
-  x: Math.random()*innerWidth, y: Math.random()*innerHeight,
-  r: Math.random()*2.2 + .6, vy: -(Math.random()*.35 + .12), vx: (Math.random()-.5)*.15,
-  c: COLORS[Math.random()*COLORS.length|0], a: Math.random()*.5 + .15, depth: Math.random()*.8 + .2
-});
-let pmx = 0, pmy = 0;
-addEventListener('mousemove', e => { pmx = (e.clientX/innerWidth - .5); pmy = (e.clientY/innerHeight - .5); });
-(function draw(){
-  requestAnimationFrame(draw);
-  if(!ctx || document.hidden) return;
-  try{
-    ctx.clearRect(0, 0, W, H);
-    for(let i = parts.length - 1; i >= 0; i--){
-      const p = parts[i];
-      p.y += p.vy; p.x += p.vx + pmx * p.depth * .6;
-      if(p.y < -12){ p.y = H + 12; p.x = Math.random()*W; }
-      if(p.x < -12) p.x = W + 12; else if(p.x > W + 12) p.x = -12;
-      ctx.globalAlpha = p.a;
-      ctx.fillStyle = p.c;
-      ctx.beginPath(); ctx.arc(p.x - pmx * p.depth * 30, p.y - pmy * p.depth * 16, p.r, 0, 7); ctx.fill();
-    }
-    ctx.globalAlpha = 1;
-  }catch(e){ /* un frame fallido no mata el bucle */ }
-})();
-
 /* ===== Skin de Roblox (punto-matriz estático, sin interacción) ===== */
 const botImg = document.getElementById('bot'), botCanvas = document.getElementById('botCanvas'), botDotsEl = document.getElementById('botDots');
 let bot = botImg;
@@ -288,68 +252,6 @@ if(botWrap && botCanvas){
 window.__skinSep = () => { try{ let a = 0; for(let i = 0; i < dots.length; i++) a += Math.abs(dots[i].ox) + Math.abs(dots[i].oy); return a; }catch(e){ return -1; } };
 window.__skinNear = (x, y, r) => { try{ let a = 0; for(let i = 0; i < dots.length; i++){ const dx = dots[i].x - x, dy = dots[i].y - y; if(dx*dx + dy*dy < r*r) a += Math.sqrt(dots[i].ox*dots[i].ox + dots[i].oy*dots[i].oy); } return a; }catch(e){ return -1; } };
 
-/* ===== Nombre interactivo: letras que caen y saltan ===== */
-const nameEl = document.getElementById('scramble');
-if(nameEl && nameEl.dataset.text){
-  const nameText = nameEl.dataset.text;
-  nameEl.innerHTML = nameText.split('').map((ch, i) =>
-    `<span class="ltr" style="--i:${i};background-position:${i*9}% center">${ch}</span>`).join('');
-  nameEl.classList.add('hero-name');
-  setInterval(() => {
-    nameEl.classList.add('wave');
-    setTimeout(() => nameEl.classList.remove('wave'), 1200);
-  }, 9000);
-}
-
-/* ===== Botones magnéticos ===== */
-if(FINE_POINTER) document.querySelectorAll('[data-magnet]').forEach(btn => {
-  btn.addEventListener('mousemove', e => {
-    const r = btn.getBoundingClientRect();
-    btn.style.transform = `translate(${(e.clientX - r.left - r.width/2)*.18}px, ${(e.clientY - r.top - r.height/2)*.3}px)`;
-  });
-  btn.addEventListener('mouseleave', () => btn.style.transform = '');
-});
-
-/* ===== Brillo que sigue el cursor en tarjetas ===== */
-let shineRaf = 0, shineEv = null;
-document.addEventListener('mousemove', e => {
-  shineEv = e;
-  if(shineRaf) return;
-  shineRaf = requestAnimationFrame(() => {
-    shineRaf = 0;
-    const card = shineEv.target.closest('.shine');
-    if(!card) return;
-    const r = card.getBoundingClientRect();
-    card.style.setProperty('--mx', (shineEv.clientX - r.left) + 'px');
-    card.style.setProperty('--my', (shineEv.clientY - r.top) + 'px');
-  });
-}, {passive:true});
-
-/* ===== Títulos que se decodifican al pasar el mouse ===== */
-const GLYPHS = '!<>-_\\/[]{}=+*^?#01';
-document.querySelectorAll('.sec-title').forEach(t => {
-  if(t.children.length) return;
-  const original = t.textContent;
-  let running = false;
-  t.addEventListener('mouseenter', () => {
-    if(running) return;
-    running = true;
-    let frame = 0;
-    (function step(){
-      frame++;
-      const reveal = Math.floor(frame * 1.4);
-      let out = '';
-      for(let i = 0; i < original.length; i++){
-        const ch = original[i];
-        out += (ch === ' ' || i < reveal) ? ch : GLYPHS[Math.random()*GLYPHS.length|0];
-      }
-      t.textContent = out;
-      if(reveal < original.length) requestAnimationFrame(step);
-      else { t.textContent = original; running = false; }
-    })();
-  });
-});
-
 /* ===== Efecto de escritura ===== */
 let roles = I18N.en.roles.slice();
 const typed = document.getElementById('typed');
@@ -391,7 +293,7 @@ async function loadGallery(folder){
       const ext = f.name.split('.').pop().toLowerCase();
       const isVideo = VID_EXT.includes(ext);
       const card = document.createElement('div');
-      card.className = 'media-card shine';
+      card.className = 'media-card';
       card.innerHTML = isVideo
         ? `<video src="${f.download_url}" muted loop playsinline preload="metadata"></video><span class="m-type">▶ VIDEO</span>`
         : `<img src="${f.download_url}" alt="${f.name}" loading="lazy"><span class="m-type">IMG</span>`;
@@ -432,7 +334,7 @@ async function loadGames(){
     const games = g.data || [];
     if(!games.length){
       gamesGrid.innerHTML = `<div class="empty">🎮 ${t('games_empty')}
-        <b><a href="${VYNC_URL}" target="_blank" rel="noopener" style="color:#7ffce0">${t('visit_community')}</a></b>.</div>`;
+        <b><a href="${VYNC_URL}" target="_blank" rel="noopener" style="color:var(--lamp)">${t('visit_community')}</a></b>.</div>`;
       return;
     }
     const ids = games.map(x => x.id).join(',');
@@ -442,7 +344,7 @@ async function loadGames(){
     gamesGrid.innerHTML = '';
     games.forEach((game, idx) => {
       const a = document.createElement('a');
-      a.className = 'game-card shine';
+      a.className = 'game-card';
       a.href = `https://www.roblox.com/games/${game.rootPlace.id}`;
       a.target = '_blank'; a.rel = 'noopener';
       a.innerHTML = `
@@ -454,7 +356,7 @@ async function loadGames(){
     });
   }catch(err){
     gamesGrid.innerHTML = `<div class="empty">${t('games_error')}
-      <b><a href="${VYNC_URL}" target="_blank" rel="noopener" style="color:#7ffce0">Vync Studio</a></b>.<br>
+      <b><a href="${VYNC_URL}" target="_blank" rel="noopener" style="color:var(--lamp)">Vync Studio</a></b>.<br>
       <button class="btn btn-ghost" style="margin-top:14px;padding:10px 22px" onclick="loadGames()">${t('retry')}</button></div>`;
   }
 }
@@ -473,9 +375,9 @@ async function loadRepos(){
     ghGrid.innerHTML = '';
     list.forEach((r, idx) => {
       const lang = r.language;
-      const color = LANG_COLORS[lang] || '#60a5fa';
+      const color = LANG_COLORS[lang] || '#a3a8c4';
       const card = document.createElement('a');
-      card.className = 'gh-card shine';
+      card.className = 'gh-card';
       card.href = r.html_url; card.target = '_blank'; card.rel = 'noopener';
       card.innerHTML = `
         <span class="gh-name"><svg viewBox="0 0 16 16"><path d="M2 2.5A2.5 2.5 0 014.5 0h8.75a.75.75 0 01.75.75v12.5a.75.75 0 01-.75.75h-2.5a.75.75 0 010-1.5h1.75v-2h-8a1 1 0 00-.714 1.7.75.75 0 01-1.072 1.05A2.495 2.495 0 012 11.5v-9zm10.5-1V9h-8c-.356 0-.694.074-1 .208V2.5a1 1 0 011-1h8zM5 12.25v3.25a.25.25 0 00.4.2l1.45-1.087a.25.25 0 01.3 0L8.6 15.7a.25.25 0 00.4-.2v-3.25a.25.25 0 00-.25-.25h-3.5a.25.25 0 00-.25.25z"/></svg>${r.name}</span>
@@ -488,7 +390,7 @@ async function loadRepos(){
       ghGrid.appendChild(card);
     });
   }catch(err){
-    ghGrid.innerHTML = `<div class="empty">${t('gh_error')} <b><a href="https://github.com/${GH_USER}" target="_blank" rel="noopener" style="color:#7ffce0">github.com/${GH_USER}</a></b>.<br>
+    ghGrid.innerHTML = `<div class="empty">${t('gh_error')} <b><a href="https://github.com/${GH_USER}" target="_blank" rel="noopener" style="color:var(--lamp)">github.com/${GH_USER}</a></b>.<br>
       <button class="btn btn-ghost" style="margin-top:14px;padding:10px 22px" onclick="loadRepos()">${t('retry')}</button></div>`;
   }
 }

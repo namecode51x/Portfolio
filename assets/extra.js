@@ -281,53 +281,6 @@ document.addEventListener('keydown', e => {
   if(e.key === 'Escape' && !panel.hidden) tClose();
 });
 
-/* ---------- 6. estela de puntos ---------- */
-(function trail(){
-  if(!FINE || REDUCED) return;
-  const c = document.createElement('canvas');
-  c.id = 'dotTrail';
-  document.body.appendChild(c);
-  const ctx = c.getContext('2d');
-  let W = 0, H = 0;
-  function size(){ W = c.width = innerWidth; H = c.height = innerHeight; }
-  size();
-  addEventListener('resize', size);
-  const dots = [];
-  const COLORS = ['#64ffda', '#60a5fa', '#818cf8', '#e0f2fe'];
-  let lx = -99, ly = -99;
-  addEventListener('mousemove', e => {
-    const dx = e.clientX - lx, dy = e.clientY - ly;
-    if(dx * dx + dy * dy < 324) return;
-    lx = e.clientX; ly = e.clientY;
-    dots.push({
-      x: e.clientX, y: e.clientY,
-      r: 1.4 + Math.random() * 1.9,
-      a: .5,
-      c: COLORS[(Math.random() * COLORS.length) | 0],
-      vx: (Math.random() - .5) * .5,
-      vy: -.35 - Math.random() * .4,
-      born: performance.now()
-    });
-    if(dots.length > 140) dots.shift();
-  }, {passive: true});
-  (function loop(now){
-    requestAnimationFrame(loop);
-    ctx.clearRect(0, 0, W, H);
-    for(let i = dots.length - 1; i >= 0; i--){
-      const o = dots[i];
-      const life = (now - o.born) / 700;
-      if(life >= 1){ dots.splice(i, 1); continue; }
-      o.x += o.vx; o.y += o.vy;
-      ctx.globalAlpha = o.a * (1 - life);
-      ctx.fillStyle = o.c;
-      ctx.beginPath();
-      ctx.arc(o.x, o.y, o.r * (1 - life * .6), 0, 6.2832);
-      ctx.fill();
-    }
-    ctx.globalAlpha = 1;
-  })(performance.now());
-})();
-
 /* ---------- 7. micro-demos en skills ---------- */
 (function skillDemos(){
   if(!FINE || REDUCED) return;
